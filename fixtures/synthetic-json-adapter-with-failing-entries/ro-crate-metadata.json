@@ -834,6 +834,21 @@
           "@id": "fixtures/findings/rows-name-one-record-twice.tsv"
         },
         {
+          "@id": "fixtures/in/a-finding-with-a-message.json"
+        },
+        {
+          "@id": "fixtures/expected/a-finding-with-a-message.ttl"
+        },
+        {
+          "@id": "fixtures/findings/rows-lack-the-message-of-a-finding.tsv"
+        },
+        {
+          "@id": "fixtures/findings/turtle-holds-the-message-of-a-finding.ttl"
+        },
+        {
+          "@id": "fixtures/findings/rows-count-one-where-the-finding-has-none.tsv"
+        },
+        {
           "@id": "https://example.org/synthetic-adapter/synthetic-vocabularies"
         }
       ],
@@ -1397,6 +1412,73 @@
       }
     },
     {
+      "@id": "fixtures/in/a-finding-with-a-message.json",
+      "@type": "File",
+      "name": "Synthetic JSON input a-finding-with-a-message",
+      "encodingFormat": "application/example+json",
+      "contentSize": "87",
+      "sha256": "9e81af072753ad9cae4755aec9c8f0ff9aee08e4a9f25cab528b9402f3a7f833",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
+      "@id": "fixtures/expected/a-finding-with-a-message.ttl",
+      "@type": "File",
+      "name": "Expected graph for a-finding-with-a-message",
+      "encodingFormat": "text/turtle",
+      "contentSize": "2300",
+      "sha256": "541de85c59d7f01855d4914bf845942b9629ebb2961f3bad5dd70d14e0082d62",
+      "isBasedOn": {
+        "@id": "fixtures/in/a-finding-with-a-message.json"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
+      "@id": "fixtures/findings/rows-lack-the-message-of-a-finding.tsv",
+      "@type": "File",
+      "name": "Expected finding rows for rows-lack-the-message-of-a-finding",
+      "encodingFormat": "text/tab-separated-values",
+      "contentSize": "127",
+      "sha256": "98cb3bb012762a53253d6cc422dcaa10638ecb72d7a7b1f0f2f23217e54b4a8c",
+      "isBasedOn": {
+        "@id": "fixtures/in/a-finding-with-a-message.json"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
+      "@id": "fixtures/findings/turtle-holds-the-message-of-a-finding.ttl",
+      "@type": "File",
+      "name": "Expected findings for turtle-holds-the-message-of-a-finding",
+      "encodingFormat": "text/turtle",
+      "contentSize": "907",
+      "sha256": "786b912e26ad452cc952d310e8801ec6877523891d72317616565852dff52e70",
+      "isBasedOn": {
+        "@id": "fixtures/in/a-finding-with-a-message.json"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
+      "@id": "fixtures/findings/rows-count-one-where-the-finding-has-none.tsv",
+      "@type": "File",
+      "name": "Expected finding rows for rows-count-one-where-the-finding-has-none",
+      "encodingFormat": "text/tab-separated-values",
+      "contentSize": "130",
+      "sha256": "c8d2a3ae5ffc95937660fc1fa5b9e1fd5b6cb7381b868d8e6ccdc4879928705a",
+      "isBasedOn": {
+        "@id": "fixtures/in/label-not-written-and-reported.json"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
       "@id": "https://example.org/synthetic-adapter/synthetic-vocabularies",
       "@type": [
         "SoftwareSourceCode",
@@ -1481,8 +1563,8 @@
       "@type": "File",
       "name": "Findings query",
       "encodingFormat": "application/sparql-query",
-      "contentSize": "7076",
-      "sha256": "f545ff6271b5108967526ec1e01acccb1b7d2960c7da721e8ba90e3f0d9d73fb",
+      "contentSize": "7361",
+      "sha256": "2e4dc9fa5acdfbe7178032282062035744a46680ecc51bad6ef11d301036cf75",
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       }
@@ -1561,8 +1643,8 @@
       "@type": "File",
       "name": "Test manifest",
       "encodingFormat": "text/turtle",
-      "contentSize": "60542",
-      "sha256": "c729eaf0e4e1eb4c00da122b164f37bb2787eb2f0a5db04cad0fce1ae926be47",
+      "contentSize": "62535",
+      "sha256": "673d2df9e4085c576398284300aca00661625897b9f77c46d5ae04fadef3d4eb",
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       }

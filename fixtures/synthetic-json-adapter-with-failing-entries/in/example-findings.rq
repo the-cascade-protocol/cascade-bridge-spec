@@ -21,6 +21,7 @@ CONSTRUCT {
     oa:hasBody ?gap ;
     oa:motivatedBy oa:classifying ;
     sh:value ?written ;
+    sh:resultMessage ?message ;
     sh:resultSeverity ?severity .
 }
 WHERE {
@@ -225,5 +226,14 @@ WHERE {
     BIND("/label" AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
     BIND(sh:Info AS ?severity)
+  }
+  UNION
+  {
+    ?record xyz:label ?written .
+    FILTER(?written = "[with-a-message]")
+    BIND("/label" AS ?pointer)
+    BIND(ex:a-label-the-source-withheld AS ?gap)
+    BIND(sh:Info AS ?severity)
+    BIND("a message a row cannot say" AS ?message)
   }
 }

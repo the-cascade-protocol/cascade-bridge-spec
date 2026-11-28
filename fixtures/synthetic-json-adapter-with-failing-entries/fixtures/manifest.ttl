@@ -95,6 +95,9 @@
     <#an-undeclared-predicate-the-rows-list>
     <#rows-name-the-record-of-each-finding>
     <#rows-name-one-record-twice>
+    <#rows-lack-the-message-of-a-finding>
+    <#turtle-holds-the-message-of-a-finding>
+    <#rows-count-one-where-the-finding-has-none>
   ) .
 
 <#every-carried-path-written> a bridge:IsomorphicConversionTest ;
@@ -1299,4 +1302,44 @@
   mf:result [
     bridge:expectedGraph <expected/two-records-each-with-a-label-the-source-withheld.ttl> ;
     bridge:expectedFindingRows <findings/rows-name-one-record-twice.tsv>
+  ] .
+
+<#rows-lack-the-message-of-a-finding> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-lack-the-message-of-a-finding" ;
+  rdfs:comment "A finding that carries an sh:resultMessage, which a row has no cell for, named by a row: the entry fails." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/a-finding-with-a-message.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-finding-with-a-message.ttl> ;
+    bridge:expectedFindingRows <findings/rows-lack-the-message-of-a-finding.tsv>
+  ] .
+
+<#turtle-holds-the-message-of-a-finding> a bridge:IsomorphicConversionTest ;
+  mf:name "turtle-holds-the-message-of-a-finding" ;
+  rdfs:comment "The same finding named in Turtle, which holds the message: the entry passes." ;
+  mf:action [
+    bridge:input <in/a-finding-with-a-message.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-finding-with-a-message.ttl> ;
+    bridge:expectedFindings <findings/turtle-holds-the-message-of-a-finding.ttl>
+  ] .
+
+<#rows-count-one-where-the-finding-has-none> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-count-one-where-the-finding-has-none" ;
+  rdfs:comment "A row that counts 1 where the finding carries no count: a count of 1 is none." ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
+    bridge:expectedFindingRows <findings/rows-count-one-where-the-finding-has-none.tsv>
   ] .
