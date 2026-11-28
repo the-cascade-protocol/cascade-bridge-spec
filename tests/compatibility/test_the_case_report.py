@@ -25,6 +25,11 @@ PASSING = {
     "example-0006": "earl:passed",
     "example-0008": "earl:passed",
     "example-0008-names-two-records": "earl:passed",
+    "example-0001-with-its-notes-as-rows": "earl:passed",
+    "example-0003-with-its-notes-as-rows": "earl:passed",
+    "example-0004-with-its-notes-as-rows": "earl:passed",
+    "example-0005-with-its-notes-as-rows": "earl:passed",
+    "example-0001-with-no-notes-file": "earl:passed",
     "example-release-2026-01": "earl:untested",
 }
 FAILED_SENTENCE = "example-0001 is reported failed: a report that holds gives only passed, cantTell or untested"
@@ -215,7 +220,7 @@ class TestAReportOfEveryCaseAnEngineRan:
 
             world.tool(engine, expected=1)
 
-            fault = "; ".join(fault for fault in faults_judged(world) if name in fault.split(" is ")[0])
+            fault = "; ".join(fault for fault in faults_judged(world) if fault.split(" is ")[0].split(" has ")[0].split()[-1] == name)
             assert fault
             case = case_named(world, name)
             assert (case["status"], case["message"]) == ("failed", fault)
@@ -239,7 +244,7 @@ class TestAReportOfEveryCaseAnEngineRan:
             assert (own["status"], own["message"], own["suite"]) == ("failed", fault, [LABEL, NATIVE])
             if how == "a report recording no outcome":
                 assert {case["message"] for case in cases_of(world)} == {fault}
-                assert sum(case["status"] == "failed" for case in cases_of(world)) == 11
+                assert sum(case["status"] == "failed" for case in cases_of(world)) == len(names_in_the_manifest()) + 1
 
     class TestGivenAnEntryWhoseOutcomesDiffer:
         """given an entry the report gives more than one outcome
