@@ -14,7 +14,7 @@ DISCOVERED = (
 )
 
 CHECKS = {
-    "profile/must/adapter.ttl": 36,
+    "profile/must/adapter.ttl": 40,
     "profile/must/bench_inputs.py": 1,
     "profile/must/carried_as.py": 1,
     "profile/must/declared_terms.py": 1,

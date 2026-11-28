@@ -1,5 +1,5 @@
 from rdflib import Literal, URIRef
-from rdflib.namespace import DCTERMS
+from rdflib.namespace import DCTERMS, RDF
 
 from _terms import BRIDGE, SCHEMA
 from adapter_profile_world import shape_file_messages
@@ -11,13 +11,22 @@ class TestWhatAnAdaptersCrateNames:
     """What an adapter's crate names · adapter/profile/must/adapter.ttl
 
     The crate's root entity is the adapter: it names its format id, its mappings, the vocabulary files it reads and,
-    where it has them, its gap scheme and source accounting. A failing run prints the sentence of the shape that was
+    where it has them, its gap scheme, source accounting and list of carried fields. A failing run prints the sentence of the shape that was
     broken.
     """
 
     class TestGivenACrateThatNamesWhatItMust:
         def test_reports_nothing_for_an_adapter_that_conforms(self, crate):
             assert not shape_file_messages(crate, "adapter.ttl")
+
+        def test_reports_nothing_for_an_adapter_naming_carried_fields_a_path_of_type_ids_and_an_accounting(
+            self, json_crate
+        ):
+            json_crate.graph.add((json_crate.root, BRIDGE.pathOfTypeIdBelowNode, Literal("*/resourceType")))
+            json_crate.graph.add((json_crate.root, BRIDGE.pathOfTypeIdBelowNode, Literal("Extension/url")))
+            assert (json_crate.root, BRIDGE.carriedFields, None) in json_crate.graph
+            assert (json_crate.root, BRIDGE.sourceAccounting, None) in json_crate.graph
+            assert not shape_file_messages(json_crate, "adapter.ttl")
 
     class TestGivenACrateThatLacksOrMisstatesOneThing:
         def test_reports_a_crate_that_does_not_name_the_adapter_profile(self, crate):
@@ -82,6 +91,19 @@ class TestWhatAnAdaptersCrateNames:
             assert accounting is not None
             crate.graph.set((accounting, SCHEMA.encodingFormat, Literal("text/plain")))
             assert "text/turtle" in shape_file_messages(crate, "adapter.ttl")
+
+        def test_reports_a_crate_that_names_two_lists_of_carried_fields(self, json_crate):
+            second = URIRef(json_crate.root + "vocab/more-carried.txt")
+            json_crate.graph.add((second, RDF.type, SCHEMA.MediaObject))
+            json_crate.graph.add((second, SCHEMA.encodingFormat, Literal("text/plain")))
+            json_crate.graph.add((json_crate.root, BRIDGE.carriedFields, second))
+            assert "at most one bridge:carriedFields" in shape_file_messages(json_crate, "adapter.ttl")
+
+        def test_reports_a_list_of_carried_fields_declared_in_another_media_type(self, json_crate):
+            listed = json_crate.graph.value(json_crate.root, BRIDGE.carriedFields)
+            assert listed is not None
+            json_crate.graph.set((listed, SCHEMA.encodingFormat, Literal("text/turtle")))
+            assert "A list of carried fields is declared text/plain." in shape_file_messages(json_crate, "adapter.ttl")
 
 
 class TestTripwireTheSyntheticAdapterNamesAnOntologyAndAShapesFileOfTheCascadeVocabulary:

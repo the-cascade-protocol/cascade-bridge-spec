@@ -3,7 +3,9 @@
 An adapter's manifest is an RO-Crate 1.2, `ro-crate-metadata.json` at the package
 root. What the root entity carries is [`profile/must/adapter.ttl`](profile/must/adapter.ttl);
 [`../fixtures/synthetic-adapter/ro-crate-metadata.json`](../fixtures/synthetic-adapter/ro-crate-metadata.json)
-is a crate that passes.
+is a crate that passes, and
+[`../fixtures/synthetic-json-adapter/ro-crate-metadata.json`](../fixtures/synthetic-json-adapter/ro-crate-metadata.json)
+one that names a `bridge:carriedFields`.
 
 Three things the shapes cannot make obvious:
 

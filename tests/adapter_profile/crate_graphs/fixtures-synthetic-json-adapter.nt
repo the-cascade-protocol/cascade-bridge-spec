@@ -78,6 +78,7 @@
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/schema/example-record.schema.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/schema/example-set.schema.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/vocab/example-accounting.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/vocab/example-carried.txt> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/vocab/example-gaps.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/vocab/example-statuses.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://example.org/synthetic-adapter/synthetic-vocabularies> .
@@ -87,6 +88,7 @@
 <https://crate.example/> <http://schema.org/version> "0.1.0" .
 <https://crate.example/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Dataset> .
 <https://crate.example/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://ns.cascadeprotocol.org/bridge/v1-draft#Adapter> .
+<https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#carriedFields> <https://crate.example/vocab/example-carried.txt> .
 <https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#cascadeVocabularyRepository> <https://example.org/synthetic-adapter/synthetic-vocabularies> .
 <https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#detectQuery> <https://crate.example/in/example-detect.rq> .
 <https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#documentTableQuery> <https://crate.example/in/example-table.rq> .
@@ -374,29 +376,29 @@
 <https://crate.example/ro-crate-metadata.json> <http://purl.org/dc/terms/conformsTo> <https://w3id.org/ro/crate/1.2> .
 <https://crate.example/ro-crate-metadata.json> <http://schema.org/about> <https://crate.example/> .
 <https://crate.example/ro-crate-metadata.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/CreativeWork> .
-<https://crate.example/schema/example-bundle.schema.json> <http://schema.org/contentSize> "454" .
+<https://crate.example/schema/example-bundle.schema.json> <http://schema.org/contentSize> "534" .
 <https://crate.example/schema/example-bundle.schema.json> <http://schema.org/encodingFormat> "application/schema+json" .
 <https://crate.example/schema/example-bundle.schema.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
 <https://crate.example/schema/example-bundle.schema.json> <http://schema.org/name> "Example bundle JSON Schema, draft-06, whose entry subschema the bundle envelope names" .
-<https://crate.example/schema/example-bundle.schema.json> <http://schema.org/sha256> "6770448939f9dc40e2af36e3d59a8107e19ac4e4e1e2d6e9b8bf1314a1efa58a" .
+<https://crate.example/schema/example-bundle.schema.json> <http://schema.org/sha256> "807e32321490eec0cb908f557389b37a87725b97998f60436b106e2e651c6a47" .
 <https://crate.example/schema/example-bundle.schema.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/schema/example-listing.schema.json> <http://schema.org/contentSize> "586" .
+<https://crate.example/schema/example-listing.schema.json> <http://schema.org/contentSize> "668" .
 <https://crate.example/schema/example-listing.schema.json> <http://schema.org/encodingFormat> "application/schema+json" .
 <https://crate.example/schema/example-listing.schema.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
 <https://crate.example/schema/example-listing.schema.json> <http://schema.org/name> "Example listing JSON Schema, draft-06, whose record subschema the listing envelope names" .
-<https://crate.example/schema/example-listing.schema.json> <http://schema.org/sha256> "042e2b7959fd6d0a88d8e34b8e919ec9b9913070cc7b50f8cf003eb4b58539a6" .
+<https://crate.example/schema/example-listing.schema.json> <http://schema.org/sha256> "9e761eaf4043a15b7889df76de043bf2c2eceaee36498363ee8cebff0ac8b9d8" .
 <https://crate.example/schema/example-listing.schema.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/schema/example-record.schema.json> <http://schema.org/contentSize> "758" .
+<https://crate.example/schema/example-record.schema.json> <http://schema.org/contentSize> "870" .
 <https://crate.example/schema/example-record.schema.json> <http://schema.org/encodingFormat> "application/schema+json" .
 <https://crate.example/schema/example-record.schema.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
 <https://crate.example/schema/example-record.schema.json> <http://schema.org/name> "Example record JSON Schema, draft-06" .
-<https://crate.example/schema/example-record.schema.json> <http://schema.org/sha256> "e7df246ef2d859b342cf95fe3e8ed224dd5f156646f568dede74a4d0f6c5df33" .
+<https://crate.example/schema/example-record.schema.json> <http://schema.org/sha256> "dc4aedca50818aa5750da5b715181f30b6111c4820f9f330977366648f9bffbc" .
 <https://crate.example/schema/example-record.schema.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/schema/example-set.schema.json> <http://schema.org/contentSize> "233" .
+<https://crate.example/schema/example-set.schema.json> <http://schema.org/contentSize> "334" .
 <https://crate.example/schema/example-set.schema.json> <http://schema.org/encodingFormat> "application/schema+json" .
 <https://crate.example/schema/example-set.schema.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
 <https://crate.example/schema/example-set.schema.json> <http://schema.org/name> "Example set JSON Schema, this package's wrapper" .
-<https://crate.example/schema/example-set.schema.json> <http://schema.org/sha256> "f5a68778a64104ec8e946de4072ea12f754708f3d1d9f055b97e9238ee7bd1e3" .
+<https://crate.example/schema/example-set.schema.json> <http://schema.org/sha256> "b8c492ae037d8db4a40a01d85056b3ed7f8291bf1ad19a64be3ed62432aba4c1" .
 <https://crate.example/schema/example-set.schema.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/vocab/example-accounting.ttl> <http://schema.org/contentSize> "3257" .
 <https://crate.example/vocab/example-accounting.ttl> <http://schema.org/encodingFormat> "text/turtle" .
@@ -404,6 +406,12 @@
 <https://crate.example/vocab/example-accounting.ttl> <http://schema.org/name> "Source accounting" .
 <https://crate.example/vocab/example-accounting.ttl> <http://schema.org/sha256> "a27db853aab9a270256b65faf152527e7fabf7bdc6dcd135ea4c6e4408c56cc5" .
 <https://crate.example/vocab/example-accounting.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/vocab/example-carried.txt> <http://schema.org/contentSize> "365" .
+<https://crate.example/vocab/example-carried.txt> <http://schema.org/encodingFormat> "text/plain" .
+<https://crate.example/vocab/example-carried.txt> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/vocab/example-carried.txt> <http://schema.org/name> "Carried fields" .
+<https://crate.example/vocab/example-carried.txt> <http://schema.org/sha256> "81b5f9fdc501c02693e3ff7bb71806ef5327b4859acc2f10263feb721af38337" .
+<https://crate.example/vocab/example-carried.txt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/vocab/example-gaps.ttl> <http://schema.org/contentSize> "1229" .
 <https://crate.example/vocab/example-gaps.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/vocab/example-gaps.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
