@@ -97,6 +97,41 @@ as the document writes it, never as its place. A `bridge:sameFactAs` names a pla
 an entry as written, its own path's form, and for a copy, the form of the path the copy stands at. One naming the path of an
 entry as written is read as written. It is refused where no entry stands for what it names in either reading.
 
+## Saying what the adapter carries
+
+An adapter never carries everything in a document. One plain file says what it does carry, named in the crate by
+`bridge:carriedFields`, a `File` declared `text/plain`; FHIR's would be `vocab/fhir-carried.txt`.
+
+**The list.** One line per place, the type first, then the path, as the standard names them:
+
+```
+AllergyIntolerance/criticality
+AllergyIntolerance/code/**
+AllergyIntolerance/reaction/note/text
+Annotation/text
+```
+
+The type is the source schema's name for the structure (a JSON Schema's `definitions` key, an XML Schema's named
+type); a step is a member's name as the document spells it, never an array index, and an XML attribute is `@name`.
+`/**` means the field and everything inside it. `Annotation/text` is a line on a data type: it holds wherever the list
+reaches a note, and nowhere else. An extension or a template is named on a line of its own, by its id, where the crate's
+`bridge:pathOfTypeIdBelowNode` says where a node states one (`Extension/url`, `*/templateId/@root`):
+`DataAbsentReason = http://hl7.org/fhir/StructureDefinition/data-absent-reason`, then `DataAbsentReason/valueCode`.
+
+**Not listed means not carried.** `AllergyIntolerance/onsetString` is not carried because it is not there. Nobody
+writes a line, a reason or a verdict for it.
+
+**You keep it true.** A change that makes the adapter carry a field adds its line and a test whose expected result
+shows the value arriving: the mapping starts reading `onsetString`, so the change adds `AllergyIntolerance/onsetString`
+and an input and expected result holding "since childhood". No tool compares the list with the mappings; a wrong line
+is a bug, fixed with a test. A change that removes triples from an expected result names each loss.
+
+**What fails a build.** A test whose conversion no longer matches its expected result: that is how a carried field
+that stops being carried is caught. Nothing about an unlisted field ever fails.
+
+How a document's nodes match the lines, and what a Bridge counts of the rest, is
+[`../engine/carried.md`](../engine/carried.md).
+
 ## Testing a path the accounting names nowhere
 
 A test case expects `cascade:SourcePathNotAccounted` only where it tests that finding, and then names each such path on
