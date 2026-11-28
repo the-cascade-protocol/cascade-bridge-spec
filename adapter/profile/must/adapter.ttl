@@ -80,6 +80,18 @@
     sh:message "Each bridge:sourceAccounting is the adapter's file of bridge:PathEntry, one for every path of its source: a crate File entity (schema:MediaObject) by IRI, declared text/turtle."
   ] ;
   sh:property [
+    sh:path bridge:carriedFields ;
+    sh:maxCount 1 ;
+    sh:node <#CarriedFields> ;
+    sh:message "The adapter names at most one bridge:carriedFields, its list of the places of its source it carries: a crate File entity (schema:MediaObject) by IRI, declared text/plain."
+  ] ;
+  sh:property [
+    sh:path bridge:pathOfTypeIdBelowNode ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "The adapter carries at most one bridge:pathOfTypeIdBelowNode, a string."
+  ] ;
+  sh:property [
     sh:path bridge:sourceRecordTypesAreIdentifiers ;
     sh:maxCount 1 ;
     sh:datatype xsd:boolean ;
@@ -233,6 +245,16 @@
     sh:path schema:encodingFormat ;
     sh:hasValue "text/turtle" ;
     sh:message "A source accounting is declared text/turtle."
+  ] .
+
+<#CarriedFields> a sh:NodeShape ;
+  sh:name "Carried fields" ;
+  sh:nodeKind sh:IRI ;
+  sh:class schema:MediaObject ;
+  sh:property [
+    sh:path schema:encodingFormat ;
+    sh:hasValue "text/plain" ;
+    sh:message "A list of carried fields is declared text/plain."
   ] .
 
 <#Query> a sh:NodeShape ;

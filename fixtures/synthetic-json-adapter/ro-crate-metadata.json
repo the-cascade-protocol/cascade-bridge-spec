@@ -16,6 +16,7 @@
       "bridge:gapScheme": "bridge:gapScheme",
       "bridge:table": "bridge:table",
       "bridge:sourceAccounting": "bridge:sourceAccounting",
+      "bridge:carriedFields": "bridge:carriedFields",
       "bridge:detectQuery": "bridge:detectQuery",
       "bridge:testManifest": "bridge:testManifest",
       "bridge:docRootMemberName": "bridge:docRootMemberName",
@@ -125,6 +126,9 @@
       "bridge:sourceAccounting": {
         "@id": "vocab/example-accounting.ttl"
       },
+      "bridge:carriedFields": {
+        "@id": "vocab/example-carried.txt"
+      },
       "bridge:detectQuery": {
         "@id": "in/example-detect.rq"
       },
@@ -155,6 +159,9 @@
         },
         {
           "@id": "vocab/example-accounting.ttl"
+        },
+        {
+          "@id": "vocab/example-carried.txt"
         },
         {
           "@id": "vocab/example-statuses.ttl"
@@ -396,8 +403,8 @@
       "@type": "File",
       "name": "Example record JSON Schema, draft-06",
       "encodingFormat": "application/schema+json",
-      "contentSize": "758",
-      "sha256": "e7df246ef2d859b342cf95fe3e8ed224dd5f156646f568dede74a4d0f6c5df33",
+      "contentSize": "870",
+      "sha256": "dc4aedca50818aa5750da5b715181f30b6111c4820f9f330977366648f9bffbc",
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       }
@@ -407,8 +414,8 @@
       "@type": "File",
       "name": "Example set JSON Schema, this package's wrapper",
       "encodingFormat": "application/schema+json",
-      "contentSize": "233",
-      "sha256": "f5a68778a64104ec8e946de4072ea12f754708f3d1d9f055b97e9238ee7bd1e3",
+      "contentSize": "334",
+      "sha256": "b8c492ae037d8db4a40a01d85056b3ed7f8291bf1ad19a64be3ed62432aba4c1",
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       }
@@ -418,8 +425,8 @@
       "@type": "File",
       "name": "Example listing JSON Schema, draft-06, whose record subschema the listing envelope names",
       "encodingFormat": "application/schema+json",
-      "contentSize": "586",
-      "sha256": "042e2b7959fd6d0a88d8e34b8e919ec9b9913070cc7b50f8cf003eb4b58539a6",
+      "contentSize": "668",
+      "sha256": "9e761eaf4043a15b7889df76de043bf2c2eceaee36498363ee8cebff0ac8b9d8",
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       }
@@ -442,6 +449,17 @@
       "encodingFormat": "text/turtle",
       "contentSize": "3257",
       "sha256": "a27db853aab9a270256b65faf152527e7fabf7bdc6dcd135ea4c6e4408c56cc5",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
+      "@id": "vocab/example-carried.txt",
+      "@type": "File",
+      "name": "Carried fields",
+      "encodingFormat": "text/plain",
+      "contentSize": "365",
+      "sha256": "81b5f9fdc501c02693e3ff7bb71806ef5327b4859acc2f10263feb721af38337",
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       }
@@ -860,8 +878,8 @@
       "@type": "File",
       "name": "Example bundle JSON Schema, draft-06, whose entry subschema the bundle envelope names",
       "encodingFormat": "application/schema+json",
-      "contentSize": "454",
-      "sha256": "6770448939f9dc40e2af36e3d59a8107e19ac4e4e1e2d6e9b8bf1314a1efa58a",
+      "contentSize": "534",
+      "sha256": "807e32321490eec0cb908f557389b37a87725b97998f60436b106e2e651c6a47",
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       }

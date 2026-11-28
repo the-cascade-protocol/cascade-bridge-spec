@@ -1,12 +1,15 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "type": "object",
-  "required": ["kind", "records"],
-  "properties": {
-    "kind": {"const": "listing"},
-    "records": {"type": "array", "items": {"$ref": "#/definitions/record"}}
-  },
+  "$ref": "#/definitions/listing",
   "definitions": {
+    "listing": {
+      "type": "object",
+      "required": ["kind", "records"],
+      "properties": {
+        "kind": {"const": "listing"},
+        "records": {"type": "array", "items": {"$ref": "#/definitions/record"}}
+      }
+    },
     "record": {
       "type": "object",
       "required": ["accession", "label"],

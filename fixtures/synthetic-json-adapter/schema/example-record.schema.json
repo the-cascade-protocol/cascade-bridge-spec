@@ -1,21 +1,24 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
   "$id": "https://example.org/synthetic-json-adapter/schema/example-record.schema.json",
-  "type": "object",
-  "required": ["accession"],
-  "properties": {
-    "kind": {"type": "string"},
-    "accession": {"type": "string"},
-    "version": {"$ref": "#/definitions/positiveInteger"},
-    "lastUpdated": {"type": "string"},
-    "label": {"type": "string"},
-    "note": {"type": "string"},
-    "status": {"type": "array", "items": {"type": "string"}},
-    "novelty": {"type": "string"},
-    "extension": {"type": "array", "items": {"type": "object"}},
-    "contained": {"type": "array", "items": {"type": "object"}}
-  },
+  "$ref": "#/definitions/record",
   "definitions": {
+    "record": {
+      "type": "object",
+      "required": ["accession"],
+      "properties": {
+        "kind": {"type": "string"},
+        "accession": {"type": "string"},
+        "version": {"$ref": "#/definitions/positiveInteger"},
+        "lastUpdated": {"type": "string"},
+        "label": {"type": "string"},
+        "note": {"type": "string"},
+        "status": {"type": "array", "items": {"type": "string"}},
+        "novelty": {"type": "string"},
+        "extension": {"type": "array", "items": {"type": "object"}},
+        "contained": {"type": "array", "items": {"type": "object"}}
+      }
+    },
     "positiveInteger": {"type": "integer", "minimum": 1}
   }
 }

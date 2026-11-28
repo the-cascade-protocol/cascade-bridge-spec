@@ -29,7 +29,8 @@
     "schema/example-bundle.schema.json" ,
     "vocab/example-gaps.ttl" ,
     "vocab/example-statuses.ttl" ,
-    "vocab/example-accounting.ttl" ;
+    "vocab/example-accounting.ttl" ,
+    "vocab/example-carried.txt" ;
   bridge:crateFile
     "ro-crate-metadata.json" ,
     "in/example-record.rq" ,
@@ -45,6 +46,7 @@
     "vocab/example-gaps.ttl" ,
     "vocab/example-statuses.ttl" ,
     "vocab/example-accounting.ttl" ,
+    "vocab/example-carried.txt" ,
     "fixtures/manifest.ttl" ,
     "fixtures/facts/example-registry.ttl" ,
     "fixtures/in/json-0001.json" ,

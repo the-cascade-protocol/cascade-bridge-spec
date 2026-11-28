@@ -1,10 +1,15 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "type": "object",
-  "required": ["kind", "records"],
-  "properties": {
-    "kind": {"const": "set"},
-    "records": {"type": "array"}
-  },
-  "additionalProperties": false
+  "$ref": "#/definitions/set",
+  "definitions": {
+    "set": {
+      "type": "object",
+      "required": ["kind", "records"],
+      "properties": {
+        "kind": {"const": "set"},
+        "records": {"type": "array"}
+      },
+      "additionalProperties": false
+    }
+  }
 }
