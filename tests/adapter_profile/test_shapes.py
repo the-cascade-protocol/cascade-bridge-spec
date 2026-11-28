@@ -3,7 +3,7 @@ from rdflib import BNode, Literal, URIRef
 from rdflib.namespace import RDF, XSD
 
 import shapes
-from _terms import BRIDGE, MF
+from _terms import BRIDGE, MF, SCHEMA
 from adapter_profile_world import AT_MOST_ONE_CONCERN, THE_CONCERNS
 
 
@@ -58,9 +58,43 @@ class TestTheCrateAndItsTestManifestAsOneGraph:
             crate.graph.remove((result_of_a_conversion_test(crate), BRIDGE.expectedGraph, None))
             assert "bridge:expectedGraph" in "\n".join(shapes.violations(crate))
 
-        def test_reports_a_conversion_result_that_names_no_expected_findings(self, crate):
+        def test_reports_nothing_for_a_conversion_result_that_names_no_findings_since_its_notes_are_not_compared(
+            self, crate
+        ):
             crate.graph.remove((result_of_a_conversion_test(crate), BRIDGE.expectedFindings, None))
-            assert "bridge:expectedFindings" in "\n".join(shapes.violations(crate))
+            assert not list(shapes.violations(crate))
+
+        def test_reports_nothing_for_a_conversion_result_that_names_its_findings_as_rows(self, crate):
+            result = result_of_a_conversion_test(crate)
+            rows = URIRef(str(crate.graph.value(result, BRIDGE.expectedFindings)).replace(".ttl", ".tsv"))
+            crate.graph.add((rows, RDF.type, SCHEMA.MediaObject))
+            crate.graph.remove((result, BRIDGE.expectedFindings, None))
+            crate.graph.add((result, BRIDGE.expectedFindingRows, rows))
+            assert not list(shapes.violations(crate))
+
+        def test_reports_a_conversion_result_that_names_its_rows_by_an_iri_the_crate_describes_as_no_file(self, crate):
+            result = result_of_a_conversion_test(crate)
+            crate.graph.remove((result, BRIDGE.expectedFindings, None))
+            crate.graph.add((result, BRIDGE.expectedFindingRows, URIRef("https://example.org/no-file.tsv")))
+            assert "bridge:expectedFindingRows" in "\n".join(shapes.violations(crate))
+
+        def test_reports_a_conversion_result_that_names_both_its_findings_and_rows(self, crate):
+            result = result_of_a_conversion_test(crate)
+            rows = URIRef(str(crate.graph.value(result, BRIDGE.expectedFindings)).replace(".ttl", ".tsv"))
+            crate.graph.add((rows, RDF.type, SCHEMA.MediaObject))
+            crate.graph.add((result, BRIDGE.expectedFindingRows, rows))
+            assert "at most one of bridge:expectedFindings and bridge:expectedFindingRows" in "\n".join(
+                shapes.violations(crate)
+            )
+
+        def test_reports_a_conversion_result_that_names_two_rows_files(self, crate):
+            result = result_of_a_conversion_test(crate)
+            crate.graph.remove((result, BRIDGE.expectedFindings, None))
+            for name in ("a", "b"):
+                rows = URIRef(f"https://example.org/{name}.tsv")
+                crate.graph.add((rows, RDF.type, SCHEMA.MediaObject))
+                crate.graph.add((result, BRIDGE.expectedFindingRows, rows))
+            assert "bridge:expectedFindingRows" in "\n".join(shapes.violations(crate))
 
         def test_reports_facts_named_by_a_literal_rather_than_a_file_of_the_crate(self, crate):
             action = action_of_a_conversion_test(crate)

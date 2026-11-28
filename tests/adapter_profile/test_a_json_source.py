@@ -7,7 +7,7 @@ import queries
 import source_accounting
 from _json_source import segments_of
 from _terms import BRIDGE, SCHEMA
-from adapter_profile_world import envelope_named, shape_file_messages
+from adapter_profile_world import envelope_named, named_by_rows, shape_file_messages
 
 RECORD_SCHEMA = "schema/example-record.schema.json"
 SET_ENVELOPE = "#envelope-set"
@@ -148,6 +148,16 @@ class TestInputsFindingsAndQueriesOfAJSONSource:
             json_package.edit("fixtures/in/json-0003.json", '"label": 5', '"label": null')
             assert not said(inputs, json_package.crate)
             assert not said(expected_findings, json_package.crate)
+
+        def test_reports_nothing_for_a_json_schema_failure_its_rows_record_at_the_node_it_is_on(self, json_package):
+            named_by_rows(json_package, "json-0003")
+            assert not said(inputs, json_package.crate)
+            assert not said(expected_findings, json_package.crate)
+
+        def test_reports_a_json_schema_failure_its_rows_record_at_another_node(self, json_package):
+            json_package.edit(FINDINGS_0003, 'rdf:value "/version"', 'rdf:value "/accession"')
+            named_by_rows(json_package, "json-0003")
+            assert "/records/0/version: 0 is less than the minimum of 1" in said(inputs, json_package.crate)
 
         def test_reports_a_json_schema_naming_another_draft(self, json_package):
             """reports a JSON schema naming another draft"""

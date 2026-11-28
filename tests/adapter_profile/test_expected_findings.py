@@ -1,3 +1,4 @@
+import pytest
 from rdflib import Graph, URIRef
 from rdflib.namespace import RDF, SH
 
@@ -7,9 +8,14 @@ from _terms import BRIDGE, MF, OA
 from adapter_profile_world import (
     FIXTURE,
     PREFIXES_OF_FINDINGS,
+    THE_GAP,
     a_finding,
+    a_row,
     an_output_validation_finding,
     findings_file,
+    named_by_rows,
+    rows_file,
+    rows_of,
     selected_by,
 )
 
@@ -362,3 +368,139 @@ class TestWhatAnExpectedFindingIsAFindingOf:
             assert len(bodies) == 2, "the two findings have two different bodies"
             assert bodies <= W3C_XML_SCHEMA_RULE_ANCHORS
             assert len({selected_by(committed, finding) for finding in findings}) == 1, "both select the same node"
+
+
+THE_ROW_SAYS_WHAT_THE_FINDING_DOES = {
+    "a record that selects nothing": {"record": "/ExampleRecordSet/ExampleRecord[3]"},
+    "a record selector that selects an attribute": {
+        "record": "/ExampleRecordSet/ExampleRecord[1]/@Version",
+        "refined": None,
+    },
+    "a record selector that selects an element inside a record": {
+        "record": "/ExampleRecordSet/ExampleRecord[1]/Label",
+        "refined": None,
+    },
+    "a refinement that is not an XPath": {"refined": "Note["},
+    "a refinement that selects no node": {"refined": "Absent"},
+    "a refinement that selects two nodes": {"refined": "*"},
+    "a refinement that selects a node of another record": {
+        "record": "/ExampleRecordSet/ExampleRecord[2]",
+        "refined": "../ExampleRecord[1]/Note",
+    },
+    "a refinement rooted at the document": {
+        "record": "/ExampleRecordSet/ExampleRecord[2]",
+        "refined": "/ExampleRecordSet/ExampleRecord[2]/Note",
+    },
+    "a body that is no gap": {"body": "ex:a-gap-the-scheme-does-not-hold"},
+    "a record named another way": {"record": "/ExampleRecordSet/*[local-name()='ExampleRecord'][1]"},
+    "a refinement that selects an attribute": {"refined": "@Version"},
+    "a finding about the document": {"record": "/ExampleRecordSet", "refined": None},
+    "a finding about the document refined to one element": {
+        "record": "/ExampleRecordSet",
+        "refined": "ExampleRecord[1]",
+    },
+}
+
+
+def said_in(package):
+    return [
+        message.replace("example-0001.tsv", "example-0001.ttl") for message in expected_findings.faulty(package.crate)
+    ]
+
+
+def the_same_notes_in_turtle_and_in_rows(turtle, rows, **written):
+    turtle.write(FINDINGS, a_findings_file(**written))
+    text = rows_of((turtle.path / FINDINGS).read_text(encoding="utf-8"))
+    return said_in(turtle), said_in(named_by_rows(rows, "example-0001", text))
+
+
+class TestWhereAnExpectedRowPoints:
+    """Where an expected row points · adapter/profile/must/expected_findings.py, bridge:expectedFindingRows
+
+    A row says what a finding says: the body, the record's address, the address inside it and the value. Its addresses
+    are evaluated against the test's input as those of a finding are, so a test is held to the same verdict whichever
+    form its notes are written in.
+    """
+
+    class TestGivenTheSameNotesInTurtleAndInRows:
+        @pytest.mark.parametrize(
+            "written", THE_ROW_SAYS_WHAT_THE_FINDING_DOES.values(), ids=list(THE_ROW_SAYS_WHAT_THE_FINDING_DOES)
+        )
+        def test_reports_what_the_turtle_reports_and_nothing_else(self, package, another_package, written):
+            as_turtle, as_rows = the_same_notes_in_turtle_and_in_rows(package, another_package, **written)
+            assert as_rows == as_turtle
+
+        def test_reports_a_fault_the_turtle_reports_so_the_comparison_compares_something(
+            self, package, another_package
+        ):
+            as_turtle, as_rows = the_same_notes_in_turtle_and_in_rows(package, another_package, refined="Absent")
+            assert as_rows == as_turtle
+            assert "Absent selects no node of example-0001.xml, where a finding selects exactly one" in as_rows[0]
+
+    class TestGivenARowsFileATestNames:
+        def test_reports_nothing_for_rows_that_select_the_node_each_one_is_about(self, package):
+            named_by_rows(package, "example-0001")
+            assert not list(expected_findings.faulty(package.crate))
+
+        def test_reports_nothing_for_a_file_of_no_rows(self, package):
+            named_by_rows(package, "example-0001", rows_file())
+            assert not list(expected_findings.faulty(package.crate))
+
+        def test_reports_a_rows_file_that_is_not_a_file_in_the_package(self, package):
+            named_by_rows(package, "example-0001")
+            (package.path / "fixtures/findings/example-0001.tsv").unlink()
+            said = "\n".join(expected_findings.faulty(package.crate))
+            assert "bridge:expectedFindingRows names" in said
+            assert "which is not a file in this package" in said
+
+        @pytest.mark.parametrize(
+            ("text", "said"),
+            [
+                ("?body\t?record\n", "line 1 is "),
+                (rows_file(f'<{THE_GAP}>\t"/a"'), "line 2 has 2 cell(s) separated by tabs, where the header has 4"),
+                (rows_file(f"<{THE_GAP}>\t/ExampleRecordSet/ExampleRecord[1]\t\t"), "is not a quoted string"),
+                (rows_file(a_row(value="6")), "line 2: "),
+            ],
+            ids=[
+                "a header that is not the columns",
+                "a row that lost its tabs",
+                "an unquoted record",
+                "a bare number as the value",
+            ],
+        )
+        def test_reports_a_rows_file_it_cannot_read_naming_the_line(self, package, text, said):
+            named_by_rows(package, "example-0001", text)
+            messages = "\n".join(expected_findings.faulty(package.crate))
+            assert "example-0001: example-0001.tsv: " in messages
+            assert said in messages
+
+        def test_reports_a_row_whose_body_is_no_gap_of_the_scheme(self, package):
+            named_by_rows(package, "example-0001", rows_file(a_row(body="https://example.org/synthetic-adapter/v1#x")))
+            assert "is not a gap of the adapter's bridge:gapScheme" in "\n".join(
+                expected_findings.faulty(package.crate)
+            )
+
+        def test_names_the_rows_file_in_what_it_reports_of_an_address(self, package):
+            named_by_rows(package, "example-0001", rows_file(a_row(record="/ExampleRecordSet/ExampleRecord[9]")))
+            assert (
+                "example-0001: example-0001.tsv: /ExampleRecordSet/ExampleRecord[9] selects no node of example-0001.xml"
+            ) in "\n".join(expected_findings.faulty(package.crate))
+
+        def test_holds_the_rows_of_a_json_adapter_to_its_pointers(self, json_package):
+            assert not list(expected_findings.faulty(json_package.crate))
+            named_by_rows(json_package, "json-0001", rows_file(a_row(record="/records/9", at=None)))
+            assert "'/records/9' selects no node of json-0001.json" in "\n".join(
+                expected_findings.faulty(json_package.crate)
+            )
+
+    class TestGivenATestNamingBothFormsOfNotes:
+        def test_checks_each_file_it_names_and_leaves_the_refusal_to_the_shapes(self, package):
+            named_by_rows(package, "example-0001")
+            package.edit(
+                "fixtures/manifest.ttl",
+                "bridge:expectedFindingRows <findings/example-0001.tsv>",
+                "bridge:expectedFindingRows <findings/example-0001.tsv> ;\n    bridge:expectedFindings <findings/example-0001.ttl>",
+            )
+            package.edit(FINDINGS, "ex:no-term-for-a-free-text-note", "ex:a-gap-the-scheme-does-not-hold", times=2)
+            said = "\n".join(expected_findings.faulty(package.crate))
+            assert "example-0001.ttl: https://example.org/synthetic-adapter/v1#a-gap-the-scheme-does-not-hold" in said

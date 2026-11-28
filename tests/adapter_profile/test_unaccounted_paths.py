@@ -1,9 +1,10 @@
+import pytest
 from rdflib import Literal
 
 import unaccounted_paths
 from _accounting import paths_accounted
 from _terms import BRIDGE, MF
-from adapter_profile_world import accounting_of
+from adapter_profile_world import accounting_of, named_by_rows
 
 ACCOUNTING = "vocab/example-accounting.ttl"
 
@@ -126,7 +127,7 @@ class TestAnUnaccountedPathATestCaseExpects:
             said = said_about(crate)
             assert (
                 f"example-0004: names {NOVELTY} by bridge:testsUnaccountedSourcePath, where it has no "
-                "bridge:expectedFindings"
+                "bridge:expectedFindings or bridge:expectedFindingRows"
             ) in said
 
     class TestGivenACaseNamingAPathItTests:
@@ -136,3 +137,28 @@ class TestAnUnaccountedPathATestCaseExpects:
                 f"example-0001: names {NOVELTY} by bridge:testsUnaccountedSourcePath, where its "
                 "bridge:expectedFindings hold no cascade:SourcePathNotAccounted at that path"
             )
+
+    class TestGivenTheCensusInARowsFile:
+        def test_reads_the_census_rows_as_it_reads_the_census_findings(self, package):
+            named_by_rows(package, "example-0004")
+            assert not said_about(package.crate)
+
+        @pytest.mark.parametrize("path", [NOVELTY, THE_LANGUAGE_OF_A_LABEL])
+        def test_reports_a_row_no_entry_or_case_names_as_it_reports_the_finding(self, package, another_package, path):
+            named_by_rows(package, "example-0004")
+            as_rows = said_about(unmarked(package.crate, "example-0004", path))
+            as_turtle = said_about(unmarked(another_package.crate, "example-0004", path))
+            assert as_rows == as_turtle.replace("example-0004.ttl", "example-0004.tsv") != ""
+
+        def test_reports_a_named_path_the_rows_hold_no_census_row_at(self, package):
+            named_by_rows(package, "example-0001")
+            crate = package.crate
+            crate.graph.add((case_named(crate, "example-0001"), BRIDGE.testsUnaccountedSourcePath, Literal(NOVELTY)))
+            assert said_about(crate) == (
+                f"example-0001: names {NOVELTY} by bridge:testsUnaccountedSourcePath, where its "
+                "bridge:expectedFindingRows hold no cascade:SourcePathNotAccounted at that path"
+            )
+
+        def test_reports_nothing_for_rows_that_cannot_be_read_since_another_check_reports_the_fault(self, package):
+            named_by_rows(package, "example-0004", "not rows\n")
+            assert not said_about(package.crate)
