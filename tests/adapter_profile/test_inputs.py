@@ -2,7 +2,7 @@ import pytest
 from rdflib import Literal, URIRef
 
 import inputs
-from _terms import BRIDGE, SCHEMA
+from _terms import BRIDGE, MF, SCHEMA
 from adapter_profile_world import named_by_rows, rows_file
 
 A_DOCUMENT_SCHEMA_HOLDING_EVERY_RECORD_TO_NOTHING = """<?xml version="1.0" encoding="UTF-8"?>
@@ -321,3 +321,9 @@ class TestCommittedInputsHeldToTheirSchemas:
             assert "example-0002-and-example-0007-name-one-record: example-0003.xml" not in (
                 "\n".join(inputs.invalid(package.crate))
             )
+
+    class TestGivenAConversionTestThatNamesNoNotes:
+        def test_reports_a_schema_failure_of_its_input_though_no_notes_record_it(self, crate):
+            test = next(test for test in crate.entries if crate.name_of(test) == "example-0003")
+            crate.graph.remove((crate.graph.value(test, MF.result), BRIDGE.expectedFindings, None))
+            assert "example-0003.xml does not validate against example-set.xsd" in "\n".join(inputs.invalid(crate))

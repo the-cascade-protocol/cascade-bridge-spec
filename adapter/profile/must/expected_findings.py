@@ -1,4 +1,5 @@
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -10,25 +11,43 @@ from rocrate_validator.requirements.python import PyFunctionCheck, check, requir
 
 from _codes import bodies_a_finding_may_carry, no_gap_of_the_scheme
 from _crate import file_name_of
+from _finding_rows import RowsFileError, parse
 from _findings import SHAPES, report_findings, shapes_of, unmet
 from _json_source import RFC_6901, NotJson, parsed, records_of, selected_by, syntax_of
-from _selectors import local_name_of
+from _selectors import local_name_of, notes_named_by
 from _terms import BRIDGE, MF, OA
 
 
 def expected_findings_of(crate):
     for test in crate.entries:
-        result = crate.graph.value(test, MF.result)
-        if result is None:
-            continue
-        findings = crate.graph.value(result, BRIDGE.expectedFindings)
-        if findings is None:
-            continue
         action = crate.graph.value(test, MF.action)
-        if action is None:
-            yield test, findings, None, None
+        source = None if action is None else crate.graph.value(action, BRIDGE.input)
+        envelope = None if action is None else crate.graph.value(action, BRIDGE.envelope)
+        for notes in notes_named_by(crate, test):
+            yield test, notes, source, envelope
+
+
+@dataclass(frozen=True)
+class Address:
+    """Where a finding or a row points: its record's address, the address inside it, and the source a finding names."""
+
+    record: str | None
+    refinement: str | None
+    source: URIRef | None = None
+
+
+def addresses_of(graph):
+    for annotation in graph.subjects(RDF.type, OA.Annotation):
+        target = graph.value(annotation, OA.hasTarget)
+        if target is None:
             continue
-        yield test, findings, crate.graph.value(action, BRIDGE.input), crate.graph.value(action, BRIDGE.envelope)
+        selector = graph.value(target, OA.hasSelector)
+        refined = None if selector is None else graph.value(selector, OA.refinedBy)
+        yield Address(
+            None if selector is None else str(graph.value(selector, RDF.value)),
+            None if refined is None else str(graph.value(refined, RDF.value)),
+            graph.value(target, OA.hasSource),
+        )
 
 
 class Fault(str):
@@ -84,23 +103,19 @@ def about_the_document(document, node):
     return node is document.getroot()
 
 
-def unselected(graph, document, document_name, source, record_name, etree):
+def unselected(addresses, document, document_name, source, record_name, etree):
     records_on_their_own = {}
-    for annotation in graph.subjects(RDF.type, OA.Annotation):
-        target = graph.value(annotation, OA.hasTarget)
-        if target is None:
-            continue
-        named = graph.value(target, OA.hasSource)
+    for address in addresses:
+        named = address.source
         if named is not None and named != source:
             yield (
                 f"a finding names {file_name_of(named)} as its oa:hasSource, "
                 f"where the entry's bridge:input is {document_name}"
             )
             continue
-        selector = graph.value(target, OA.hasSelector)
-        if selector is None:
+        xpath = address.record
+        if xpath is None:
             continue
-        xpath = str(graph.value(selector, RDF.value))
         record = selected(document, xpath, etree, document_name)
         if isinstance(record, Fault):
             yield record
@@ -119,10 +134,9 @@ def unselected(graph, document, document_name, source, record_name, etree):
                 "the adapter's bridge:elementNameOfEachRecord"
             )
             continue
-        refined = graph.value(selector, OA.refinedBy)
-        if refined is None:
+        refinement = address.refinement
+        if refinement is None:
             continue
-        refinement = str(graph.value(refined, RDF.value))
         if rooted_at_the_document(record, refinement, etree, records_on_their_own):
             yield (
                 f"{refinement} is an XPath rooted at {document_name}, "
@@ -173,28 +187,24 @@ def one_of(value, pointer, document_name):
     return chosen[0]
 
 
-def unselected_json(graph, value, document_name, source, record_path):
+def unselected_json(addresses, value, document_name, source, record_path):
     records = set()
     if record_path is not None:
         try:
             records = {tokens for tokens, _ in records_of(value, record_path)}
         except ValueError:
             records = set()
-    for annotation in graph.subjects(RDF.type, OA.Annotation):
-        target = graph.value(annotation, OA.hasTarget)
-        if target is None:
-            continue
-        named = graph.value(target, OA.hasSource)
+    for address in addresses:
+        named = address.source
         if named is not None and named != source:
             yield (
                 f"a finding names {file_name_of(named)} as its oa:hasSource, "
                 f"where the entry's bridge:input is {document_name}"
             )
             continue
-        selector = graph.value(target, OA.hasSelector)
-        if selector is None:
+        pointer = address.record
+        if pointer is None:
             continue
-        pointer = str(graph.value(selector, RDF.value))
         record = one_of(value, pointer, document_name)
         if isinstance(record, Fault):
             yield record
@@ -207,10 +217,9 @@ def unselected_json(graph, value, document_name, source, record_path):
                 f"{record_path}, its envelope's bridge:jsonPathOfEachRecord, selects"
             )
             continue
-        refined = graph.value(selector, OA.refinedBy)
-        if refined is None:
+        if address.refinement is None:
             continue
-        within = one_of(node, str(graph.value(refined, RDF.value)), f"the record {pointer!r} selects")
+        within = one_of(node, address.refinement, f"the record {pointer!r} selects")
         if isinstance(within, Fault):
             yield within
 
@@ -231,34 +240,46 @@ def faulty(crate):
     no_gap = no_gap_of_the_scheme(crate)
     record_name = str(crate.graph.value(crate.root, BRIDGE.elementNameOfEachRecord) or "")
     json = syntax_of(crate) == "json"
-    for test, findings, source, envelope in entries:
+    for test, notes, source, envelope in entries:
         name = crate.name_of(test)
-        path = crate.file_at(findings)
+        path = crate.file_at(notes.iri)
         if path is None:
-            yield f"{name}: bridge:expectedFindings names {findings}, which is not a file in this package"
+            yield f"{name}: {notes.named_by} names {notes.iri}, which is not a file in this package"
             continue
-        graph = Graph()
-        try:
-            graph.parse(path, format="turtle", publicID=str(findings))
-        except Exception as error:
-            yield f"{name}: {path.name} does not parse as Turtle\n{error}"
-            continue
-        if not len(graph):
-            continue
-        if (None, RDF.type, OA.Annotation) not in graph:
-            yield (
-                f"{name}: {path.name} holds statements and carries no oa:Annotation, where an entry's "
-                "bridge:expectedFindings is every finding its input produces, each one an oa:Annotation, "
-                "and is empty where it produces none"
-            )
-            continue
-        for message in unmet(graph, shapes):
-            yield f"{name}: {path.name}: {message}"
-        for body in sorted(set(graph.objects(None, OA.hasBody))):
+        if notes.rows:
+            try:
+                rows = parse(path.read_text(encoding="utf-8"))
+            except (RowsFileError, UnicodeDecodeError) as error:
+                yield f"{name}: {path.name}: {error}"
+                continue
+            bodies = {URIRef(row.body) for row in rows}
+            addresses = [Address(row.record, row.at) for row in rows]
+        else:
+            graph = Graph()
+            try:
+                graph.parse(path, format="turtle", publicID=str(notes.iri))
+            except Exception as error:
+                yield f"{name}: {path.name} does not parse as Turtle\n{error}"
+                continue
+            if not len(graph):
+                continue
+            if (None, RDF.type, OA.Annotation) not in graph:
+                yield (
+                    f"{name}: {path.name} holds statements and carries no oa:Annotation, where an entry's "
+                    "bridge:expectedFindings is every finding its input produces, each one an oa:Annotation, "
+                    "and is empty where it produces none"
+                )
+                continue
+            for message in unmet(graph, shapes):
+                yield f"{name}: {path.name}: {message}"
+            bodies = set(graph.objects(None, OA.hasBody))
+            addresses = list(addresses_of(graph))
+        for body in sorted(bodies):
             if isinstance(body, URIRef) and body not in coded:
                 yield f"{name}: {path.name}: {body} {no_gap}"
-        for message in sorted(set(of_the_wrong_kind(graph, json))):
-            yield f"{name}: {path.name}: {message}"
+        if not notes.rows:
+            for message in sorted(set(of_the_wrong_kind(graph, json))):
+                yield f"{name}: {path.name}: {message}"
         input_path = None if source is None else crate.file_at(source)
         if input_path is None:
             continue
@@ -269,7 +290,7 @@ def faulty(crate):
                 continue
             record_path = None if envelope is None else crate.graph.value(envelope, BRIDGE.jsonPathOfEachRecord)
             for message in unselected_json(
-                graph, value, input_path.name, source, None if record_path is None else str(record_path)
+                addresses, value, input_path.name, source, None if record_path is None else str(record_path)
             ):
                 yield f"{name}: {path.name}: {message}"
             continue
@@ -277,13 +298,13 @@ def faulty(crate):
             document = etree.parse(str(input_path))
         except etree.Error:
             continue
-        for message in unselected(graph, document, input_path.name, source, record_name, etree):
+        for message in unselected(addresses, document, input_path.name, source, record_name, etree):
             yield f"{name}: {path.name}: {message}"
 
 
 @requirement(name="Expected findings")
 class ExpectedFindings(PyFunctionCheck):
-    """Every findings file a test names is a Turtle graph of Web Annotations, each selecting one node of the entry's input."""
+    """Every findings file a test names is a Turtle graph of Web Annotations or a file of rows, each selecting one node of the entry's input."""
 
     @check(name="every expected finding selects the node it is about")
     def run_check(self, context: ValidationContext) -> bool:

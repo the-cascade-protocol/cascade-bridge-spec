@@ -501,6 +501,6 @@ class TestWhereAnExpectedRowPoints:
                 "bridge:expectedFindingRows <findings/example-0001.tsv>",
                 "bridge:expectedFindingRows <findings/example-0001.tsv> ;\n    bridge:expectedFindings <findings/example-0001.ttl>",
             )
-            package.edit(FINDINGS, "ex:no-term-for-a-free-text-note", "ex:a-gap-the-scheme-does-not-hold", times=2)
+            package.write(FINDINGS, a_findings_file(body="ex:a-gap-the-scheme-does-not-hold"))
             said = "\n".join(expected_findings.faulty(package.crate))
             assert "example-0001.ttl: https://example.org/synthetic-adapter/v1#a-gap-the-scheme-does-not-hold" in said

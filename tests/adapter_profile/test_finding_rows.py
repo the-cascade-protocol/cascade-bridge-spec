@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from rdflib import Literal, URIRef
 from rdflib.namespace import XSD
@@ -199,7 +201,9 @@ class TestReadingAFileOfRows:
 
         @pytest.mark.parametrize("cell", ["0", "-1", "two", "2.0", "+2", '"2"', " 2"])
         def test_refuses_what_is_no_positive_integer_written_bare(self, cell):
-            assert refused(one_row('"/a"', "", "", cell, header=WITH_A_COUNT)) == f'line 2: "{cell}" is no count'
+            assert (
+                refused(one_row('"/a"', "", "", cell, header=WITH_A_COUNT)) == f"line 2: {json.dumps(cell)} is no count"
+            )
 
     class TestGivenTheSameFindingWrittenTwice:
         def test_keeps_both_rows_and_their_order_matters_to_nothing(self):
