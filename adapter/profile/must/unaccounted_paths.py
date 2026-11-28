@@ -21,7 +21,11 @@ def census_paths_in(notes):
         rows = rows_in(notes.path)
         if rows is None:
             return None
-        return {str(row.value) for row in rows if URIRef(row.body) == CASCADE.SourcePathNotAccounted and row.value}
+        return {
+            str(row.value)
+            for row in rows
+            if URIRef(row.body) == CASCADE.SourcePathNotAccounted and row.value is not None
+        }
     graph = Graph()
     try:
         graph.parse(notes.path, format="turtle", publicID=str(notes.iri))

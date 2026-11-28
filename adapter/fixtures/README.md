@@ -44,7 +44,9 @@ whole document, as a JSON Pointer writes it), at `/label` inside the record (`?a
 - **The file** is UTF-8, tab-separated, a line feed ending each line, no empty line and no comment. Line 1 is exactly
   `?body`, `?record`, `?at` and `?value`, tab-separated, with `?count` after them where a row has one. A row has as many
   cells as the header, so a row whose last cells are empty keeps its tabs.
-- **`?body`** is the gap's IRI in angle brackets, written in full: no prefix, no relative IRI.
+- **`?body`** is the IRI in angle brackets, written in full (no prefix, no relative IRI), of the note's body: a gap of the
+  adapter's scheme, or one a Bridge writes itself (a rule of the source schema, a `sh:` constraint component,
+  `bridge:predicateNotDeclared`, `cascade:SourcePathNotAccounted`).
 - **`?record`** is required, in double quotes: the address of the record as the finding writes it, an XPath for an XML
   source and a JSON Pointer for a JSON one. `""` is the pointer of the whole document, and a finding about an XML
   document selects its document element.
@@ -62,7 +64,8 @@ whole document, as a JSON Pointer writes it), at `/label` inside the record (`?a
   a note written once fails the test. Two addresses are equal when they select the same one node of the input, so any
   XPath or pointer that selects the node will do, and one that selects no node, or more than one, fails.
 - **A row holds no severity**: it follows from the gap, the `sh:resultSeverity` its concept declares in the adapter's gap
-  scheme or `sh:Info`, and a Bridge refuses a note written at another. It holds no `sh:resultPath` and no
+  scheme or `sh:Info`, and a Bridge refuses a note its findings query or the gap scheme writes at another (a note a Bridge
+  writes itself is held to the same, so a test with no rows file is not). It holds no `sh:resultPath` and no
   `sh:focusNode` either, so a note about the output's shapes is listed by its body and record alone. A note with a
   predicate besides these columns cannot be a row, and a Bridge refuses to write one.
 

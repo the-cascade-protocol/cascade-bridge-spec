@@ -21,6 +21,23 @@ names the path, the occurrence's address, and the class owed and the properties 
 only a finding (*Reported by the adapter*), the gaps looked for. `convert` is unchanged:
 findings are data there, never failures ([`library.md`](library.md)).
 
+**Fail an entry whose findings are not what the test names.** `test` reports a conversion entry `earl:failed`, with
+`bridge:findingsAreWhatTheTestNames` as the `bridge:failedCheck` of its result, when:
+
+- the findings it produces are not the notes its result names, in either form (`bridge:expectedFindings` or
+  `bridge:expectedFindingRows`): a finding with no note, a note with no finding, an address that selects no node or more
+  than one, or, naming rows, a finding a row cannot hold ([`bridge:IsomorphicConversionTest`](../vocab/bridge.ttl));
+- the notes file it names cannot be read, rows or Turtle;
+- whether or not the test names a notes file, the conversion draws a `cascade:SourcePathNotAccounted` at a path the test
+  does not name by `bridge:testsUnaccountedSourcePath`, or the test names a path at which it draws none;
+- the test names no notes file, and the conversion writes a finding of a broken source schema rule, of the produced
+  graph at `sh:Violation`, `bridge:predicateNotDeclared` or `bridge:addressNotOneNode`: a test whose input breaks one of
+  these on purpose names the findings that say so.
+
+It is one check, not one for each, because an author fixes each in one place: the notes the test names, or what the
+conversion writes. An entry may fail both this check and the accounting check above, and `bridge:failedCheck` then
+names both. A graph that is not the expected graph fails the entry and names no check.
+
 **Owed.** An occurrence is owed when the accounting marks its path `bridge:carried` or `bridge:carriedInPart`, or its
 path's entry (the entry that stands for the path as the record writes it, [by its form](../adapter/README.md#saying-where-a-place-stands-in-each-form-of-a-path))
 names a `bridge:adapterReportsGap`; its value is not empty; and no child of its element at another path is empty and carried as one of the same properties (one
