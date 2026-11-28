@@ -55,7 +55,7 @@ the report. The line is read by an author, not by tooling, and its words may be 
 ## `convert`
 
 ```
-convert <adapter directory> <document> [--envelope <iri>] [--facts <file>] [--out <file>] [--findings <file>] [--format turtle|ntriples] [--vocabularies <directory>] [--owed]
+convert <adapter directory> <document> [--envelope <iri>] [--facts <file>] [--out <file>] [--findings <file>] [--finding-rows <file>] [--format turtle|ntriples] [--vocabularies <directory>] [--owed]
 ```
 
 The library's `convert`, on the adapter loaded from `<adapter directory>` and,
@@ -71,6 +71,11 @@ The graph goes to `--out`, or to standard output, which carries the graph and
 nothing else. `--findings` asks the library for the findings and the census, and
 is where they go, never to standard output; without it, neither is asked for.
 Where the library returns none, a run given `--findings` produces nothing.
+
+An engine may offer `--finding-rows <file>`, on the same terms as `--owed`: it asks for what `--findings` asks for, and
+writes the findings as the file a test names by `bridge:expectedFindingRows`, one line each, sorted, with the count column
+only where a finding carries a count ([`../adapter/fixtures/README.md`](../adapter/fixtures/README.md#notes-and-the-file-that-lists-them)).
+It refuses a finding a row cannot say instead of writing the file, and may be given with `--findings`.
 
 **The exit code is the whole of what a caller learns**, because `convert` writes
 no report: zero when the graph was produced, non-zero when it was not, and
