@@ -52,6 +52,7 @@ MUST_FAIL_BY_THE_FINDINGS = [
     "a-census-path-the-test-names-and-nothing-draws",
     "a-census-the-rows-list-without-its-count",
     "a-census-the-test-does-not-name",
+    "a-finding-with-a-message-the-rows-write-without-it",
     "a-language-tagged-value-the-rows-write-as-a-string",
     "a-language-tagged-value-the-rows-write-with-another-tag",
     "a-typed-value-the-rows-write-as-a-string",
