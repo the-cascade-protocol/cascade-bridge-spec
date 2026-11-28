@@ -1,9 +1,11 @@
+from types import SimpleNamespace
+
 import pytest
 from rdflib import Literal
 
 import unaccounted_paths
 from _accounting import paths_accounted
-from _terms import BRIDGE, MF
+from _terms import BRIDGE, CASCADE, MF
 from adapter_profile_world import accounting_of, named_by_rows
 
 ACCOUNTING = "vocab/example-accounting.ttl"
@@ -154,6 +156,11 @@ class TestAnUnaccountedPathATestCaseExpects:
                 f"example-0001: names {NOVELTY} by bridge:testsUnaccountedSourcePath, where its "
                 "bridge:expectedFindingRows hold no cascade:SourcePathNotAccounted at that path"
             )
+
+        def test_keeps_a_census_row_whose_value_is_the_empty_string_as_it_keeps_the_finding(self, tmp_path):
+            file = tmp_path / "rows.tsv"
+            file.write_bytes(f'?body\t?record\t?at\t?value\n<{CASCADE.SourcePathNotAccounted}>\t""\t\t""\n'.encode())
+            assert unaccounted_paths.census_paths_in(SimpleNamespace(rows=True, path=file)) == {""}
 
         def test_reports_nothing_for_rows_that_cannot_be_read_since_another_check_reports_the_fault(self, package):
             named_by_rows(package, "example-0004", "not rows\n")
