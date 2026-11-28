@@ -1,14 +1,32 @@
 import json
+from pathlib import Path
 
 import pytest
 from rdflib import Literal, URIRef
 from rdflib.namespace import XSD
 
-from _finding_rows import Row, RowsFileError, parse
+from _finding_rows import Row, RowsFileError, parse, parse_file
+from _selectors import rows_in
 
 BODY = "https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note"
 HEADER = "?body\t?record\t?at\t?value"
 WITH_A_COUNT = HEADER + "\t?count"
+
+
+TABLE = Path(__file__).resolve().parents[2] / "fixtures" / "finding-rows"
+VERDICTS = json.loads((TABLE / "verdicts.json").read_text(encoding="utf-8"))
+
+
+def written_as_in_the_table(value):
+    if value is None:
+        return None
+    if isinstance(value, URIRef):
+        return {"iri": str(value)}
+    if value.language:
+        return {"language": [str(value), value.language]}
+    if value.datatype:
+        return {"typed": [str(value), str(value.datatype)]}
+    return {"plain": str(value)}
 
 
 def one_row(*cells, header=HEADER):
@@ -209,3 +227,43 @@ class TestReadingAFileOfRows:
         def test_keeps_both_rows_and_their_order_matters_to_nothing(self):
             text = one_row('"/a"', "", "") + f'<{BODY}>\t"/a"\t\t\n'
             assert len(parse(text)) == 2
+
+    class TestGivenAFileOfTheTableTheBridgesReadTo:
+        def test_has_a_verdict_for_each_file_of_the_folder_and_a_file_for_each_verdict(self):
+            assert sorted(VERDICTS) == sorted(file.name for file in TABLE.glob("*.tsv"))
+
+        @pytest.mark.parametrize("name", sorted(VERDICTS))
+        def test_reads_it_as_its_verdict_says(self, name):
+            verdict = VERDICTS[name]
+            if "refused_at_line" in verdict:
+                with pytest.raises(RowsFileError, match=rf"^line {verdict['refused_at_line']}(?!\d)"):
+                    parse_file(TABLE / name)
+                return
+            rows = [
+                {
+                    "body": row.body,
+                    "record": row.record,
+                    "at": row.at,
+                    "value": written_as_in_the_table(row.value),
+                    "count": row.count,
+                }
+                for row in parse_file(TABLE / name)
+            ]
+            assert rows == verdict["reads_as"]
+
+    class TestGivenAFileOnDisk:
+        def test_reads_a_carriage_return_inside_a_quoted_cell_as_text(self, tmp_path):
+            file = tmp_path / "rows.tsv"
+            file.write_bytes(f'{HEADER}\n<{BODY}>\t"a\rb"\t\t\n'.encode())
+            assert [row.record for row in parse_file(file)] == ["a\rb"]
+
+        def test_refuses_a_file_whose_lines_end_in_a_carriage_return_alone(self, tmp_path):
+            file = tmp_path / "rows.tsv"
+            file.write_bytes(f'{HEADER}\r<{BODY}>\t"/a"\t\t\r'.encode())
+            with pytest.raises(RowsFileError, match=r"^line 1 is "):
+                parse_file(file)
+
+        def test_is_read_as_rows_by_what_the_checks_select_with(self, tmp_path):
+            file = tmp_path / "rows.tsv"
+            file.write_bytes(f'{HEADER}\n<{BODY}>\t"a\rb"\t\t\n'.encode())
+            assert [row.record for row in rows_in(file)] == ["a\rb"]

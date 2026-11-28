@@ -446,6 +446,10 @@ class TestWhereAnExpectedRowPoints:
             named_by_rows(package, "example-0001", rows_file())
             assert not list(expected_findings.faulty(package.crate))
 
+        def test_reads_a_carriage_return_alone_inside_a_quoted_cell_as_text(self, package):
+            named_by_rows(package, "example-0001", rows_file(a_row(value='"a\rb"')))
+            assert not list(expected_findings.faulty(package.crate))
+
         def test_reports_a_rows_file_that_is_not_a_file_in_the_package(self, package):
             named_by_rows(package, "example-0001")
             (package.path / "fixtures/findings/example-0001.tsv").unlink()

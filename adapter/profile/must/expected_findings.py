@@ -11,7 +11,7 @@ from rocrate_validator.requirements.python import PyFunctionCheck, check, requir
 
 from _codes import bodies_a_finding_may_carry, no_gap_of_the_scheme
 from _crate import file_name_of
-from _finding_rows import RowsFileError, parse
+from _finding_rows import RowsFileError, parse_file
 from _findings import SHAPES, report_findings, shapes_of, unmet
 from _json_source import RFC_6901, NotJson, parsed, records_of, selected_by, syntax_of
 from _selectors import local_name_of, notes_named_by
@@ -248,7 +248,7 @@ def faulty(crate):
             continue
         if notes.rows:
             try:
-                rows = parse(path.read_text(encoding="utf-8"))
+                rows = parse_file(path)
             except (RowsFileError, UnicodeDecodeError) as error:
                 yield f"{name}: {path.name}: {error}"
                 continue

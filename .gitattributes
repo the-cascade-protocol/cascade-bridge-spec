@@ -12,3 +12,4 @@
 *.sparql text eol=lf
 *.rq     text eol=lf
 *.gz     -text
+fixtures/finding-rows/*.tsv -text

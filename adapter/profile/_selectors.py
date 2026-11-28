@@ -5,7 +5,7 @@ from rdflib import Graph, URIRef
 from rdflib.namespace import RDF, SH
 
 from _codes import BODIES_OF_A_SCHEMA_FAILURE
-from _finding_rows import RowsFileError, parse
+from _finding_rows import RowsFileError, parse_file
 from _json_source import selected_by
 from _terms import BRIDGE, MF, OA
 
@@ -67,7 +67,7 @@ def notes_named_by(crate, test):
 def rows_in(path):
     """The rows a file holds, or None where it cannot be read as rows: another check reports that."""
     try:
-        return parse(path.read_text(encoding="utf-8"))
+        return parse_file(path)
     except (RowsFileError, UnicodeDecodeError):
         return None
 

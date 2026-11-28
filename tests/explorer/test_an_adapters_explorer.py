@@ -689,6 +689,19 @@ def explorer_of_an_accounting(tmp_path_factory, accounting):
 
 
 @pytest.fixture(scope="module")
+def explorer_with_a_carriage_return_alone_inside_a_row(tmp_path_factory):
+    rows = {
+        **ROWS,
+        "category-coded-at-length": f'?body\t?record\t?at\t?value\n{THE_GAP_ROW}\t""\t"/category/text"\t"a\rb"\n',
+    }
+    adapter = tmp_path_factory.mktemp("adapter")
+    commit = an_adapter(adapter, manifest=MANIFEST_OF_ROWS, findings={}, rows=rows)
+    vocabulary = tmp_path_factory.mktemp("vocabulary")
+    write(vocabulary / "ontologies" / "example.ttl", PREFIXES + VOCABULARY)
+    return explore(tmp_path_factory, (adapter, vocabulary, commit))
+
+
+@pytest.fixture(scope="module")
 def explorer_with_an_accounting_of_places(tmp_path_factory):
     return explorer_of_an_accounting(tmp_path_factory, ACCOUNTING_OF_PLACES)
 
@@ -1611,6 +1624,12 @@ class TestAnAdaptersExplorer:
             assert rows_input == turtle_input == ['"text": "Vital signs"']
             shown = case["expectedFindings"]["text"].split("\n")
             assert [shown[at - 1].split("\t")[0] for at in rows_lines] == [THE_GAP_ROW]
+
+        def test_reads_a_carriage_return_alone_inside_a_row_as_text(
+            self, explorer_with_a_carriage_return_alone_inside_a_row
+        ):
+            case = explorer_with_a_carriage_return_alone_inside_a_row.case("category-coded-at-length")
+            assert case["expectedFindings"]["empty"] is False
 
         def test_traces_the_gap_to_the_same_case(self, explorer, explorer_with_findings_as_rows):
             assert explorer_with_findings_as_rows.mapping("/category/text")["case"] == "category-coded-at-length"

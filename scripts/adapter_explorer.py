@@ -580,6 +580,10 @@ def row_selectors_by_line(text, body):
     return by_line
 
 
+def text_of(file):
+    return file.read_text(encoding="utf-8")
+
+
 def read_cases(adapter):
     cases = []
     head = adapter.manifest.value(adapter.manifest_iri, MF.entries)
@@ -599,7 +603,7 @@ def read_cases(adapter):
         }
         if not files["expectedFindings"].is_file():
             del files["expectedFindings"]
-        texts = {role: file.read_text(encoding="utf-8") for role, file in files.items()}
+        texts = {role: text_of(file) for role, file in files.items()}
         graph = Graph().parse(data=texts["expectedGraph"], format=guess_format(str(files["expectedGraph"])))
         findings = Graph()
         rows = adapter.manifest.value(result, BRIDGE.expectedFindingRows) is not None

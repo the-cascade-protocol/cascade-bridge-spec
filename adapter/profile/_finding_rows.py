@@ -153,3 +153,8 @@ def parse(text):
         except ValueError as error:
             raise RowsFileError(f"line {number}: {error}") from error
     return rows
+
+
+def parse_file(path):
+    """The rows a file holds, or a RowsFileError naming the line that cannot be read."""
+    return parse(path.read_text(encoding="utf-8"))
