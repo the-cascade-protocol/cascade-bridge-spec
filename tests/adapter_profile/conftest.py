@@ -78,6 +78,11 @@ def package(tmp_path):
 
 
 @pytest.fixture
+def another_package(tmp_path):
+    return Package(tmp_path / "another" / "package")
+
+
+@pytest.fixture
 def tracked_package(tmp_path):
     return Package(tmp_path / "package", tracked=True)
 

@@ -220,6 +220,18 @@
           "@id": "fixtures/findings/example-0008.ttl"
         },
         {
+          "@id": "fixtures/findings/example-0001-with-its-notes-as-rows.tsv"
+        },
+        {
+          "@id": "fixtures/findings/example-0003-with-its-notes-as-rows.tsv"
+        },
+        {
+          "@id": "fixtures/findings/example-0004-with-its-notes-as-rows.tsv"
+        },
+        {
+          "@id": "fixtures/findings/example-0005-with-its-notes-as-rows.tsv"
+        },
+        {
           "@id": "bench/manifest.json"
         },
         {
@@ -391,6 +403,62 @@
       "sha256": "30ffe2a1738e3a893227e32c0b67e4331f8dd54566eda0efc8461aec0ef1d580",
       "isBasedOn": {
         "@id": "fixtures/in/example-0008.xml"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
+      "@id": "fixtures/findings/example-0001-with-its-notes-as-rows.tsv",
+      "@type": "File",
+      "name": "Expected finding rows for example-0001-with-its-notes-as-rows",
+      "encodingFormat": "text/tab-separated-values",
+      "contentSize": "541",
+      "sha256": "0bb50c0c7aaed9ee34fc1c1a0c78ae1cfd76162e204a08069e00c575288fbe2d",
+      "isBasedOn": {
+        "@id": "fixtures/in/example-0001.xml"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
+      "@id": "fixtures/findings/example-0003-with-its-notes-as-rows.tsv",
+      "@type": "File",
+      "name": "Expected finding rows for example-0003-with-its-notes-as-rows",
+      "encodingFormat": "text/tab-separated-values",
+      "contentSize": "192",
+      "sha256": "b5af626c5db2b489a2219f1cb4bc19eec1c31779dbe7ae1a29fc6922791281cc",
+      "isBasedOn": {
+        "@id": "fixtures/in/example-0003.xml"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
+      "@id": "fixtures/findings/example-0004-with-its-notes-as-rows.tsv",
+      "@type": "File",
+      "name": "Expected finding rows for example-0004-with-its-notes-as-rows",
+      "encodingFormat": "text/tab-separated-values",
+      "contentSize": "645",
+      "sha256": "3390c4568c88d1452ea281cea25ff493eddf60890e03fce6009fa9c32d69233d",
+      "isBasedOn": {
+        "@id": "fixtures/in/example-0004.xml"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      }
+    },
+    {
+      "@id": "fixtures/findings/example-0005-with-its-notes-as-rows.tsv",
+      "@type": "File",
+      "name": "Expected finding rows for example-0005-with-its-notes-as-rows",
+      "encodingFormat": "text/tab-separated-values",
+      "contentSize": "1274",
+      "sha256": "4c6ac4dbfe41aa50c15a6edac2ce4d7e65263c2fc017014e12f0db6e61dce70a",
+      "isBasedOn": {
+        "@id": "fixtures/in/example-0005.xml"
       },
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"

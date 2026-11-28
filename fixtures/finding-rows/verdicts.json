@@ -1,0 +1,507 @@
+{
+ "a-bare-quote-inside-a-string.tsv": {
+  "refused_at_line": 2
+ },
+ "a-blank-line-between-rows.tsv": {
+  "refused_at_line": 3
+ },
+ "a-lone-backslash-at-the-end.tsv": {
+  "refused_at_line": 2
+ },
+ "a-record-without-quotes.tsv": {
+  "refused_at_line": 2
+ },
+ "a-row-of-five-cells-under-four.tsv": {
+  "refused_at_line": 2
+ },
+ "a-row-of-four-cells-under-five.tsv": {
+  "refused_at_line": 2
+ },
+ "a-row-of-two-cells.tsv": {
+  "refused_at_line": 2
+ },
+ "an-empty-record-cell.tsv": {
+  "refused_at_line": 2
+ },
+ "body-empty-brackets.tsv": {
+  "refused_at_line": 2
+ },
+ "body-with-a-space.tsv": {
+  "refused_at_line": 2
+ },
+ "body-without-angle-brackets.tsv": {
+  "refused_at_line": 2
+ },
+ "byte-order-mark.tsv": {
+  "refused_at_line": 1
+ },
+ "carriage-return-alone-after-the-first-row.tsv": {
+  "refused_at_line": 2
+ },
+ "carriage-return-alone-as-every-line-end.tsv": {
+  "refused_at_line": 1
+ },
+ "carriage-return-alone-inside-a-quoted-cell.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "a\rb",
+    "value": null
+   }
+  ]
+ },
+ "count-absent.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": null
+   }
+  ]
+ },
+ "count-in-words.tsv": {
+  "refused_at_line": 2
+ },
+ "count-negative.tsv": {
+  "refused_at_line": 2
+ },
+ "count-of-2-to-the-64.tsv": {
+  "refused_at_line": 2
+ },
+ "count-of-arabic-indic-digits.tsv": {
+  "refused_at_line": 2
+ },
+ "count-of-one.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": null
+   }
+  ]
+ },
+ "count-of-seven-written-007.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": 7,
+    "record": "/a",
+    "value": null
+   }
+  ]
+ },
+ "count-of-the-largest-64-bit-integer.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": 18446744073709551615,
+    "record": "/a",
+    "value": null
+   }
+  ]
+ },
+ "count-of-two.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": 2,
+    "record": "/a",
+    "value": null
+   }
+  ]
+ },
+ "count-of-zero.tsv": {
+  "refused_at_line": 2
+ },
+ "count-quoted.tsv": {
+  "refused_at_line": 2
+ },
+ "count-with-a-fraction.tsv": {
+  "refused_at_line": 2
+ },
+ "count-with-a-plus.tsv": {
+  "refused_at_line": 2
+ },
+ "count-with-a-space.tsv": {
+  "refused_at_line": 2
+ },
+ "crlf-line-ends-no-final-newline.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": null
+   }
+  ]
+ },
+ "crlf-line-ends.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": null
+   }
+  ]
+ },
+ "empty-cells-after-the-record.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "",
+    "value": null
+   }
+  ]
+ },
+ "empty-file.tsv": {
+  "refused_at_line": 1
+ },
+ "empty-string-against-empty-cell.tsv": {
+  "reads_as": [
+   {
+    "at": "",
+    "body": "urn:x:b",
+    "count": null,
+    "record": "",
+    "value": {
+     "plain": ""
+    }
+   }
+  ]
+ },
+ "escape-an-unknown-letter.tsv": {
+  "refused_at_line": 2
+ },
+ "escape-big-u-of-a-surrogate.tsv": {
+  "refused_at_line": 2
+ },
+ "escape-big-u-of-eight-digits.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "😀",
+    "value": null
+   }
+  ]
+ },
+ "escape-big-u-past-the-last-character.tsv": {
+  "refused_at_line": 2
+ },
+ "escape-of-a-quote-and-a-backslash.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "a\"b\\c",
+    "value": null
+   }
+  ]
+ },
+ "escape-u-of-a-high-surrogate.tsv": {
+  "refused_at_line": 2
+ },
+ "escape-u-of-a-low-surrogate.tsv": {
+  "refused_at_line": 2
+ },
+ "escape-u-of-a-surrogate-pair.tsv": {
+  "refused_at_line": 2
+ },
+ "escape-u-of-four-digits.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "A",
+    "value": null
+   }
+  ]
+ },
+ "escape-u-of-three-digits.tsv": {
+  "refused_at_line": 2
+ },
+ "escape-u-with-a-minus.tsv": {
+  "refused_at_line": 2
+ },
+ "escape-u-with-a-plus.tsv": {
+  "refused_at_line": 2
+ },
+ "escapes-of-a-tab-a-line-feed-and-a-carriage-return.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "a\tb\nc\rd",
+    "value": null
+   }
+  ]
+ },
+ "header-an-unknown-column.tsv": {
+  "refused_at_line": 1
+ },
+ "header-columns-out-of-order.tsv": {
+  "refused_at_line": 1
+ },
+ "header-only-no-final-newline.tsv": {
+  "reads_as": []
+ },
+ "header-only-with-final-newline.tsv": {
+  "reads_as": []
+ },
+ "header-with-count-only.tsv": {
+  "reads_as": []
+ },
+ "non-ascii-text.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "é 中",
+    "value": null
+   }
+  ]
+ },
+ "one-row-no-final-newline.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": null
+   }
+  ]
+ },
+ "one-row-with-final-newline.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": null
+   }
+  ]
+ },
+ "two-blank-lines-at-the-end.tsv": {
+  "refused_at_line": 3
+ },
+ "value-bare-number.tsv": {
+  "refused_at_line": 2
+ },
+ "value-blank-node.tsv": {
+  "refused_at_line": 2
+ },
+ "value-datatype-empty.tsv": {
+  "refused_at_line": 2
+ },
+ "value-datatype-not-in-brackets.tsv": {
+  "refused_at_line": 2
+ },
+ "value-datatype-relative.tsv": {
+  "refused_at_line": 2
+ },
+ "value-datatype-with-a-backslash.tsv": {
+  "refused_at_line": 2
+ },
+ "value-datatype-with-a-brace.tsv": {
+  "refused_at_line": 2
+ },
+ "value-iri-empty.tsv": {
+  "refused_at_line": 2
+ },
+ "value-iri-http.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "iri": "http://example.org/v"
+    }
+   }
+  ]
+ },
+ "value-iri-relative.tsv": {
+  "refused_at_line": 2
+ },
+ "value-iri-with-a-space.tsv": {
+  "refused_at_line": 2
+ },
+ "value-iri.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "iri": "urn:x:v"
+    }
+   }
+  ]
+ },
+ "value-language-tag-empty.tsv": {
+  "refused_at_line": 2
+ },
+ "value-language-tag-ending-in-a-singleton.tsv": {
+  "refused_at_line": 2
+ },
+ "value-language-tag-is-lowercased.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "language": [
+      "bonjour",
+      "fr-ca"
+     ]
+    }
+   }
+  ]
+ },
+ "value-language-tag-of-nine-letters.tsv": {
+  "refused_at_line": 2
+ },
+ "value-language-tag-private-use.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "language": [
+      "b",
+      "x-private"
+     ]
+    }
+   }
+  ]
+ },
+ "value-language-tag-starting-with-a-digit.tsv": {
+  "refused_at_line": 2
+ },
+ "value-language-tag-with-a-region.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "language": [
+      "b",
+      "en-gb"
+     ]
+    }
+   }
+  ]
+ },
+ "value-language-tag-with-a-script-and-region.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "language": [
+      "b",
+      "zh-hant-tw"
+     ]
+    }
+   }
+  ]
+ },
+ "value-language-tag-with-a-subtag-of-nine-letters.tsv": {
+  "refused_at_line": 2
+ },
+ "value-language-tag-with-an-underscore.tsv": {
+  "refused_at_line": 2
+ },
+ "value-language-tagged.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "language": [
+      "bonjour",
+      "fr"
+     ]
+    }
+   }
+  ]
+ },
+ "value-plain-string.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "plain": "x"
+    }
+   }
+  ]
+ },
+ "value-text-after-the-closing-quote.tsv": {
+  "refused_at_line": 2
+ },
+ "value-typed-xsd-string-is-plain.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "plain": "x"
+    }
+   }
+  ]
+ },
+ "value-typed.tsv": {
+  "reads_as": [
+   {
+    "at": null,
+    "body": "urn:x:b",
+    "count": null,
+    "record": "/a",
+    "value": {
+     "typed": [
+      "6",
+      "http://www.w3.org/2001/XMLSchema#integer"
+     ]
+    }
+   }
+  ]
+ }
+}

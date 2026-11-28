@@ -1,9 +1,12 @@
+from types import SimpleNamespace
+
+import pytest
 from rdflib import Literal
 
 import unaccounted_paths
 from _accounting import paths_accounted
-from _terms import BRIDGE, MF
-from adapter_profile_world import accounting_of
+from _terms import BRIDGE, CASCADE, MF
+from adapter_profile_world import accounting_of, named_by_rows
 
 ACCOUNTING = "vocab/example-accounting.ttl"
 
@@ -119,15 +122,11 @@ class TestAnUnaccountedPathATestCaseExpects:
             package.write("fixtures/findings/example-0004.ttl", "this is not turtle {")
             assert not said_about(package.crate)
 
-    class TestGivenACaseWithNoExpectedFindings:
-        def test_says_it_has_no_expected_findings_rather_than_that_they_hold_none(self, crate):
+    class TestGivenACaseWithNoNotesFile:
+        def test_reports_nothing_for_a_path_it_names_since_a_bridge_holds_it_to_what_its_conversion_draws(self, crate):
             case = case_named(crate, "example-0004")
             crate.graph.remove((crate.graph.value(case, MF.result), BRIDGE.expectedFindings, None))
-            said = said_about(crate)
-            assert (
-                f"example-0004: names {NOVELTY} by bridge:testsUnaccountedSourcePath, where it has no "
-                "bridge:expectedFindings"
-            ) in said
+            assert not said_about(crate)
 
     class TestGivenACaseNamingAPathItTests:
         def test_reports_a_named_path_its_expected_findings_hold_no_census_finding_at(self, crate):
@@ -136,3 +135,33 @@ class TestAnUnaccountedPathATestCaseExpects:
                 f"example-0001: names {NOVELTY} by bridge:testsUnaccountedSourcePath, where its "
                 "bridge:expectedFindings hold no cascade:SourcePathNotAccounted at that path"
             )
+
+    class TestGivenTheCensusInARowsFile:
+        def test_reads_the_census_rows_as_it_reads_the_census_findings(self, package):
+            named_by_rows(package, "example-0004")
+            assert not said_about(package.crate)
+
+        @pytest.mark.parametrize("path", [NOVELTY, THE_LANGUAGE_OF_A_LABEL])
+        def test_reports_a_row_no_entry_or_case_names_as_it_reports_the_finding(self, package, another_package, path):
+            named_by_rows(package, "example-0004")
+            as_rows = said_about(unmarked(package.crate, "example-0004", path))
+            as_turtle = said_about(unmarked(another_package.crate, "example-0004", path))
+            assert as_rows == as_turtle.replace("example-0004.ttl", "example-0004.tsv") != ""
+
+        def test_reports_a_named_path_the_rows_hold_no_census_row_at(self, package):
+            named_by_rows(package, "example-0001")
+            crate = package.crate
+            crate.graph.add((case_named(crate, "example-0001"), BRIDGE.testsUnaccountedSourcePath, Literal(NOVELTY)))
+            assert said_about(crate) == (
+                f"example-0001: names {NOVELTY} by bridge:testsUnaccountedSourcePath, where its "
+                "bridge:expectedFindingRows hold no cascade:SourcePathNotAccounted at that path"
+            )
+
+        def test_keeps_a_census_row_whose_value_is_the_empty_string_as_it_keeps_the_finding(self, tmp_path):
+            file = tmp_path / "rows.tsv"
+            file.write_bytes(f'?body\t?record\t?at\t?value\n<{CASCADE.SourcePathNotAccounted}>\t""\t\t""\n'.encode())
+            assert unaccounted_paths.census_paths_in(SimpleNamespace(rows=True, path=file)) == {""}
+
+        def test_reports_nothing_for_rows_that_cannot_be_read_since_another_check_reports_the_fault(self, package):
+            named_by_rows(package, "example-0004", "not rows\n")
+            assert not said_about(package.crate)

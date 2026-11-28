@@ -17,9 +17,13 @@
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/example-0006.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/example-0008.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/facts/example-registry.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0001-with-its-notes-as-rows.tsv> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0001.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0003-with-its-notes-as-rows.tsv> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0003.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0004-with-its-notes-as-rows.tsv> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0004.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0005-with-its-notes-as-rows.tsv> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0005.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0006.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/example-0008.ttl> .
@@ -136,6 +140,13 @@
 <https://crate.example/fixtures/facts/example-registry.ttl> <http://schema.org/name> "Facts supplied with every synthetic input" .
 <https://crate.example/fixtures/facts/example-registry.ttl> <http://schema.org/sha256> "269dc8892557ed1e360ec52071fb20854b722fd44aa4d9356a59381024157523" .
 <https://crate.example/fixtures/facts/example-registry.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/example-0001-with-its-notes-as-rows.tsv> <http://schema.org/contentSize> "541" .
+<https://crate.example/fixtures/findings/example-0001-with-its-notes-as-rows.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/example-0001-with-its-notes-as-rows.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/example-0001.xml> .
+<https://crate.example/fixtures/findings/example-0001-with-its-notes-as-rows.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/example-0001-with-its-notes-as-rows.tsv> <http://schema.org/name> "Expected finding rows for example-0001-with-its-notes-as-rows" .
+<https://crate.example/fixtures/findings/example-0001-with-its-notes-as-rows.tsv> <http://schema.org/sha256> "0bb50c0c7aaed9ee34fc1c1a0c78ae1cfd76162e204a08069e00c575288fbe2d" .
+<https://crate.example/fixtures/findings/example-0001-with-its-notes-as-rows.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/findings/example-0001.ttl> <http://schema.org/contentSize> "1763" .
 <https://crate.example/fixtures/findings/example-0001.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/findings/example-0001.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/example-0001.xml> .
@@ -143,6 +154,13 @@
 <https://crate.example/fixtures/findings/example-0001.ttl> <http://schema.org/name> "Expected findings for example-0001" .
 <https://crate.example/fixtures/findings/example-0001.ttl> <http://schema.org/sha256> "3e9b085ccd2eff13fbe440c78e368f95b0defd451dff5d795ff7819540af3ef4" .
 <https://crate.example/fixtures/findings/example-0001.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/example-0003-with-its-notes-as-rows.tsv> <http://schema.org/contentSize> "192" .
+<https://crate.example/fixtures/findings/example-0003-with-its-notes-as-rows.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/example-0003-with-its-notes-as-rows.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/example-0003.xml> .
+<https://crate.example/fixtures/findings/example-0003-with-its-notes-as-rows.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/example-0003-with-its-notes-as-rows.tsv> <http://schema.org/name> "Expected finding rows for example-0003-with-its-notes-as-rows" .
+<https://crate.example/fixtures/findings/example-0003-with-its-notes-as-rows.tsv> <http://schema.org/sha256> "b5af626c5db2b489a2219f1cb4bc19eec1c31779dbe7ae1a29fc6922791281cc" .
+<https://crate.example/fixtures/findings/example-0003-with-its-notes-as-rows.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/findings/example-0003.ttl> <http://schema.org/contentSize> "911" .
 <https://crate.example/fixtures/findings/example-0003.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/findings/example-0003.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/example-0003.xml> .
@@ -150,6 +168,13 @@
 <https://crate.example/fixtures/findings/example-0003.ttl> <http://schema.org/name> "Expected findings for example-0003" .
 <https://crate.example/fixtures/findings/example-0003.ttl> <http://schema.org/sha256> "cc0ee72d8506e0550b192d1ebff4f5407db01f8a54d586c1e038bd71e9ab3acf" .
 <https://crate.example/fixtures/findings/example-0003.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/example-0004-with-its-notes-as-rows.tsv> <http://schema.org/contentSize> "645" .
+<https://crate.example/fixtures/findings/example-0004-with-its-notes-as-rows.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/example-0004-with-its-notes-as-rows.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/example-0004.xml> .
+<https://crate.example/fixtures/findings/example-0004-with-its-notes-as-rows.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/example-0004-with-its-notes-as-rows.tsv> <http://schema.org/name> "Expected finding rows for example-0004-with-its-notes-as-rows" .
+<https://crate.example/fixtures/findings/example-0004-with-its-notes-as-rows.tsv> <http://schema.org/sha256> "3390c4568c88d1452ea281cea25ff493eddf60890e03fce6009fa9c32d69233d" .
+<https://crate.example/fixtures/findings/example-0004-with-its-notes-as-rows.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/findings/example-0004.ttl> <http://schema.org/contentSize> "1888" .
 <https://crate.example/fixtures/findings/example-0004.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/findings/example-0004.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/example-0004.xml> .
@@ -157,6 +182,13 @@
 <https://crate.example/fixtures/findings/example-0004.ttl> <http://schema.org/name> "Expected findings for example-0004" .
 <https://crate.example/fixtures/findings/example-0004.ttl> <http://schema.org/sha256> "3f4047042f76cde04f6aceceacb62e4e6f6023870d9c69cd8afc602d5cf9fd28" .
 <https://crate.example/fixtures/findings/example-0004.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/example-0005-with-its-notes-as-rows.tsv> <http://schema.org/contentSize> "1274" .
+<https://crate.example/fixtures/findings/example-0005-with-its-notes-as-rows.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/example-0005-with-its-notes-as-rows.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/example-0005.xml> .
+<https://crate.example/fixtures/findings/example-0005-with-its-notes-as-rows.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/example-0005-with-its-notes-as-rows.tsv> <http://schema.org/name> "Expected finding rows for example-0005-with-its-notes-as-rows" .
+<https://crate.example/fixtures/findings/example-0005-with-its-notes-as-rows.tsv> <http://schema.org/sha256> "4c6ac4dbfe41aa50c15a6edac2ce4d7e65263c2fc017014e12f0db6e61dce70a" .
+<https://crate.example/fixtures/findings/example-0005-with-its-notes-as-rows.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/findings/example-0005.ttl> <http://schema.org/contentSize> "3269" .
 <https://crate.example/fixtures/findings/example-0005.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/findings/example-0005.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/example-0005.xml> .

@@ -36,6 +36,7 @@ SPEC = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SPEC / "adapter" / "profile"))
 
 import _path_forms as path_forms
+from _finding_rows import parse as parse_rows
 from _terms import BRIDGE, MF, OA, SCHEMA
 
 VERDICTS = ("carried", "carriedInPart", "redundantWith", "consumed", "noHome", "ignored")
@@ -565,6 +566,24 @@ def selectors_by_line(text, body):
     return by_line
 
 
+def row_selectors_by_line(text, body):
+    """The selector of the finding each row of a findings text says for the body, by the row's line: the record's, the
+    address inside it appended as a finding's selectors are."""
+    by_line = {}
+    for line, row in enumerate(parse_rows(text), start=2):
+        if row.body != str(body):
+            continue
+        path = row.record
+        if row.at is not None:
+            path = path + row.at if row.at.startswith("/") or not path else f"{path}/{row.at}"
+        by_line[line] = [path]
+    return by_line
+
+
+def text_of(file):
+    return file.read_bytes().decode("utf-8")
+
+
 def read_cases(adapter):
     cases = []
     head = adapter.manifest.value(adapter.manifest_iri, MF.entries)
@@ -576,18 +595,25 @@ def read_cases(adapter):
         files = {
             "input": path_of(adapter.manifest.value(action, BRIDGE.input)),
             "expectedGraph": path_of(expected),
-            "expectedFindings": path_of(adapter.manifest.value(result, BRIDGE.expectedFindings) or ""),
+            "expectedFindings": path_of(
+                adapter.manifest.value(result, BRIDGE.expectedFindings)
+                or adapter.manifest.value(result, BRIDGE.expectedFindingRows)
+                or ""
+            ),
         }
         if not files["expectedFindings"].is_file():
             del files["expectedFindings"]
-        texts = {role: file.read_text(encoding="utf-8") for role, file in files.items()}
+        texts = {role: text_of(file) for role, file in files.items()}
         graph = Graph().parse(data=texts["expectedGraph"], format=guess_format(str(files["expectedGraph"])))
         findings = Graph()
-        if "expectedFindings" in texts:
+        rows = adapter.manifest.value(result, BRIDGE.expectedFindingRows) is not None
+        said = parse_rows(texts["expectedFindings"]) if rows and "expectedFindings" in texts else []
+        if "expectedFindings" in texts and not rows:
             findings.parse(data=texts["expectedFindings"], format=guess_format(str(files["expectedFindings"])))
         cases.append(
             {
-                "findingsAreEmpty": len(findings) == 0,
+                "findingsAreRows": rows,
+                "findingsAreEmpty": len(findings) == 0 and not said,
                 "name": str(adapter.manifest.value(test, MF.name) or local_name(test)),
                 "comment": english(adapter.manifest, test, RDFS.comment),
                 "concern": adapter.manifest.value(test, BRIDGE.concern),
@@ -596,7 +622,7 @@ def read_cases(adapter):
                 "lines": Lines(texts["input"]),
                 "classes": set(graph.objects(None, RDF.type)),
                 "predicates": set(graph.predicates()),
-                "bodies": set(findings.objects(None, OA.hasBody)),
+                "bodies": set(findings.objects(None, OA.hasBody)) | {URIRef(row.body) for row in said},
                 "findings": findings,
             }
         )
@@ -745,9 +771,9 @@ def build(folder, vocabulary, repository, report):
             if "findings_by_line" not in case:
                 case["findings_by_line"] = {}
             if entry["gap"] not in case["findings_by_line"]:
-                case["findings_by_line"][entry["gap"]] = selectors_by_line(
-                    case["texts"]["expectedFindings"], entry["gap"]
-                )
+                case["findings_by_line"][entry["gap"]] = (
+                    row_selectors_by_line if case["findingsAreRows"] else selectors_by_line
+                )(case["texts"]["expectedFindings"], entry["gap"])
             found, finding_lines = set(), []
             for line, selectors in case["findings_by_line"][entry["gap"]].items():
                 on = [selector for selector in selectors if any(on_path(plain_steps(selector), steps) for steps in own)]

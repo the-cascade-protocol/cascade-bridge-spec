@@ -21,6 +21,7 @@ CONSTRUCT {
     oa:hasBody ?gap ;
     oa:motivatedBy oa:classifying ;
     sh:value ?written ;
+    sh:resultMessage ?message ;
     sh:resultSeverity ?severity .
 }
 WHERE {
@@ -198,5 +199,41 @@ WHERE {
                 IF(?written = "555-0100", "", "/number")) AS ?pointer)
     BIND(ex:a-phone-number-no-predicate-carries AS ?gap)
     BIND(sh:Info AS ?severity)
+  }
+  UNION
+  {
+    ?record xyz:label ?label .
+    FILTER(?label = "7")
+    BIND(xsd:integer(?label) AS ?written)
+    BIND("/label" AS ?pointer)
+    BIND(ex:a-label-the-source-withheld AS ?gap)
+    BIND(sh:Info AS ?severity)
+  }
+  UNION
+  {
+    ?record xyz:label ?label .
+    FILTER(?label = "[bonjour]")
+    BIND(STRLANG("bonjour", "fr") AS ?written)
+    BIND("/label" AS ?pointer)
+    BIND(ex:a-label-the-source-withheld AS ?gap)
+    BIND(sh:Info AS ?severity)
+  }
+  UNION
+  {
+    ?record xyz:label ?label .
+    FILTER(?label = "[somewhere]")
+    BIND(IRI("urn:example:somewhere") AS ?written)
+    BIND("/label" AS ?pointer)
+    BIND(ex:a-label-the-source-withheld AS ?gap)
+    BIND(sh:Info AS ?severity)
+  }
+  UNION
+  {
+    ?record xyz:label ?written .
+    FILTER(?written = "[with-a-message]")
+    BIND("/label" AS ?pointer)
+    BIND(ex:a-label-the-source-withheld AS ?gap)
+    BIND(sh:Info AS ?severity)
+    BIND("a message a row cannot say" AS ?message)
   }
 }

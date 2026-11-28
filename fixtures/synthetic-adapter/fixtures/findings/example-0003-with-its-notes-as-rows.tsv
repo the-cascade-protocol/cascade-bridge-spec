@@ -1,0 +1,3 @@
+?body	?record	?at	?value
+<https://www.w3.org/TR/xmlschema-1/#cvc-complex-type>	"/ExampleRecordSet"	"Trailer[1]"	
+<https://www.w3.org/TR/xmlschema-1/#cvc-elt>	"/ExampleRecordSet"	"Trailer[1]"	

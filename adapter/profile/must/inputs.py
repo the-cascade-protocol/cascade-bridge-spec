@@ -6,6 +6,7 @@ from urllib.parse import urljoin, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rdflib import URIRef
+from rdflib.namespace import RDF
 from rocrate_validator.models import ValidationContext
 from rocrate_validator.requirements.python import PyFunctionCheck, check, requirement
 
@@ -13,7 +14,7 @@ from _crate import file_name_of, path_of
 from _findings import report_findings
 from _json_source import NotJson, a_number_as_validated, parsed, pointer_of, syntax_of, validated_value
 from _json_source import records_of as json_records_of
-from _selectors import expected_findings_file_of, json_nodes_recorded_on, violations_recorded_on
+from _selectors import json_nodes_recorded_on, notes_named_by, violations_recorded_on
 from _terms import BRIDGE, MF, SCHEMA
 
 XSD_MEDIA_TYPES = {"application/xml", "text/xml"}
@@ -58,12 +59,18 @@ def committed_inputs(crate):
 
 
 def findings_files_for(crate, inputs, test, source, envelope):
-    """An identity relation test records no findings: a conversion of one is held to those of the entries converting its input in its envelope."""
-    own = expected_findings_file_of(crate, test)
-    if own is not None:
-        return [own]
-    files = (expected_findings_file_of(crate, other) for other, s, e in inputs if (s, e) == (source, envelope))
-    return list(dict.fromkeys(file for file in files if file is not None))
+    """A conversion test records what its notes file says; an identity relation test records none, so a conversion of one is held to those of the entries converting its input in its envelope."""
+    own = [notes for notes in notes_named_by(crate, test) if notes.path is not None]
+    if own or (test, RDF.type, BRIDGE.IsomorphicConversionTest) in crate.graph:
+        return own
+    files = (
+        notes
+        for other, s, e in inputs
+        if (s, e) == (source, envelope)
+        for notes in notes_named_by(crate, other)
+        if notes.path is not None
+    )
+    return list(dict.fromkeys(files))
 
 
 def local_file(url):

@@ -13,6 +13,14 @@
 <https://crate.example/> <http://purl.org/dc/terms/conformsTo> <https://ns.cascadeprotocol.org/bridge/v1-draft/adapter-profile/> .
 <https://crate.example/> <http://schema.org/datePublished> "2026-09-27" .
 <https://crate.example/> <http://schema.org/description> "An invented adapter package whose test entries an engine must report as the manifest lists them, some of them failed." .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/a-finding-with-a-message.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/a-language-tagged-value.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/a-member-nothing-names.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/a-mood-no-vocabulary-declares.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/a-typed-value.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/a-version-below-the-minimum.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/a-version-of-three-digits.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/an-iri-value.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/aside-of-a-class-no-record-has.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/caption-repeat-empty-beside-full.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/contained-label-held-back-whole.ttl> .
@@ -72,9 +80,23 @@
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/selector-outside-the-unit.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/selector-selects-no-node.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/tied-records-label-on-one.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/two-records-each-with-a-label-the-source-withheld.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/unmapped-contained-label-reported.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/expected/unmapped-contained-label-unreported.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/facts/example-registry.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/a-census-the-rows-list-without-its-count.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/a-census-the-test-names-and-the-rows-list.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-a-string.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-it-is.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/a-schema-failure-the-rows-list.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-a-string.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-it-is.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/a-typed-value-the-rows-write-with-another-datatype.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-a-string.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-it-is.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/an-output-violation-the-rows-list.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/an-undeclared-predicate-the-rows-list.tsv> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/aside-of-a-class-no-record-has.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/caption-repeat-empty-beside-full.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/contained-label-held-back-whole.ttl> .
@@ -130,11 +152,32 @@
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/remark-of-two-classes-one-held.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/respelled-selector-label-unwritten.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/respelled-selector-title-written.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-count-one-where-the-finding-has-none.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-hold-a-row-the-finding-lacks.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-lack-the-message-of-a-finding.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-lack-the-row-of-a-finding.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-list-a-finding-twice.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-match-the-findings.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-name-one-record-twice.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-name-the-addresses-another-way.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-name-the-record-of-each-finding.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-say-a-count-the-finding-lacks.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-say-a-datatype-the-value-lacks.tsv> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/rows-say-another-value.tsv> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/selector-outside-the-unit.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/selector-selects-no-node.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/tied-records-label-on-one.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/turtle-holds-the-message-of-a-finding.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/unmapped-contained-label-reported.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/findings/unmapped-contained-label-unreported.ttl> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/a-finding-with-a-message.json> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/a-language-tagged-value.json> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/a-member-nothing-names.json> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/a-mood-no-vocabulary-declares.json> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/a-typed-value.json> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/a-version-below-the-minimum.json> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/a-version-of-three-digits.json> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/an-iri-value.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/aside-of-a-class-no-record-has.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/caption-repeat-empty-beside-full.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/contained-label-held-back-whole.json> .
@@ -193,6 +236,7 @@
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/selector-outside-the-unit.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/selector-selects-no-node.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/tied-records-label-on-one.json> .
+<https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/unmapped-contained-label-reported.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/in/unmapped-contained-label-unreported.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://crate.example/fixtures/manifest.ttl> .
@@ -236,8 +280,65 @@
 <https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#table> <https://crate.example/vocab/example-statuses.ttl> .
 <https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#testManifest> <https://crate.example/fixtures/manifest.ttl> .
 <https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#vocabulary> <https://example.org/synthetic-adapter/v1#> .
+<https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#vocabularyFile> "ontologies/example/v1/example-strict.shapes.ttl" .
 <https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#vocabularyFile> "ontologies/example/v1/example.shapes.ttl" .
 <https://crate.example/> <https://ns.cascadeprotocol.org/bridge/v1-draft#vocabularyFile> "ontologies/example/v1/example.ttl" .
+<https://crate.example/fixtures/expected/a-finding-with-a-message.ttl> <http://schema.org/contentSize> "2300" .
+<https://crate.example/fixtures/expected/a-finding-with-a-message.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/expected/a-finding-with-a-message.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-finding-with-a-message.json> .
+<https://crate.example/fixtures/expected/a-finding-with-a-message.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/expected/a-finding-with-a-message.ttl> <http://schema.org/name> "Expected graph for a-finding-with-a-message" .
+<https://crate.example/fixtures/expected/a-finding-with-a-message.ttl> <http://schema.org/sha256> "541de85c59d7f01855d4914bf845942b9629ebb2961f3bad5dd70d14e0082d62" .
+<https://crate.example/fixtures/expected/a-finding-with-a-message.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/expected/a-language-tagged-value.ttl> <http://schema.org/contentSize> "2300" .
+<https://crate.example/fixtures/expected/a-language-tagged-value.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/expected/a-language-tagged-value.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-language-tagged-value.json> .
+<https://crate.example/fixtures/expected/a-language-tagged-value.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/expected/a-language-tagged-value.ttl> <http://schema.org/name> "Expected graph for a-language-tagged-value" .
+<https://crate.example/fixtures/expected/a-language-tagged-value.ttl> <http://schema.org/sha256> "8f004f21bcfa9860d44076544480bab85148d4332008b06276467c2506a3681f" .
+<https://crate.example/fixtures/expected/a-language-tagged-value.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/expected/a-member-nothing-names.ttl> <http://schema.org/contentSize> "2300" .
+<https://crate.example/fixtures/expected/a-member-nothing-names.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/expected/a-member-nothing-names.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-member-nothing-names.json> .
+<https://crate.example/fixtures/expected/a-member-nothing-names.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/expected/a-member-nothing-names.ttl> <http://schema.org/name> "Expected graph for a-member-nothing-names" .
+<https://crate.example/fixtures/expected/a-member-nothing-names.ttl> <http://schema.org/sha256> "3303e52a2dccb76fff387aed18dc0de9d67a670cf1c3a7272056fd8a4f74ba9b" .
+<https://crate.example/fixtures/expected/a-member-nothing-names.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/expected/a-mood-no-vocabulary-declares.ttl> <http://schema.org/contentSize> "2319" .
+<https://crate.example/fixtures/expected/a-mood-no-vocabulary-declares.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/expected/a-mood-no-vocabulary-declares.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-mood-no-vocabulary-declares.json> .
+<https://crate.example/fixtures/expected/a-mood-no-vocabulary-declares.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/expected/a-mood-no-vocabulary-declares.ttl> <http://schema.org/name> "Expected graph for a-mood-no-vocabulary-declares" .
+<https://crate.example/fixtures/expected/a-mood-no-vocabulary-declares.ttl> <http://schema.org/sha256> "8b02fe414d990112268da5bc2532b41d4b5c12b98a92b93ea25f9996cd5ca5ff" .
+<https://crate.example/fixtures/expected/a-mood-no-vocabulary-declares.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/expected/a-typed-value.ttl> <http://schema.org/contentSize> "2300" .
+<https://crate.example/fixtures/expected/a-typed-value.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/expected/a-typed-value.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-typed-value.json> .
+<https://crate.example/fixtures/expected/a-typed-value.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/expected/a-typed-value.ttl> <http://schema.org/name> "Expected graph for a-typed-value" .
+<https://crate.example/fixtures/expected/a-typed-value.ttl> <http://schema.org/sha256> "e2de4f68234408f62589ef9b90c9c34961f499e96f4bc303ef9105359814cd74" .
+<https://crate.example/fixtures/expected/a-typed-value.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/expected/a-version-below-the-minimum.ttl> <http://schema.org/contentSize> "2300" .
+<https://crate.example/fixtures/expected/a-version-below-the-minimum.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/expected/a-version-below-the-minimum.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-version-below-the-minimum.json> .
+<https://crate.example/fixtures/expected/a-version-below-the-minimum.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/expected/a-version-below-the-minimum.ttl> <http://schema.org/name> "Expected graph for a-version-below-the-minimum" .
+<https://crate.example/fixtures/expected/a-version-below-the-minimum.ttl> <http://schema.org/sha256> "3516136ede8a58dbe716328487b9e499c147584818e985d21a9076f9ba47c9c7" .
+<https://crate.example/fixtures/expected/a-version-below-the-minimum.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/expected/a-version-of-three-digits.ttl> <http://schema.org/contentSize> "2302" .
+<https://crate.example/fixtures/expected/a-version-of-three-digits.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/expected/a-version-of-three-digits.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-version-of-three-digits.json> .
+<https://crate.example/fixtures/expected/a-version-of-three-digits.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/expected/a-version-of-three-digits.ttl> <http://schema.org/name> "Expected graph for a-version-of-three-digits" .
+<https://crate.example/fixtures/expected/a-version-of-three-digits.ttl> <http://schema.org/sha256> "e3e55b117c431b8e986721a91c289aec905e41989951c7b93d9dc24a602369ba" .
+<https://crate.example/fixtures/expected/a-version-of-three-digits.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/expected/an-iri-value.ttl> <http://schema.org/contentSize> "2300" .
+<https://crate.example/fixtures/expected/an-iri-value.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/expected/an-iri-value.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/an-iri-value.json> .
+<https://crate.example/fixtures/expected/an-iri-value.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/expected/an-iri-value.ttl> <http://schema.org/name> "Expected graph for an-iri-value" .
+<https://crate.example/fixtures/expected/an-iri-value.ttl> <http://schema.org/sha256> "3d141bd51aec43b77ba25a0518b22a2d69d20d7a0889f951b2945695378ef083" .
+<https://crate.example/fixtures/expected/an-iri-value.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/expected/aside-of-a-class-no-record-has.ttl> <http://schema.org/contentSize> "2514" .
 <https://crate.example/fixtures/expected/aside-of-a-class-no-record-has.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/expected/aside-of-a-class-no-record-has.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/aside-of-a-class-no-record-has.json> .
@@ -651,6 +752,13 @@
 <https://crate.example/fixtures/expected/tied-records-label-on-one.ttl> <http://schema.org/name> "Expected graph for tied-records-label-on-one" .
 <https://crate.example/fixtures/expected/tied-records-label-on-one.ttl> <http://schema.org/sha256> "289204fc658e76f32d6abd1bb5c95fa82afc3391ca59cb0cda6e885512084918" .
 <https://crate.example/fixtures/expected/tied-records-label-on-one.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/expected/two-records-each-with-a-label-the-source-withheld.ttl> <http://schema.org/contentSize> "3842" .
+<https://crate.example/fixtures/expected/two-records-each-with-a-label-the-source-withheld.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/expected/two-records-each-with-a-label-the-source-withheld.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> .
+<https://crate.example/fixtures/expected/two-records-each-with-a-label-the-source-withheld.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/expected/two-records-each-with-a-label-the-source-withheld.ttl> <http://schema.org/name> "Expected graph for two-records-each-with-a-label-the-source-withheld" .
+<https://crate.example/fixtures/expected/two-records-each-with-a-label-the-source-withheld.ttl> <http://schema.org/sha256> "7548e8ad6269f29c1d3ba436193cb41caf53dfa3685bfed41a816db6ce63de7a" .
+<https://crate.example/fixtures/expected/two-records-each-with-a-label-the-source-withheld.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/expected/unmapped-contained-label-reported.ttl> <http://schema.org/contentSize> "3284" .
 <https://crate.example/fixtures/expected/unmapped-contained-label-reported.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/expected/unmapped-contained-label-reported.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/unmapped-contained-label-reported.json> .
@@ -671,6 +779,97 @@
 <https://crate.example/fixtures/facts/example-registry.ttl> <http://schema.org/name> "Facts supplied with every synthetic JSON input" .
 <https://crate.example/fixtures/facts/example-registry.ttl> <http://schema.org/sha256> "269dc8892557ed1e360ec52071fb20854b722fd44aa4d9356a59381024157523" .
 <https://crate.example/fixtures/facts/example-registry.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/a-census-the-rows-list-without-its-count.tsv> <http://schema.org/contentSize> "203" .
+<https://crate.example/fixtures/findings/a-census-the-rows-list-without-its-count.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/a-census-the-rows-list-without-its-count.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-member-nothing-names.json> .
+<https://crate.example/fixtures/findings/a-census-the-rows-list-without-its-count.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/a-census-the-rows-list-without-its-count.tsv> <http://schema.org/name> "Expected finding rows for a-census-the-rows-list-without-its-count" .
+<https://crate.example/fixtures/findings/a-census-the-rows-list-without-its-count.tsv> <http://schema.org/sha256> "ee55bc7a23c0889fa2abab655ac157acb06c384eda5b9153b652e230ee2cf8f7" .
+<https://crate.example/fixtures/findings/a-census-the-rows-list-without-its-count.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/a-census-the-test-names-and-the-rows-list.tsv> <http://schema.org/contentSize> "214" .
+<https://crate.example/fixtures/findings/a-census-the-test-names-and-the-rows-list.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/a-census-the-test-names-and-the-rows-list.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-member-nothing-names.json> .
+<https://crate.example/fixtures/findings/a-census-the-test-names-and-the-rows-list.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/a-census-the-test-names-and-the-rows-list.tsv> <http://schema.org/name> "Expected finding rows for a-census-the-test-names-and-the-rows-list" .
+<https://crate.example/fixtures/findings/a-census-the-test-names-and-the-rows-list.tsv> <http://schema.org/sha256> "6c2d370d0ef9208c6426f1de8c4b7d592a4ff7ed054a4a5d791614a5a59f05c5" .
+<https://crate.example/fixtures/findings/a-census-the-test-names-and-the-rows-list.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-a-string.tsv> <http://schema.org/contentSize> "118" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-a-string.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-a-string.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-language-tagged-value.json> .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-a-string.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-a-string.tsv> <http://schema.org/name> "Expected finding rows for a-language-tagged-value-the-rows-write-as-a-string" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-a-string.tsv> <http://schema.org/sha256> "b8d4286ff331ac93ab655a13125cd3d6b70547bd193a15f7a9a9bcf1973b5eb1" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-a-string.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-it-is.tsv> <http://schema.org/contentSize> "121" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-it-is.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-it-is.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-language-tagged-value.json> .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-it-is.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-it-is.tsv> <http://schema.org/name> "Expected finding rows for a-language-tagged-value-the-rows-write-as-it-is" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-it-is.tsv> <http://schema.org/sha256> "cedf730fb856b37b67f8c8822fdc46ce55f403f4505e12ffb1e493e4d3acefd3" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-as-it-is.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv> <http://schema.org/contentSize> "121" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-language-tagged-value.json> .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv> <http://schema.org/name> "Expected finding rows for a-language-tagged-value-the-rows-write-with-another-tag" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv> <http://schema.org/sha256> "e0282a59d50b97ad690be2545068a24fb7ec8f1911132e04a3b75c38a589f41b" .
+<https://crate.example/fixtures/findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/a-schema-failure-the-rows-list.tsv> <http://schema.org/contentSize> "131" .
+<https://crate.example/fixtures/findings/a-schema-failure-the-rows-list.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/a-schema-failure-the-rows-list.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-version-below-the-minimum.json> .
+<https://crate.example/fixtures/findings/a-schema-failure-the-rows-list.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/a-schema-failure-the-rows-list.tsv> <http://schema.org/name> "Expected finding rows for a-schema-failure-the-rows-list" .
+<https://crate.example/fixtures/findings/a-schema-failure-the-rows-list.tsv> <http://schema.org/sha256> "393c24cf1a2e31b1dadb46a88b98eb22b0b1ae5ed8166cb059b4eb1c810f28c8" .
+<https://crate.example/fixtures/findings/a-schema-failure-the-rows-list.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-a-string.tsv> <http://schema.org/contentSize> "112" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-a-string.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-a-string.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-typed-value.json> .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-a-string.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-a-string.tsv> <http://schema.org/name> "Expected finding rows for a-typed-value-the-rows-write-as-a-string" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-a-string.tsv> <http://schema.org/sha256> "79b3269a1329d7445ab7e0c1fe491acbd54bfac656af50fec7569f60c66ed7c0" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-a-string.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-it-is.tsv> <http://schema.org/contentSize> "156" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-it-is.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-it-is.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-typed-value.json> .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-it-is.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-it-is.tsv> <http://schema.org/name> "Expected finding rows for a-typed-value-the-rows-write-as-it-is" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-it-is.tsv> <http://schema.org/sha256> "b6e361bb9c5d93c66a47963949a5fb0867870e2dc4fd221dbdb8df40aaa36157" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-as-it-is.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-with-another-datatype.tsv> <http://schema.org/contentSize> "156" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-with-another-datatype.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-with-another-datatype.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-typed-value.json> .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-with-another-datatype.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-with-another-datatype.tsv> <http://schema.org/name> "Expected finding rows for a-typed-value-the-rows-write-with-another-datatype" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-with-another-datatype.tsv> <http://schema.org/sha256> "5996698bc0ff3e24f64c6c36d74bf1c22648a198e488dfbe567ce7eab8c0b264" .
+<https://crate.example/fixtures/findings/a-typed-value-the-rows-write-with-another-datatype.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-a-string.tsv> <http://schema.org/contentSize> "132" .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-a-string.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-a-string.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/an-iri-value.json> .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-a-string.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-a-string.tsv> <http://schema.org/name> "Expected finding rows for an-iri-value-the-rows-write-as-a-string" .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-a-string.tsv> <http://schema.org/sha256> "0a1ec3c92d08147870cda8724b3e139a62debdfe0e9dc114984ddbbe60db9330" .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-a-string.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-it-is.tsv> <http://schema.org/contentSize> "132" .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-it-is.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-it-is.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/an-iri-value.json> .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-it-is.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-it-is.tsv> <http://schema.org/name> "Expected finding rows for an-iri-value-the-rows-write-as-it-is" .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-it-is.tsv> <http://schema.org/sha256> "f93924e1911d68745ee40889dbfaf1e00b3d6ca47cca6ccc60e20301f7d74297" .
+<https://crate.example/fixtures/findings/an-iri-value-the-rows-write-as-it-is.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/an-output-violation-the-rows-list.tsv> <http://schema.org/contentSize> "86" .
+<https://crate.example/fixtures/findings/an-output-violation-the-rows-list.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/an-output-violation-the-rows-list.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-version-of-three-digits.json> .
+<https://crate.example/fixtures/findings/an-output-violation-the-rows-list.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/an-output-violation-the-rows-list.tsv> <http://schema.org/name> "Expected finding rows for an-output-violation-the-rows-list" .
+<https://crate.example/fixtures/findings/an-output-violation-the-rows-list.tsv> <http://schema.org/sha256> "acd9feea0465d2ac19564bdead90b6ed11989339b2dd733d7ebc934fff9ef720" .
+<https://crate.example/fixtures/findings/an-output-violation-the-rows-list.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/an-undeclared-predicate-the-rows-list.tsv> <http://schema.org/contentSize> "183" .
+<https://crate.example/fixtures/findings/an-undeclared-predicate-the-rows-list.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/an-undeclared-predicate-the-rows-list.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-mood-no-vocabulary-declares.json> .
+<https://crate.example/fixtures/findings/an-undeclared-predicate-the-rows-list.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/an-undeclared-predicate-the-rows-list.tsv> <http://schema.org/name> "Expected finding rows for an-undeclared-predicate-the-rows-list" .
+<https://crate.example/fixtures/findings/an-undeclared-predicate-the-rows-list.tsv> <http://schema.org/sha256> "83885945baf20cb6fa6238df5a56096b3b74192619d842d27645cd3d01980723" .
+<https://crate.example/fixtures/findings/an-undeclared-predicate-the-rows-list.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/findings/aside-of-a-class-no-record-has.ttl> <http://schema.org/contentSize> "339" .
 <https://crate.example/fixtures/findings/aside-of-a-class-no-record-has.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/findings/aside-of-a-class-no-record-has.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/aside-of-a-class-no-record-has.json> .
@@ -1056,6 +1255,90 @@
 <https://crate.example/fixtures/findings/respelled-selector-title-written.ttl> <http://schema.org/name> "Expected findings for respelled-selector-title-written" .
 <https://crate.example/fixtures/findings/respelled-selector-title-written.ttl> <http://schema.org/sha256> "01f22b36b52823b22fc125f22e6325f8eb1937194d2b5a7c0e180048bb8828dc" .
 <https://crate.example/fixtures/findings/respelled-selector-title-written.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-count-one-where-the-finding-has-none.tsv> <http://schema.org/contentSize> "130" .
+<https://crate.example/fixtures/findings/rows-count-one-where-the-finding-has-none.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-count-one-where-the-finding-has-none.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/label-not-written-and-reported.json> .
+<https://crate.example/fixtures/findings/rows-count-one-where-the-finding-has-none.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-count-one-where-the-finding-has-none.tsv> <http://schema.org/name> "Expected finding rows for rows-count-one-where-the-finding-has-none" .
+<https://crate.example/fixtures/findings/rows-count-one-where-the-finding-has-none.tsv> <http://schema.org/sha256> "c8d2a3ae5ffc95937660fc1fa5b9e1fd5b6cb7381b868d8e6ccdc4879928705a" .
+<https://crate.example/fixtures/findings/rows-count-one-where-the-finding-has-none.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-hold-a-row-the-finding-lacks.tsv> <http://schema.org/contentSize> "221" .
+<https://crate.example/fixtures/findings/rows-hold-a-row-the-finding-lacks.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-hold-a-row-the-finding-lacks.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/label-not-written-and-reported.json> .
+<https://crate.example/fixtures/findings/rows-hold-a-row-the-finding-lacks.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-hold-a-row-the-finding-lacks.tsv> <http://schema.org/name> "Expected finding rows for rows-hold-a-row-the-finding-lacks" .
+<https://crate.example/fixtures/findings/rows-hold-a-row-the-finding-lacks.tsv> <http://schema.org/sha256> "08b07ca820257398815c4359e1ec1f2857d4290621a5a7369718ef9dbff42b44" .
+<https://crate.example/fixtures/findings/rows-hold-a-row-the-finding-lacks.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-lack-the-message-of-a-finding.tsv> <http://schema.org/contentSize> "127" .
+<https://crate.example/fixtures/findings/rows-lack-the-message-of-a-finding.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-lack-the-message-of-a-finding.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-finding-with-a-message.json> .
+<https://crate.example/fixtures/findings/rows-lack-the-message-of-a-finding.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-lack-the-message-of-a-finding.tsv> <http://schema.org/name> "Expected finding rows for rows-lack-the-message-of-a-finding" .
+<https://crate.example/fixtures/findings/rows-lack-the-message-of-a-finding.tsv> <http://schema.org/sha256> "98cb3bb012762a53253d6cc422dcaa10638ecb72d7a7b1f0f2f23217e54b4a8c" .
+<https://crate.example/fixtures/findings/rows-lack-the-message-of-a-finding.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-lack-the-row-of-a-finding.tsv> <http://schema.org/contentSize> "25" .
+<https://crate.example/fixtures/findings/rows-lack-the-row-of-a-finding.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-lack-the-row-of-a-finding.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/label-not-written-and-reported.json> .
+<https://crate.example/fixtures/findings/rows-lack-the-row-of-a-finding.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-lack-the-row-of-a-finding.tsv> <http://schema.org/name> "Expected finding rows for rows-lack-the-row-of-a-finding" .
+<https://crate.example/fixtures/findings/rows-lack-the-row-of-a-finding.tsv> <http://schema.org/sha256> "e8fc8340c10202b33d8c182ddf42e10ef576c329f018949e23a4eae4a3b28a58" .
+<https://crate.example/fixtures/findings/rows-lack-the-row-of-a-finding.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-list-a-finding-twice.tsv> <http://schema.org/contentSize> "217" .
+<https://crate.example/fixtures/findings/rows-list-a-finding-twice.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-list-a-finding-twice.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/label-not-written-and-reported.json> .
+<https://crate.example/fixtures/findings/rows-list-a-finding-twice.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-list-a-finding-twice.tsv> <http://schema.org/name> "Expected finding rows for rows-list-a-finding-twice" .
+<https://crate.example/fixtures/findings/rows-list-a-finding-twice.tsv> <http://schema.org/sha256> "7de26cc43f23b489012692935a3d1a292091e0eaf61ff6c4a65b4bea19e6242a" .
+<https://crate.example/fixtures/findings/rows-list-a-finding-twice.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-match-the-findings.tsv> <http://schema.org/contentSize> "121" .
+<https://crate.example/fixtures/findings/rows-match-the-findings.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-match-the-findings.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/label-not-written-and-reported.json> .
+<https://crate.example/fixtures/findings/rows-match-the-findings.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-match-the-findings.tsv> <http://schema.org/name> "Expected finding rows for rows-match-the-findings" .
+<https://crate.example/fixtures/findings/rows-match-the-findings.tsv> <http://schema.org/sha256> "36b72624fff80e1f5596c25d130f7e2273991bb706f7a091de20703bf3a9e7a9" .
+<https://crate.example/fixtures/findings/rows-match-the-findings.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-name-one-record-twice.tsv> <http://schema.org/contentSize> "237" .
+<https://crate.example/fixtures/findings/rows-name-one-record-twice.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-name-one-record-twice.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> .
+<https://crate.example/fixtures/findings/rows-name-one-record-twice.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-name-one-record-twice.tsv> <http://schema.org/name> "Expected finding rows for rows-name-one-record-twice" .
+<https://crate.example/fixtures/findings/rows-name-one-record-twice.tsv> <http://schema.org/sha256> "ae86be0bf3dbcd0156b45f78fec50c2e07f93300a0088c8c8e42a8f3d9017345" .
+<https://crate.example/fixtures/findings/rows-name-one-record-twice.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-name-the-addresses-another-way.tsv> <http://schema.org/contentSize> "123" .
+<https://crate.example/fixtures/findings/rows-name-the-addresses-another-way.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-name-the-addresses-another-way.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/label-not-written-and-reported.json> .
+<https://crate.example/fixtures/findings/rows-name-the-addresses-another-way.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-name-the-addresses-another-way.tsv> <http://schema.org/name> "Expected finding rows for rows-name-the-addresses-another-way" .
+<https://crate.example/fixtures/findings/rows-name-the-addresses-another-way.tsv> <http://schema.org/sha256> "dfd0781a0f3eeeffca40540f97b3150ba40cf404c9d980ed258023e40a6ff7be" .
+<https://crate.example/fixtures/findings/rows-name-the-addresses-another-way.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-name-the-record-of-each-finding.tsv> <http://schema.org/contentSize> "237" .
+<https://crate.example/fixtures/findings/rows-name-the-record-of-each-finding.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-name-the-record-of-each-finding.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> .
+<https://crate.example/fixtures/findings/rows-name-the-record-of-each-finding.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-name-the-record-of-each-finding.tsv> <http://schema.org/name> "Expected finding rows for rows-name-the-record-of-each-finding" .
+<https://crate.example/fixtures/findings/rows-name-the-record-of-each-finding.tsv> <http://schema.org/sha256> "6877ac51864fe3b5f2f132b3e42a99b61932f901ff545a4c366892a40d65fbb2" .
+<https://crate.example/fixtures/findings/rows-name-the-record-of-each-finding.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-say-a-count-the-finding-lacks.tsv> <http://schema.org/contentSize> "130" .
+<https://crate.example/fixtures/findings/rows-say-a-count-the-finding-lacks.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-say-a-count-the-finding-lacks.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/label-not-written-and-reported.json> .
+<https://crate.example/fixtures/findings/rows-say-a-count-the-finding-lacks.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-say-a-count-the-finding-lacks.tsv> <http://schema.org/name> "Expected finding rows for rows-say-a-count-the-finding-lacks" .
+<https://crate.example/fixtures/findings/rows-say-a-count-the-finding-lacks.tsv> <http://schema.org/sha256> "be8b29ad4e7896382a943d5df1cd42aaf4b24e04f023718b6d0b782bc06adf4a" .
+<https://crate.example/fixtures/findings/rows-say-a-count-the-finding-lacks.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-say-a-datatype-the-value-lacks.tsv> <http://schema.org/contentSize> "163" .
+<https://crate.example/fixtures/findings/rows-say-a-datatype-the-value-lacks.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-say-a-datatype-the-value-lacks.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/label-not-written-and-reported.json> .
+<https://crate.example/fixtures/findings/rows-say-a-datatype-the-value-lacks.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-say-a-datatype-the-value-lacks.tsv> <http://schema.org/name> "Expected finding rows for rows-say-a-datatype-the-value-lacks" .
+<https://crate.example/fixtures/findings/rows-say-a-datatype-the-value-lacks.tsv> <http://schema.org/sha256> "e258d8e460e277f6ef9b73b9d52d305da53c047f17520dce06c0053698650897" .
+<https://crate.example/fixtures/findings/rows-say-a-datatype-the-value-lacks.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/rows-say-another-value.tsv> <http://schema.org/contentSize> "121" .
+<https://crate.example/fixtures/findings/rows-say-another-value.tsv> <http://schema.org/encodingFormat> "text/tab-separated-values" .
+<https://crate.example/fixtures/findings/rows-say-another-value.tsv> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/label-not-written-and-reported.json> .
+<https://crate.example/fixtures/findings/rows-say-another-value.tsv> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/rows-say-another-value.tsv> <http://schema.org/name> "Expected finding rows for rows-say-another-value" .
+<https://crate.example/fixtures/findings/rows-say-another-value.tsv> <http://schema.org/sha256> "1725ff750b80a9b99f0d7ceb0e644fd4b768506da2a1c96c6d1f1f8fea498af5" .
+<https://crate.example/fixtures/findings/rows-say-another-value.tsv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/findings/selector-outside-the-unit.ttl> <http://schema.org/contentSize> "339" .
 <https://crate.example/fixtures/findings/selector-outside-the-unit.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/findings/selector-outside-the-unit.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/selector-outside-the-unit.json> .
@@ -1077,6 +1360,13 @@
 <https://crate.example/fixtures/findings/tied-records-label-on-one.ttl> <http://schema.org/name> "Expected findings for tied-records-label-on-one" .
 <https://crate.example/fixtures/findings/tied-records-label-on-one.ttl> <http://schema.org/sha256> "01f22b36b52823b22fc125f22e6325f8eb1937194d2b5a7c0e180048bb8828dc" .
 <https://crate.example/fixtures/findings/tied-records-label-on-one.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/findings/turtle-holds-the-message-of-a-finding.ttl> <http://schema.org/contentSize> "907" .
+<https://crate.example/fixtures/findings/turtle-holds-the-message-of-a-finding.ttl> <http://schema.org/encodingFormat> "text/turtle" .
+<https://crate.example/fixtures/findings/turtle-holds-the-message-of-a-finding.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/a-finding-with-a-message.json> .
+<https://crate.example/fixtures/findings/turtle-holds-the-message-of-a-finding.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/findings/turtle-holds-the-message-of-a-finding.ttl> <http://schema.org/name> "Expected findings for turtle-holds-the-message-of-a-finding" .
+<https://crate.example/fixtures/findings/turtle-holds-the-message-of-a-finding.ttl> <http://schema.org/sha256> "786b912e26ad452cc952d310e8801ec6877523891d72317616565852dff52e70" .
+<https://crate.example/fixtures/findings/turtle-holds-the-message-of-a-finding.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/findings/unmapped-contained-label-reported.ttl> <http://schema.org/contentSize> "883" .
 <https://crate.example/fixtures/findings/unmapped-contained-label-reported.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/findings/unmapped-contained-label-reported.ttl> <http://schema.org/isBasedOn> <https://crate.example/fixtures/in/unmapped-contained-label-reported.json> .
@@ -1091,6 +1381,54 @@
 <https://crate.example/fixtures/findings/unmapped-contained-label-unreported.ttl> <http://schema.org/name> "Expected findings for unmapped-contained-label-unreported" .
 <https://crate.example/fixtures/findings/unmapped-contained-label-unreported.ttl> <http://schema.org/sha256> "01f22b36b52823b22fc125f22e6325f8eb1937194d2b5a7c0e180048bb8828dc" .
 <https://crate.example/fixtures/findings/unmapped-contained-label-unreported.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/in/a-finding-with-a-message.json> <http://schema.org/contentSize> "87" .
+<https://crate.example/fixtures/in/a-finding-with-a-message.json> <http://schema.org/encodingFormat> "application/example+json" .
+<https://crate.example/fixtures/in/a-finding-with-a-message.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/in/a-finding-with-a-message.json> <http://schema.org/name> "Synthetic JSON input a-finding-with-a-message" .
+<https://crate.example/fixtures/in/a-finding-with-a-message.json> <http://schema.org/sha256> "9e81af072753ad9cae4755aec9c8f0ff9aee08e4a9f25cab528b9402f3a7f833" .
+<https://crate.example/fixtures/in/a-finding-with-a-message.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/in/a-language-tagged-value.json> <http://schema.org/contentSize> "80" .
+<https://crate.example/fixtures/in/a-language-tagged-value.json> <http://schema.org/encodingFormat> "application/example+json" .
+<https://crate.example/fixtures/in/a-language-tagged-value.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/in/a-language-tagged-value.json> <http://schema.org/name> "Synthetic JSON input a-language-tagged-value" .
+<https://crate.example/fixtures/in/a-language-tagged-value.json> <http://schema.org/sha256> "9558d415c8cd5465c1796f62751ee3be99bdc89dae0ae8f37304c88261affb0e" .
+<https://crate.example/fixtures/in/a-language-tagged-value.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/in/a-member-nothing-names.json> <http://schema.org/contentSize> "89" .
+<https://crate.example/fixtures/in/a-member-nothing-names.json> <http://schema.org/encodingFormat> "application/example+json" .
+<https://crate.example/fixtures/in/a-member-nothing-names.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/in/a-member-nothing-names.json> <http://schema.org/name> "Synthetic JSON input a-member-nothing-names" .
+<https://crate.example/fixtures/in/a-member-nothing-names.json> <http://schema.org/sha256> "0474af090693f4065414a100948d9ea89050988694d07ab04b7b6fc123f9812d" .
+<https://crate.example/fixtures/in/a-member-nothing-names.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/in/a-mood-no-vocabulary-declares.json> <http://schema.org/contentSize> "74" .
+<https://crate.example/fixtures/in/a-mood-no-vocabulary-declares.json> <http://schema.org/encodingFormat> "application/example+json" .
+<https://crate.example/fixtures/in/a-mood-no-vocabulary-declares.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/in/a-mood-no-vocabulary-declares.json> <http://schema.org/name> "Synthetic JSON input a-mood-no-vocabulary-declares" .
+<https://crate.example/fixtures/in/a-mood-no-vocabulary-declares.json> <http://schema.org/sha256> "263461ce03297f2d4855e75e826265bf041159f15fc0a54e8b9c2290aa3260a6" .
+<https://crate.example/fixtures/in/a-mood-no-vocabulary-declares.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/in/a-typed-value.json> <http://schema.org/contentSize> "70" .
+<https://crate.example/fixtures/in/a-typed-value.json> <http://schema.org/encodingFormat> "application/example+json" .
+<https://crate.example/fixtures/in/a-typed-value.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/in/a-typed-value.json> <http://schema.org/name> "Synthetic JSON input a-typed-value" .
+<https://crate.example/fixtures/in/a-typed-value.json> <http://schema.org/sha256> "d2f203065fec4881d94d0303d676397b991929bde8af06a1712a8e3966153a26" .
+<https://crate.example/fixtures/in/a-typed-value.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/in/a-version-below-the-minimum.json> <http://schema.org/contentSize> "58" .
+<https://crate.example/fixtures/in/a-version-below-the-minimum.json> <http://schema.org/encodingFormat> "application/example+json" .
+<https://crate.example/fixtures/in/a-version-below-the-minimum.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/in/a-version-below-the-minimum.json> <http://schema.org/name> "Synthetic JSON input a-version-below-the-minimum" .
+<https://crate.example/fixtures/in/a-version-below-the-minimum.json> <http://schema.org/sha256> "64aff7f9798ee83530ad42f72410137d1d2e67a208cd7f80de87ccc11341bf02" .
+<https://crate.example/fixtures/in/a-version-below-the-minimum.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/in/a-version-of-three-digits.json> <http://schema.org/contentSize> "60" .
+<https://crate.example/fixtures/in/a-version-of-three-digits.json> <http://schema.org/encodingFormat> "application/example+json" .
+<https://crate.example/fixtures/in/a-version-of-three-digits.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/in/a-version-of-three-digits.json> <http://schema.org/name> "Synthetic JSON input a-version-of-three-digits" .
+<https://crate.example/fixtures/in/a-version-of-three-digits.json> <http://schema.org/sha256> "85105420e74d041d3d94a48b8e8c3a1da364cced05e2bf2a2b84593dbc0741bc" .
+<https://crate.example/fixtures/in/a-version-of-three-digits.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/in/an-iri-value.json> <http://schema.org/contentSize> "82" .
+<https://crate.example/fixtures/in/an-iri-value.json> <http://schema.org/encodingFormat> "application/example+json" .
+<https://crate.example/fixtures/in/an-iri-value.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/in/an-iri-value.json> <http://schema.org/name> "Synthetic JSON input an-iri-value" .
+<https://crate.example/fixtures/in/an-iri-value.json> <http://schema.org/sha256> "15a158cefde459689123ca3defe59ea3bb5fcad791b34f0eb298ab7a0ab765bf" .
+<https://crate.example/fixtures/in/an-iri-value.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/in/aside-of-a-class-no-record-has.json> <http://schema.org/contentSize> "106" .
 <https://crate.example/fixtures/in/aside-of-a-class-no-record-has.json> <http://schema.org/encodingFormat> "application/example+json" .
 <https://crate.example/fixtures/in/aside-of-a-class-no-record-has.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
@@ -1439,6 +1777,12 @@
 <https://crate.example/fixtures/in/tied-records-label-on-one.json> <http://schema.org/name> "Synthetic JSON input tied-records-label-on-one" .
 <https://crate.example/fixtures/in/tied-records-label-on-one.json> <http://schema.org/sha256> "f09879a4b0d5455bf121ed7c708e9979c3bd1f236742150d9468cab34ca5041e" .
 <https://crate.example/fixtures/in/tied-records-label-on-one.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+<https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> <http://schema.org/contentSize> "193" .
+<https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> <http://schema.org/encodingFormat> "application/example+json" .
+<https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
+<https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> <http://schema.org/name> "Synthetic JSON input two-records-each-with-a-label-the-source-withheld" .
+<https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> <http://schema.org/sha256> "65bc4275a733021a9b1a75008e134eebcb2e71b3a91158f333b38ea7ed7590c7" .
+<https://crate.example/fixtures/in/two-records-each-with-a-label-the-source-withheld.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/in/unmapped-contained-label-reported.json> <http://schema.org/contentSize> "117" .
 <https://crate.example/fixtures/in/unmapped-contained-label-reported.json> <http://schema.org/encodingFormat> "application/example+json" .
 <https://crate.example/fixtures/in/unmapped-contained-label-reported.json> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
@@ -1451,11 +1795,11 @@
 <https://crate.example/fixtures/in/unmapped-contained-label-unreported.json> <http://schema.org/name> "Synthetic JSON input unmapped-contained-label-unreported" .
 <https://crate.example/fixtures/in/unmapped-contained-label-unreported.json> <http://schema.org/sha256> "c538270e017ec5c52e5ca29c4bf7370a29b32b7c7c238b453990b5aaa4fa2424" .
 <https://crate.example/fixtures/in/unmapped-contained-label-unreported.json> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/fixtures/manifest.ttl> <http://schema.org/contentSize> "41667" .
+<https://crate.example/fixtures/manifest.ttl> <http://schema.org/contentSize> "62535" .
 <https://crate.example/fixtures/manifest.ttl> <http://schema.org/encodingFormat> "text/turtle" .
 <https://crate.example/fixtures/manifest.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
 <https://crate.example/fixtures/manifest.ttl> <http://schema.org/name> "Test manifest" .
-<https://crate.example/fixtures/manifest.ttl> <http://schema.org/sha256> "185c8a71d8a048d70f9861c1ea2bb6b6da0a19b1a7d5b886fe39c831c1b47280" .
+<https://crate.example/fixtures/manifest.ttl> <http://schema.org/sha256> "673d2df9e4085c576398284300aca00661625897b9f77c46d5ae04fadef3d4eb" .
 <https://crate.example/fixtures/manifest.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/in/example-contained-selectors.rq> <http://schema.org/contentSize> "3865" .
 <https://crate.example/in/example-contained-selectors.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
@@ -1475,11 +1819,11 @@
 <https://crate.example/in/example-detect.rq> <http://schema.org/name> "Detect query" .
 <https://crate.example/in/example-detect.rq> <http://schema.org/sha256> "e83880ddede0028b5093da49be3a4d534c26da72792929682b1e453f455b8116" .
 <https://crate.example/in/example-detect.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/in/example-findings.rq> <http://schema.org/contentSize> "6369" .
+<https://crate.example/in/example-findings.rq> <http://schema.org/contentSize> "7361" .
 <https://crate.example/in/example-findings.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
 <https://crate.example/in/example-findings.rq> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
 <https://crate.example/in/example-findings.rq> <http://schema.org/name> "Findings query" .
-<https://crate.example/in/example-findings.rq> <http://schema.org/sha256> "abb1482bb06c32f1e3222d63ece0f52e643203d3d480ba97ac558be8c1f68533" .
+<https://crate.example/in/example-findings.rq> <http://schema.org/sha256> "2e4dc9fa5acdfbe7178032282062035744a46680ecc51bad6ef11d301036cf75" .
 <https://crate.example/in/example-findings.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/in/example-placed.rq> <http://schema.org/contentSize> "4483" .
 <https://crate.example/in/example-placed.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
@@ -1487,11 +1831,11 @@
 <https://crate.example/in/example-placed.rq> <http://schema.org/name> "Mapping of a label written beside the record" .
 <https://crate.example/in/example-placed.rq> <http://schema.org/sha256> "c0d4c2c94cb6e4f0fccbd64b342b20e858194d401df01db1c67d0c8ce3e08f90" .
 <https://crate.example/in/example-placed.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/in/example-record.rq> <http://schema.org/contentSize> "2448" .
+<https://crate.example/in/example-record.rq> <http://schema.org/contentSize> "2513" .
 <https://crate.example/in/example-record.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
 <https://crate.example/in/example-record.rq> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
 <https://crate.example/in/example-record.rq> <http://schema.org/name> "Mapping" .
-<https://crate.example/in/example-record.rq> <http://schema.org/sha256> "4dbfa22326136aaac09460df3f9cffcc57250abbcd8556d32bc67e95e1b60666" .
+<https://crate.example/in/example-record.rq> <http://schema.org/sha256> "7ba234367323b75039bbbfb1b141888f36a0a70794cb3f9ecd267e6d5fa26114" .
 <https://crate.example/in/example-record.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/in/example-related.rq> <http://schema.org/contentSize> "1894" .
 <https://crate.example/in/example-related.rq> <http://schema.org/encodingFormat> "application/sparql-query" .

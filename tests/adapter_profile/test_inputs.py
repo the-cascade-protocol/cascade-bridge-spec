@@ -2,7 +2,8 @@ import pytest
 from rdflib import Literal, URIRef
 
 import inputs
-from _terms import BRIDGE, SCHEMA
+from _terms import BRIDGE, MF, SCHEMA
+from adapter_profile_world import named_by_rows, rows_file
 
 A_DOCUMENT_SCHEMA_HOLDING_EVERY_RECORD_TO_NOTHING = """<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
@@ -259,3 +260,70 @@ class TestCommittedInputsHeldToTheirSchemas:
         def test_reports_an_input_named_only_by_a_conversion_that_is_not_a_file_in_the_package(self, package):
             (package.path / "fixtures/in/example-0007.xml").unlink()
             assert "bridge:input names" in "\n".join(inputs.invalid(package.crate))
+
+    class TestGivenTheSchemaFailuresAnEntrysRowsRecord:
+        """given the schema failures an entry's rows record"""
+
+        def failures_of(self, package):
+            return "\n".join(message for message in inputs.invalid(package.crate) if "example-0003" in message)
+
+        def test_reports_nothing_for_a_failure_the_rows_record_at_its_node(self, package):
+            named_by_rows(package, "example-0003")
+            assert not self.failures_of(package)
+
+        def test_reports_a_failure_where_the_rows_hold_none(self, package):
+            named_by_rows(package, "example-0003", rows_file())
+            assert "example-0003.xml does not validate against example-set.xsd" in self.failures_of(package)
+
+        def test_reports_nothing_for_a_failure_recorded_against_the_same_node_named_another_way(self, package):
+            package.edit(
+                "fixtures/findings/example-0003.ttl",
+                '"/ExampleRecordSet"',
+                "\"/*[local-name()='ExampleRecordSet']\"",
+                times=2,
+            )
+            named_by_rows(package, "example-0003")
+            assert not self.failures_of(package)
+
+        def test_reports_a_failure_recorded_against_another_node(self, package):
+            package.edit(
+                "fixtures/findings/example-0003.ttl",
+                '"/ExampleRecordSet"',
+                '"/ExampleRecordSet/ExampleRecord[1]"',
+                times=2,
+            )
+            named_by_rows(package, "example-0003")
+            assert "example-0003.xml does not validate against example-set.xsd" in self.failures_of(package)
+
+        def test_reports_a_failure_recorded_as_a_gap_rather_than_a_broken_rule(self, package):
+            for rule in ("cvc-complex-type", "cvc-elt"):
+                package.edit(
+                    "fixtures/findings/example-0003.ttl",
+                    f"<https://www.w3.org/TR/xmlschema-1/#{rule}>",
+                    "<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>",
+                )
+            named_by_rows(package, "example-0003")
+            assert "example-0003.xml does not validate against example-set.xsd" in self.failures_of(package)
+
+        def test_reports_a_failure_where_the_rows_cannot_be_read(self, package):
+            named_by_rows(package, "example-0003", "not rows\n")
+            assert "example-0003.xml does not validate against example-set.xsd" in self.failures_of(package)
+
+        def test_reports_nothing_for_a_conversion_of_an_identity_relation_test_whose_input_an_entry_records_as_rows(
+            self, package
+        ):
+            named_by_rows(package, "example-0003")
+            package.edit(
+                "fixtures/manifest.ttl",
+                "bridge:input <in/example-0007.xml> ;",
+                "bridge:input <in/example-0003.xml> ;",
+            )
+            assert "example-0002-and-example-0007-name-one-record: example-0003.xml" not in (
+                "\n".join(inputs.invalid(package.crate))
+            )
+
+    class TestGivenAConversionTestThatNamesNoNotes:
+        def test_reports_a_schema_failure_of_its_input_though_no_notes_record_it(self, crate):
+            test = next(test for test in crate.entries if crate.name_of(test) == "example-0003")
+            crate.graph.remove((crate.graph.value(test, MF.result), BRIDGE.expectedFindings, None))
+            assert "example-0003.xml does not validate against example-set.xsd" in "\n".join(inputs.invalid(crate))

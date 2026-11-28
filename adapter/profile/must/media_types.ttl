@@ -21,10 +21,11 @@
         "text/csv"
         "text/markdown"
         "text/plain"
+        "text/tab-separated-values"
         "text/turtle"
         "text/xml"
       ) ]
       [ sh:pattern "^[a-z]+/[a-z0-9.!#$&^_-]+[+](json|xml)$" ]
     ) ;
-    sh:message "encodingFormat is one of the media types an adapter package may declare: application/gzip, application/json, application/ld+json, application/schema+json, application/sparql-query, application/xml, application/yaml, text/csv, text/markdown, text/plain, text/turtle, text/xml, or a type with the +json or +xml suffix."
+    sh:message "encodingFormat is one of the media types an adapter package may declare: application/gzip, application/json, application/ld+json, application/schema+json, application/sparql-query, application/xml, application/yaml, text/csv, text/markdown, text/plain, text/tab-separated-values, text/turtle, text/xml, or a type with the +json or +xml suffix."
   ] .

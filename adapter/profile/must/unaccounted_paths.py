@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rdflib import Graph
+from rdflib import Graph, URIRef
 from rdflib.namespace import SH
 from rocrate_validator.models import ValidationContext
 from rocrate_validator.requirements.python import PyFunctionCheck, check, requirement
@@ -11,14 +11,24 @@ from rocrate_validator.requirements.python import PyFunctionCheck, check, requir
 from _accounting import accounting_of, paths_accounted
 from _crate import file_name_of
 from _findings import report_findings
-from _terms import BRIDGE, CASCADE, MF, OA
+from _selectors import notes_named_by, rows_in
+from _terms import BRIDGE, CASCADE, OA
 
 
-def census_paths_in(path, findings):
-    """The sh:value of each census finding a findings file holds, or None where it does not parse."""
+def census_paths_in(notes):
+    """The sh:value of each census finding a notes file holds, or None where it cannot be read."""
+    if notes.rows:
+        rows = rows_in(notes.path)
+        if rows is None:
+            return None
+        return {
+            str(row.value)
+            for row in rows
+            if URIRef(row.body) == CASCADE.SourcePathNotAccounted and row.value is not None
+        }
     graph = Graph()
     try:
-        graph.parse(path, format="turtle", publicID=str(findings))
+        graph.parse(notes.path, format="turtle", publicID=str(notes.iri))
     except Exception:
         return None
     return {
@@ -34,26 +44,27 @@ def faulty(crate):
     accounting_file = "the adapter's bridge:sourceAccounting" if named is None else file_name_of(named)
     for test in crate.entries:
         name = crate.name_of(test)
-        result = crate.graph.value(test, MF.result)
-        findings = None if result is None else crate.graph.value(result, BRIDGE.expectedFindings)
-        path = None if findings is None else crate.file_at(findings)
-        expected = set() if path is None else census_paths_in(path, findings)
-        if expected is None:
+        notes = notes_named_by(crate, test)
+        readable = [(file, census_paths_in(file)) for file in notes if file.path is not None]
+        if any(paths is None for _, paths in readable):
             continue
         tested = {str(value) for value in crate.graph.objects(test, BRIDGE.testsUnaccountedSourcePath)}
-        for source_path in sorted(expected - accounted - tested):
-            yield (
-                f"{name}: {path.name}: expects cascade:SourcePathNotAccounted at {source_path}, where a path a "
-                f"test's input holds is accounted for by an entry of {accounting_file}, or one its test case "
-                "names by bridge:testsUnaccountedSourcePath"
-            )
-        where = (
-            "it has no bridge:expectedFindings"
-            if findings is None
-            else "its bridge:expectedFindings hold no cascade:SourcePathNotAccounted at that path"
-        )
+        expected = set().union(*(paths for _, paths in readable))
+        for file, paths in readable:
+            for source_path in sorted(paths - accounted - tested):
+                yield (
+                    f"{name}: {file.path.name}: expects cascade:SourcePathNotAccounted at {source_path}, where a path "
+                    f"a test's input holds is accounted for by an entry of {accounting_file}, or one its test case "
+                    "names by bridge:testsUnaccountedSourcePath"
+                )
+        if not notes:
+            continue
+        held = " and ".join(file.named_by for file in notes)
         for source_path in sorted(tested - expected):
-            yield f"{name}: names {source_path} by bridge:testsUnaccountedSourcePath, where {where}"
+            yield (
+                f"{name}: names {source_path} by bridge:testsUnaccountedSourcePath, "
+                f"where its {held} hold no cascade:SourcePathNotAccounted at that path"
+            )
 
 
 @requirement(name="Unaccounted paths a test case expects")

@@ -1,0 +1,5 @@
+?body	?record	?at	?value
+<https://ns.cascadeprotocol.org/cascade#SourcePathNotAccounted>	"/ExampleRecordSet/ExampleRecord[1]"		"/ExampleRecord/@*[local-name()='origin' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1']"
+<https://ns.cascadeprotocol.org/cascade#SourcePathNotAccounted>	"/ExampleRecordSet/ExampleRecord[1]"		"/ExampleRecord/@Curated"
+<https://ns.cascadeprotocol.org/cascade#SourcePathNotAccounted>	"/ExampleRecordSet/ExampleRecord[1]"	"Label[1]"	"/ExampleRecord/Label/@lang"
+<https://ns.cascadeprotocol.org/cascade#SourcePathNotAccounted>	"/ExampleRecordSet/ExampleRecord[1]"	"Novelty[1]"	"/ExampleRecord/Novelty"
