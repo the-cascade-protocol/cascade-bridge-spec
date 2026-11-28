@@ -53,13 +53,14 @@ def faulty(crate):
                     f"a test's input holds is accounted for by an entry of {accounting_file}, or one its test case "
                     "names by bridge:testsUnaccountedSourcePath"
                 )
-        where = (
-            "it has no bridge:expectedFindings or bridge:expectedFindingRows"
-            if not notes
-            else f"its {' and '.join(file.named_by for file in notes)} hold no cascade:SourcePathNotAccounted at that path"
-        )
+        if not notes:
+            continue
+        held = " and ".join(file.named_by for file in notes)
         for source_path in sorted(tested - expected):
-            yield f"{name}: names {source_path} by bridge:testsUnaccountedSourcePath, where {where}"
+            yield (
+                f"{name}: names {source_path} by bridge:testsUnaccountedSourcePath, "
+                f"where its {held} hold no cascade:SourcePathNotAccounted at that path"
+            )
 
 
 @requirement(name="Unaccounted paths a test case expects")

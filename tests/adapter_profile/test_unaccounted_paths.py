@@ -120,15 +120,11 @@ class TestAnUnaccountedPathATestCaseExpects:
             package.write("fixtures/findings/example-0004.ttl", "this is not turtle {")
             assert not said_about(package.crate)
 
-    class TestGivenACaseWithNoExpectedFindings:
-        def test_says_it_has_no_expected_findings_rather_than_that_they_hold_none(self, crate):
+    class TestGivenACaseWithNoNotesFile:
+        def test_reports_nothing_for_a_path_it_names_since_a_bridge_holds_it_to_what_its_conversion_draws(self, crate):
             case = case_named(crate, "example-0004")
             crate.graph.remove((crate.graph.value(case, MF.result), BRIDGE.expectedFindings, None))
-            said = said_about(crate)
-            assert (
-                f"example-0004: names {NOVELTY} by bridge:testsUnaccountedSourcePath, where it has no "
-                "bridge:expectedFindings or bridge:expectedFindingRows"
-            ) in said
+            assert not said_about(crate)
 
     class TestGivenACaseNamingAPathItTests:
         def test_reports_a_named_path_its_expected_findings_hold_no_census_finding_at(self, crate):
