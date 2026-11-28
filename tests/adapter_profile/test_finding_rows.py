@@ -172,7 +172,7 @@ class TestReadingAFileOfRows:
         def test_keeps_a_plain_string_a_typed_one_and_an_iri_apart(self):
             values = [
                 parse(one_row('"/a"', "", cell))[0].value
-                for cell in ('"6"', '"6"^^<http://www.w3.org/2001/XMLSchema#integer>', "<6>", '"6"@en')
+                for cell in ('"6"', '"6"^^<http://www.w3.org/2001/XMLSchema#integer>', "<urn:x:6>", '"6"@en')
             ]
             assert len(set(values)) == 4
 

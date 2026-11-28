@@ -9,7 +9,21 @@ COLUMNS = ("?body", "?record", "?at", "?value")
 COUNT_COLUMN = "?count"
 SIMPLE_ESCAPES = {"\\": "\\", '"': '"', "'": "'", "t": "\t", "n": "\n", "r": "\r", "b": "\b", "f": "\f"}
 HEX = re.compile(r"[0-9a-fA-F]+")
-LANGUAGE = re.compile(r"[A-Za-z][A-Za-z0-9-]*")
+ALPHA, DIGIT, ALNUM = "[A-Za-z]", "[0-9]", "[A-Za-z0-9]"
+LANGUAGE = re.compile(
+    # RFC 5646 section 2.1 "langtag", "privateuse" alone, and the irregular grandfathered tags: what oxilangtag, which
+    # oxrdf checks a Bridge's language-tagged literal against, takes as well-formed.
+    rf"(?:{ALPHA}{{2,3}}(?:-{ALPHA}{{3}}){{0,3}}|{ALPHA}{{4}}|{ALPHA}{{5,8}})"
+    rf"(?:-{ALPHA}{{4}})?(?:-(?:{ALPHA}{{2}}|{DIGIT}{{3}}))?"
+    rf"(?:-(?:{ALNUM}{{5,8}}|{DIGIT}{ALNUM}{{3}}))*"
+    rf"(?:-[0-9A-WY-Za-wy-z](?:-{ALNUM}{{2,8}})+)*(?:-x(?:-{ALNUM}{{1,8}})+)?"
+    rf"|x(?:-{ALNUM}{{1,8}})+"
+    r"|en-GB-oed|i-(?:ami|bnn|default|enochian|hak|klingon|lux|mingo|navajo|pwn|tao|tay|tsu)|sgn-(?:BE-FR|BE-NL|CH-DE)",
+    re.IGNORECASE,
+)
+SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
+NOT_IN_AN_IRI = frozenset('<>"{}|^`\\')
+LARGEST_COUNT = 2**64 - 1
 DIGITS = re.compile(r"[0-9]+")
 
 
@@ -59,6 +73,21 @@ def unescaped(cell):
     return "".join(text)
 
 
+def is_absolute(iri):
+    """An IRI with a scheme and none of the characters a Bridge's IRI parser refuses, as oxiri takes one."""
+    return bool(SCHEME.match(iri)) and not any(c in NOT_IN_AN_IRI or c <= " " for c in iri)
+
+
+def absolute(cell):
+    """The IRI between angle brackets, which must be an absolute one."""
+    iri = bracketed(cell)
+    if iri is None:
+        raise ValueError(f"{shown(cell)} is not an IRI in angle brackets")
+    if not is_absolute(iri):
+        raise ValueError(f"{shown(cell)} is not an absolute IRI")
+    return iri
+
+
 def bracketed(cell):
     """The IRI between angle brackets, or None where the cell is not one."""
     if not (cell.startswith("<") and cell.endswith(">")) or len(cell) < 3:
@@ -69,10 +98,7 @@ def bracketed(cell):
 
 def value_of(cell):
     if cell.startswith("<"):
-        iri = bracketed(cell)
-        if iri is None:
-            raise ValueError(f"{shown(cell)} is not an IRI in angle brackets")
-        return URIRef(iri)
+        return URIRef(absolute(cell))
     if not cell.startswith('"'):
         raise ValueError(
             f"{shown(cell)} is not a quoted string, an IRI in angle brackets, "
@@ -93,11 +119,13 @@ def value_of(cell):
     if not after:
         return Literal(text)
     if after.startswith("^^"):
-        datatype = bracketed(after[2:])
-        if datatype is None:
+        if bracketed(after[2:]) is None:
             raise ValueError(f"{shown(cell)} holds {shown(after)} after its string, where a datatype is ^^<iri>")
+        datatype = absolute(after[2:])
         return Literal(text) if datatype == str(XSD.string) else Literal(text, datatype=URIRef(datatype))
-    if after.startswith("@") and LANGUAGE.fullmatch(after[1:]):
+    if after.startswith("@"):
+        if not LANGUAGE.fullmatch(after[1:]):
+            raise ValueError(f"{shown(cell)} holds {shown(after[1:])}, which is not a well-formed language tag")
         return Literal(text, lang=after[1:].lower())
     raise ValueError(
         f'{shown(cell)} holds a quote that is not written \\", or {shown(after)} after its closing quote, '
@@ -108,7 +136,7 @@ def value_of(cell):
 def count_of(cell):
     if not cell:
         return None
-    if not DIGITS.fullmatch(cell) or int(cell) == 0:
+    if not DIGITS.fullmatch(cell) or not 0 < int(cell) <= LARGEST_COUNT:
         raise ValueError(f"{shown(cell)} is no count")
     return None if int(cell) == 1 else int(cell)
 
@@ -156,5 +184,6 @@ def parse(text):
 
 
 def parse_file(path):
-    """The rows a file holds, or a RowsFileError naming the line that cannot be read."""
-    return parse(path.read_text(encoding="utf-8"))
+    """The rows a file holds, read as bytes and decoded as UTF-8 as a Bridge reads it: a carriage return not before a
+    line feed is text, not a line end."""
+    return parse(path.read_bytes().decode("utf-8"))

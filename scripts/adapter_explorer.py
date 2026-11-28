@@ -581,7 +581,7 @@ def row_selectors_by_line(text, body):
 
 
 def text_of(file):
-    return file.read_text(encoding="utf-8")
+    return file.read_bytes().decode("utf-8")
 
 
 def read_cases(adapter):
