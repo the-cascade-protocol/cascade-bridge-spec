@@ -194,7 +194,7 @@ bridge:carriedFields a owl:ObjectProperty ;
 
 bridge:pathOfTypeIdBelowNode a owl:DatatypeProperty ;
   rdfs:label "path of type id below node"@en ;
-  rdfs:comment "Where a node states the id of its own type, written as a line of the list of carried fields: a type, or * for any, then the path to the id (Extension/url, */templateId/@root). The list may then name an id on a Name = id line."@en ;
+  rdfs:comment "Where a node states what it is, written as a line of the list of carried fields: a type, or * for any, then the path to the member stating it (*/resourceType, Extension/url, */templateId/@root). An adapter may give more than one. The list may then name an id on a Name = id line."@en ;
   rdfs:domain bridge:Adapter ;
   rdfs:range xsd:string ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .

@@ -87,9 +87,8 @@
   ] ;
   sh:property [
     sh:path bridge:pathOfTypeIdBelowNode ;
-    sh:maxCount 1 ;
     sh:datatype xsd:string ;
-    sh:message "The adapter carries at most one bridge:pathOfTypeIdBelowNode, a string."
+    sh:message "Each bridge:pathOfTypeIdBelowNode of the adapter is a string."
   ] ;
   sh:property [
     sh:path bridge:sourceRecordTypesAreIdentifiers ;

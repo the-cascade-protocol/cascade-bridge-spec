@@ -112,11 +112,30 @@ Annotation/text
 ```
 
 The type is the source schema's name for the structure (a JSON Schema's `definitions` key, an XML Schema's named
-type); a step is a member's name as the document spells it, never an array index, and an XML attribute is `@name`.
-`/**` means the field and everything inside it. `Annotation/text` is a line on a data type: it holds wherever the list
-reaches a note, and nowhere else. An extension or a template is named on a line of its own, by its id, where the crate's
-`bridge:pathOfTypeIdBelowNode` says where a node states one (`Extension/url`, `*/templateId/@root`):
-`DataAbsentReason = http://hl7.org/fhir/StructureDefinition/data-absent-reason`, then `DataAbsentReason/valueCode`.
+type), and these are the schema's names, not the ones a FHIR reader would guess: a reaction is
+`AllergyIntolerance_Reaction`, not `AllergyIntolerance.reaction`, and a C-CDA act is `POCD_MT000040.Act`. A step is a
+member's name as the document spells it, never an array index, and an XML attribute is `@name`. `/**` means the field
+and everything inside it. A line on a data type, `Annotation/text`, applies to every note the other lines read into,
+and to no other.
+
+A node that says what it is (a FHIR resource by its `resourceType`, an extension by its `url`, a C-CDA element by its
+`templateId`) is read by the lines of what it says, whichever field holds it. The crate's one or more
+`bridge:pathOfTypeIdBelowNode` say where a node says it: for FHIR `*/resourceType` and `Extension/url`, for C-CDA
+`*/templateId/@root`. An extension or a template is named on a line of its own, by its id, and then has lines:
+
+```
+Patient/_birthDate/extension
+DataAbsentReason = http://hl7.org/fhir/StructureDefinition/data-absent-reason
+DataAbsentReason/valueCode
+```
+
+The first line leads the Patient's `_birthDate` to its extensions, and the extension that says it is a
+`data-absent-reason` is read by the two lines under its name, so its `valueCode` is carried. An extension or a
+template the list does not name is one counted row, named by its id.
+
+**Where to write a line.** A field that some parents carry and others do not is listed under the parents that carry it:
+`AllergyIntolerance/code/text`. A data type line (`CodeableConcept/text`) is written only when the field is carried
+everywhere the other lines read into that type.
 
 **Not listed means not carried.** `AllergyIntolerance/onsetString` is not carried because it is not there. Nobody
 writes a line, a reason or a verdict for it.
@@ -124,7 +143,8 @@ writes a line, a reason or a verdict for it.
 **You keep it true.** A change that makes the adapter carry a field adds its line and a test whose expected result
 shows the value arriving: the mapping starts reading `onsetString`, so the change adds `AllergyIntolerance/onsetString`
 and an input and expected result holding "since childhood". No tool compares the list with the mappings; a wrong line
-is a bug, fixed with a test. A change that removes triples from an expected result names each loss.
+is a bug, fixed with a test. A change that removes triples from an expected result says in its pull request
+description which field stopped being carried, and its line leaves the list.
 
 **What fails a build.** A test whose conversion no longer matches its expected result: that is how a carried field
 that stops being carried is caught. Nothing about an unlisted field ever fails.

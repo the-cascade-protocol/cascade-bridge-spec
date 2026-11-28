@@ -22,6 +22,7 @@ class TestWhatAnAdaptersCrateNames:
         def test_reports_nothing_for_an_adapter_naming_carried_fields_a_path_of_type_ids_and_an_accounting(
             self, json_crate
         ):
+            json_crate.graph.add((json_crate.root, BRIDGE.pathOfTypeIdBelowNode, Literal("*/resourceType")))
             json_crate.graph.add((json_crate.root, BRIDGE.pathOfTypeIdBelowNode, Literal("Extension/url")))
             assert (json_crate.root, BRIDGE.carriedFields, None) in json_crate.graph
             assert (json_crate.root, BRIDGE.sourceAccounting, None) in json_crate.graph
