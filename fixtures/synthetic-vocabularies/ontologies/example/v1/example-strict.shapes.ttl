@@ -1,0 +1,13 @@
+@prefix bridge: <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix pav:    <http://purl.org/pav/> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+
+<> a owl:Ontology .
+
+<#ArrivalOfAVersionOfAtMostTwoDigits> a sh:NodeShape ;
+  sh:targetSubjectsOf bridge:arrivedAs ;
+  sh:property [
+    sh:path pav:version ;
+    sh:pattern "^[0-9]{1,2}$"
+  ] .

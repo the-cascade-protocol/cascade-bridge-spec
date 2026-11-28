@@ -14,6 +14,7 @@ MANIFEST = ADAPTER / "fixtures" / "manifest.ttl"
 
 CHECK = URIRef("https://ns.cascadeprotocol.org/bridge/v1-draft#expectedFailedCheck")
 THE_CHECK = "https://ns.cascadeprotocol.org/bridge/v1-draft#conversionWritesWhatTheAccountingCarries"
+THE_FINDINGS_CHECK = "https://ns.cascadeprotocol.org/bridge/v1-draft#findingsAreWhatTheTestNames"
 MUST_FAIL = [
     "caption-repeat-empty-beside-full",
     "contained-label-not-written",
@@ -47,17 +48,40 @@ MUST_FAIL = [
     "selector-selects-no-node",
     "unmapped-contained-label-unreported",
 ]
+MUST_FAIL_BY_THE_FINDINGS = [
+    "a-census-path-the-test-names-and-nothing-draws",
+    "a-census-the-rows-list-without-its-count",
+    "a-census-the-test-does-not-name",
+    "a-language-tagged-value-the-rows-write-as-a-string",
+    "a-language-tagged-value-the-rows-write-with-another-tag",
+    "a-typed-value-the-rows-write-as-a-string",
+    "a-typed-value-the-rows-write-with-another-datatype",
+    "an-iri-value-the-rows-write-as-a-string",
+    "an-output-violation-and-no-notes-file",
+    "an-undeclared-predicate-and-no-notes-file",
+    "rows-hold-a-row-the-finding-lacks",
+    "rows-lack-the-row-of-a-finding",
+    "rows-list-a-finding-twice",
+    "rows-name-one-record-twice",
+    "rows-say-a-count-the-finding-lacks",
+    "rows-say-a-datatype-the-value-lacks",
+    "rows-say-another-value",
+]
 ENTRIES = {
     str(entry).rpartition("#")[2]
     for entry in Graph()
     .parse(MANIFEST, format="turtle", publicID=MANIFEST.resolve().as_uri())
     .subjects(RDF.type, URIRef("https://ns.cascadeprotocol.org/bridge/v1-draft#IsomorphicConversionTest"))
 }
-MUST_PASS = sorted(ENTRIES - set(MUST_FAIL))
+MUST_PASS = sorted(ENTRIES - set(MUST_FAIL) - set(MUST_FAIL_BY_THE_FINDINGS))
 
 
 def as_listed():
-    return {name: ("failed", THE_CHECK) if name in MUST_FAIL else ("passed", None) for name in [*MUST_FAIL, *MUST_PASS]}
+    return (
+        {name: ("failed", THE_CHECK) for name in MUST_FAIL}
+        | {name: ("failed", THE_FINDINGS_CHECK) for name in MUST_FAIL_BY_THE_FINDINGS}
+        | {name: ("passed", None) for name in MUST_PASS}
+    )
 
 
 def written(outcomes):
@@ -100,6 +124,11 @@ SYNTHETIC_ENTRIES = [
     "example-0008",
     "example-0008-names-two-records",
     "example-release-2026-01",
+    "example-0001-with-its-notes-as-rows",
+    "example-0003-with-its-notes-as-rows",
+    "example-0004-with-its-notes-as-rows",
+    "example-0005-with-its-notes-as-rows",
+    "example-0001-with-no-notes-file",
 ]
 
 
@@ -191,7 +220,7 @@ class TestJudgingAReportOfEntriesThatMustFail:
         def test_lists_a_check_for_the_entries_that_must_fail_and_none_for_the_rest(self):
             manifest = Graph().parse(MANIFEST, format="turtle", publicID=MANIFEST.resolve().as_uri())
             listed = {str(entry).rpartition("#")[2] for entry in manifest.subjects(CHECK, None)}
-            assert listed == set(MUST_FAIL)
+            assert listed == set(MUST_FAIL) | set(MUST_FAIL_BY_THE_FINDINGS)
 
         def test_holds(self, tmp_path):
             assert faults_of(reported_by_the_fake_engine("listed", tmp_path)) == []
@@ -199,7 +228,7 @@ class TestJudgingAReportOfEntriesThatMustFail:
     class TestGivenEveryEntryReportedPassed:
         def test_is_refused_naming_each_entry_that_must_fail(self, tmp_path):
             assert faults_of(reported_by_the_fake_engine("everything-passed", tmp_path)) == [
-                f"{name} is reported passed, not failed" for name in MUST_FAIL
+                f"{name} is reported passed, not failed" for name in sorted([*MUST_FAIL, *MUST_FAIL_BY_THE_FINDINGS])
             ]
 
     class TestGivenAnEntryFailedBy:

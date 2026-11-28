@@ -8,8 +8,11 @@ from adapter_profile_world import AT_MOST_ONE_CONCERN, THE_CONCERNS
 
 
 def result_of_a_conversion_test(crate):
-    test = next(crate.graph.subjects(RDF.type, BRIDGE.IsomorphicConversionTest))
-    return crate.graph.value(test, MF.result)
+    """The result of a conversion test that names its findings in Turtle."""
+    results = (
+        crate.graph.value(test, MF.result) for test in crate.graph.subjects(RDF.type, BRIDGE.IsomorphicConversionTest)
+    )
+    return next(result for result in results if (result, BRIDGE.expectedFindings, None) in crate.graph)
 
 
 def action_of_a_conversion_test(crate):

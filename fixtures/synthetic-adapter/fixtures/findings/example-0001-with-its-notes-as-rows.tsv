@@ -1,0 +1,5 @@
+?body	?record	?at	?value
+<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>	"/ExampleRecordSet/ExampleRecord[1]"	"Note"	
+<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>	"/ExampleRecordSet/ExampleRecord[1]"	"Note[1]"	"/ExampleRecord/Note"
+<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>	"/ExampleRecordSet/ExampleRecord[2]"	"Note"	
+<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>	"/ExampleRecordSet/ExampleRecord[2]"	"Note[1]"	"/ExampleRecord/Note"

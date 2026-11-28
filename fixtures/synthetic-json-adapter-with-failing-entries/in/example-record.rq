@@ -10,6 +10,7 @@ PREFIX cascade: <https://ns.cascadeprotocol.org/cascade#>
 CONSTRUCT {
   ?record a ex:Record ;
     ex:accession ?accession ;
+    ex:mood ?mood ;
     rdfs:label ?title .
   ?version prov:specializationOf ?record .
   [] bridge:arrivedAs ?version ;
@@ -28,6 +29,7 @@ WHERE {
   OPTIONAL { ?exampleRecord xyz:aside ?aside }
   OPTIONAL { ?exampleRecord xyz:remark ?remark }
   OPTIONAL { ?exampleRecord xyz:lastUpdated ?lastUpdated }
+  OPTIONAL { ?exampleRecord xyz:mood ?mood }
   {
     SELECT ?accession (COUNT(?holder) AS ?holders)
     WHERE { ?holder ex:holdsAccession ?accession }

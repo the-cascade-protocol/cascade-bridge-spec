@@ -66,6 +66,35 @@
     <#phones-held-as-objects-reported-by-the-adapter>
     <#phone-reported-only-at-the-record>
     <#last-update-reported-at-the-unit-as-the-adapters-gap>
+    <#rows-match-the-findings>
+    <#rows-name-the-addresses-another-way>
+    <#rows-lack-the-row-of-a-finding>
+    <#rows-hold-a-row-the-finding-lacks>
+    <#rows-list-a-finding-twice>
+    <#rows-say-another-value>
+    <#rows-say-a-count-the-finding-lacks>
+    <#rows-say-a-datatype-the-value-lacks>
+    <#a-test-naming-no-notes-compares-none>
+    <#a-census-path-the-test-names-and-nothing-draws>
+    <#a-typed-value-the-rows-write-as-it-is>
+    <#a-typed-value-the-rows-write-as-a-string>
+    <#a-typed-value-the-rows-write-with-another-datatype>
+    <#a-language-tagged-value-the-rows-write-as-it-is>
+    <#a-language-tagged-value-the-rows-write-as-a-string>
+    <#a-language-tagged-value-the-rows-write-with-another-tag>
+    <#an-iri-value-the-rows-write-as-it-is>
+    <#an-iri-value-the-rows-write-as-a-string>
+    <#a-census-the-test-names-and-the-rows-list>
+    <#a-census-the-test-names-and-no-notes-file>
+    <#a-census-the-test-does-not-name>
+    <#a-census-the-rows-list-without-its-count>
+    <#a-schema-failure-the-rows-list>
+    <#an-output-violation-and-no-notes-file>
+    <#an-output-violation-the-rows-list>
+    <#an-undeclared-predicate-and-no-notes-file>
+    <#an-undeclared-predicate-the-rows-list>
+    <#rows-name-the-record-of-each-finding>
+    <#rows-name-one-record-twice>
   ) .
 
 <#every-carried-path-written> a bridge:IsomorphicConversionTest ;
@@ -876,4 +905,398 @@
   mf:result [
     bridge:expectedGraph <expected/last-update-reported-at-the-unit-as-the-adapters-gap.ttl> ;
     bridge:expectedFindings <findings/last-update-reported-at-the-unit-as-the-adapters-gap.ttl>
+  ] .
+
+<#rows-match-the-findings> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-match-the-findings" ;
+  rdfs:comment "The rows of the one finding label-not-written-and-reported draws." ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
+    bridge:expectedFindingRows <findings/rows-match-the-findings.tsv>
+  ] .
+
+<#rows-name-the-addresses-another-way> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-name-the-addresses-another-way" ;
+  rdfs:comment "A row whose address is the finding's, spelled with a percent-encoded character, names the finding." ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
+    bridge:expectedFindingRows <findings/rows-name-the-addresses-another-way.tsv>
+  ] .
+
+<#rows-lack-the-row-of-a-finding> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-lack-the-row-of-a-finding" ;
+  rdfs:comment "No row for the finding the conversion draws." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
+    bridge:expectedFindingRows <findings/rows-lack-the-row-of-a-finding.tsv>
+  ] .
+
+<#rows-hold-a-row-the-finding-lacks> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-hold-a-row-the-finding-lacks" ;
+  rdfs:comment "A second row for a finding the conversion does not draw." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
+    bridge:expectedFindingRows <findings/rows-hold-a-row-the-finding-lacks.tsv>
+  ] .
+
+<#rows-list-a-finding-twice> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-list-a-finding-twice" ;
+  rdfs:comment "One finding listed by two rows: a multiset, so the second is a row the conversion does not draw." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
+    bridge:expectedFindingRows <findings/rows-list-a-finding-twice.tsv>
+  ] .
+
+<#rows-say-another-value> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-say-another-value" ;
+  rdfs:comment "A row whose value is not the finding's." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
+    bridge:expectedFindingRows <findings/rows-say-another-value.tsv>
+  ] .
+
+<#rows-say-a-count-the-finding-lacks> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-say-a-count-the-finding-lacks" ;
+  rdfs:comment "A row that counts 2 where the finding carries no count." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
+    bridge:expectedFindingRows <findings/rows-say-a-count-the-finding-lacks.tsv>
+  ] .
+
+<#rows-say-a-datatype-the-value-lacks> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-say-a-datatype-the-value-lacks" ;
+  rdfs:comment "A row whose value is the finding's string with a datatype: another term." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
+    bridge:expectedFindingRows <findings/rows-say-a-datatype-the-value-lacks.tsv>
+  ] .
+
+<#a-test-naming-no-notes-compares-none> a bridge:IsomorphicConversionTest ;
+  mf:name "a-test-naming-no-notes-compares-none" ;
+  rdfs:comment "A conversion that draws a finding, named by no notes file: nothing is compared." ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl>
+  ] .
+
+<#a-census-path-the-test-names-and-nothing-draws> a bridge:IsomorphicConversionTest ;
+  mf:name "a-census-path-the-test-names-and-nothing-draws" ;
+  rdfs:comment "A path named by bridge:testsUnaccountedSourcePath that the conversion draws no census finding at." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  bridge:testsUnaccountedSourcePath "/nothing" ;
+  mf:action [
+    bridge:input <in/label-not-written-and-reported.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/label-not-written-and-reported.ttl>
+  ] .
+
+<#a-typed-value-the-rows-write-as-it-is> a bridge:IsomorphicConversionTest ;
+  mf:name "a-typed-value-the-rows-write-as-it-is" ;
+  rdfs:comment "A finding whose value is an integer, a row writing the integer." ;
+  mf:action [
+    bridge:input <in/a-typed-value.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-typed-value.ttl> ;
+    bridge:expectedFindingRows <findings/a-typed-value-the-rows-write-as-it-is.tsv>
+  ] .
+
+<#a-typed-value-the-rows-write-as-a-string> a bridge:IsomorphicConversionTest ;
+  mf:name "a-typed-value-the-rows-write-as-a-string" ;
+  rdfs:comment "A row writing the integer as a plain string." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/a-typed-value.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-typed-value.ttl> ;
+    bridge:expectedFindingRows <findings/a-typed-value-the-rows-write-as-a-string.tsv>
+  ] .
+
+<#a-typed-value-the-rows-write-with-another-datatype> a bridge:IsomorphicConversionTest ;
+  mf:name "a-typed-value-the-rows-write-with-another-datatype" ;
+  rdfs:comment "A row writing the integer as a decimal." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/a-typed-value.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-typed-value.ttl> ;
+    bridge:expectedFindingRows <findings/a-typed-value-the-rows-write-with-another-datatype.tsv>
+  ] .
+
+<#a-language-tagged-value-the-rows-write-as-it-is> a bridge:IsomorphicConversionTest ;
+  mf:name "a-language-tagged-value-the-rows-write-as-it-is" ;
+  rdfs:comment "A finding whose value is French text, a row writing it with its tag in upper case." ;
+  mf:action [
+    bridge:input <in/a-language-tagged-value.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-language-tagged-value.ttl> ;
+    bridge:expectedFindingRows <findings/a-language-tagged-value-the-rows-write-as-it-is.tsv>
+  ] .
+
+<#a-language-tagged-value-the-rows-write-as-a-string> a bridge:IsomorphicConversionTest ;
+  mf:name "a-language-tagged-value-the-rows-write-as-a-string" ;
+  rdfs:comment "A row writing the text with no tag." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/a-language-tagged-value.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-language-tagged-value.ttl> ;
+    bridge:expectedFindingRows <findings/a-language-tagged-value-the-rows-write-as-a-string.tsv>
+  ] .
+
+<#a-language-tagged-value-the-rows-write-with-another-tag> a bridge:IsomorphicConversionTest ;
+  mf:name "a-language-tagged-value-the-rows-write-with-another-tag" ;
+  rdfs:comment "A row writing the text with another tag." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/a-language-tagged-value.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-language-tagged-value.ttl> ;
+    bridge:expectedFindingRows <findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv>
+  ] .
+
+<#an-iri-value-the-rows-write-as-it-is> a bridge:IsomorphicConversionTest ;
+  mf:name "an-iri-value-the-rows-write-as-it-is" ;
+  rdfs:comment "A finding whose value is an IRI, a row writing the IRI." ;
+  mf:action [
+    bridge:input <in/an-iri-value.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/an-iri-value.ttl> ;
+    bridge:expectedFindingRows <findings/an-iri-value-the-rows-write-as-it-is.tsv>
+  ] .
+
+<#an-iri-value-the-rows-write-as-a-string> a bridge:IsomorphicConversionTest ;
+  mf:name "an-iri-value-the-rows-write-as-a-string" ;
+  rdfs:comment "A row writing the IRI as a plain string." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/an-iri-value.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/an-iri-value.ttl> ;
+    bridge:expectedFindingRows <findings/an-iri-value-the-rows-write-as-a-string.tsv>
+  ] .
+
+<#a-census-the-test-names-and-the-rows-list> a bridge:IsomorphicConversionTest ;
+  mf:name "a-census-the-test-names-and-the-rows-list" ;
+  rdfs:comment "Two census findings at a path that stands twice, the test naming both paths and the rows counting both." ;
+  bridge:testsUnaccountedSourcePath "/stray" , "/stray/u" ;
+  mf:action [
+    bridge:input <in/a-member-nothing-names.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-member-nothing-names.ttl> ;
+    bridge:expectedFindingRows <findings/a-census-the-test-names-and-the-rows-list.tsv>
+  ] .
+
+<#a-census-the-test-names-and-no-notes-file> a bridge:IsomorphicConversionTest ;
+  mf:name "a-census-the-test-names-and-no-notes-file" ;
+  rdfs:comment "The same census, named by the test and by no notes file." ;
+  bridge:testsUnaccountedSourcePath "/stray" , "/stray/u" ;
+  mf:action [
+    bridge:input <in/a-member-nothing-names.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-member-nothing-names.ttl>
+  ] .
+
+<#a-census-the-test-does-not-name> a bridge:IsomorphicConversionTest ;
+  mf:name "a-census-the-test-does-not-name" ;
+  rdfs:comment "The same census, named by neither the test nor a notes file." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/a-member-nothing-names.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-member-nothing-names.ttl>
+  ] .
+
+<#a-census-the-rows-list-without-its-count> a bridge:IsomorphicConversionTest ;
+  mf:name "a-census-the-rows-list-without-its-count" ;
+  rdfs:comment "The same census with the paths named and the rows leaving out the count of 2." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  bridge:testsUnaccountedSourcePath "/stray" , "/stray/u" ;
+  mf:action [
+    bridge:input <in/a-member-nothing-names.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-member-nothing-names.ttl> ;
+    bridge:expectedFindingRows <findings/a-census-the-rows-list-without-its-count.tsv>
+  ] .
+
+<#a-schema-failure-the-rows-list> a bridge:IsomorphicConversionTest ;
+  mf:name "a-schema-failure-the-rows-list" ;
+  rdfs:comment "The same input, its failure listed by a row." ;
+  mf:action [
+    bridge:input <in/a-version-below-the-minimum.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-version-below-the-minimum.ttl> ;
+    bridge:expectedFindingRows <findings/a-schema-failure-the-rows-list.tsv>
+  ] .
+
+<#an-output-violation-and-no-notes-file> a bridge:IsomorphicConversionTest ;
+  mf:name "an-output-violation-and-no-notes-file" ;
+  rdfs:comment "An input whose output breaks a shape at sh:Violation, named by no notes file." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/a-version-of-three-digits.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-version-of-three-digits.ttl>
+  ] .
+
+<#an-output-violation-the-rows-list> a bridge:IsomorphicConversionTest ;
+  mf:name "an-output-violation-the-rows-list" ;
+  rdfs:comment "The same input, the violation listed by a row of its body and record." ;
+  mf:action [
+    bridge:input <in/a-version-of-three-digits.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-version-of-three-digits.ttl> ;
+    bridge:expectedFindingRows <findings/an-output-violation-the-rows-list.tsv>
+  ] .
+
+<#an-undeclared-predicate-and-no-notes-file> a bridge:IsomorphicConversionTest ;
+  mf:name "an-undeclared-predicate-and-no-notes-file" ;
+  rdfs:comment "An input whose output writes a predicate no vocabulary file declares, named by no notes file." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  bridge:testsUnaccountedSourcePath "/mood" ;
+  mf:action [
+    bridge:input <in/a-mood-no-vocabulary-declares.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-mood-no-vocabulary-declares.ttl>
+  ] .
+
+<#an-undeclared-predicate-the-rows-list> a bridge:IsomorphicConversionTest ;
+  mf:name "an-undeclared-predicate-the-rows-list" ;
+  rdfs:comment "The same input, the predicate listed by a row of its body and record." ;
+  bridge:testsUnaccountedSourcePath "/mood" ;
+  mf:action [
+    bridge:input <in/a-mood-no-vocabulary-declares.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/a-mood-no-vocabulary-declares.ttl> ;
+    bridge:expectedFindingRows <findings/an-undeclared-predicate-the-rows-list.tsv>
+  ] .
+
+<#rows-name-the-record-of-each-finding> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-name-the-record-of-each-finding" ;
+  rdfs:comment "Two records each drawing a finding, a row for each record." ;
+  mf:action [
+    bridge:input <in/two-records-each-with-a-label-the-source-withheld.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/two-records-each-with-a-label-the-source-withheld.ttl> ;
+    bridge:expectedFindingRows <findings/rows-name-the-record-of-each-finding.tsv>
+  ] .
+
+<#rows-name-one-record-twice> a bridge:IsomorphicConversionTest ;
+  mf:name "rows-name-one-record-twice" ;
+  rdfs:comment "The same two findings, the rows naming the first record for both." ;
+  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
+  mf:action [
+    bridge:input <in/two-records-each-with-a-label-the-source-withheld.json> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/two-records-each-with-a-label-the-source-withheld.ttl> ;
+    bridge:expectedFindingRows <findings/rows-name-one-record-twice.tsv>
   ] .

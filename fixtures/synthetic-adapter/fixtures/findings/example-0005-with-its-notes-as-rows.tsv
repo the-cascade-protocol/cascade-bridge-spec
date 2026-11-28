@@ -1,0 +1,7 @@
+?body	?record	?at	?value	?count
+<https://example.org/synthetic-adapter/v1#a-status-outside-the-set-the-vocabulary-fixes>	"/ExampleRecordSet/ExampleRecord[1]"	"Status[2]"	"Retired"	2
+<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>	"/ExampleRecordSet/ExampleRecord[1]"	"Note"		
+<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>	"/ExampleRecordSet/ExampleRecord[1]"	"Note[1]"	"/ExampleRecord/Note"	
+<https://example.org/synthetic-adapter/v1#no-term-for-emphasis-inside-a-label>	"/ExampleRecordSet/ExampleRecord[1]"	"Label[1]/Emphasis[1]"	"/ExampleRecord/Label/Emphasis"	2
+<https://example.org/synthetic-adapter/v1#no-term-for-provenance-in-an-extension-namespace>	"/ExampleRecordSet/ExampleRecord[1]"	"*[local-name()='Provenance' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1'][1]"	"/ExampleRecord/*[local-name()='Provenance' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1']"	
+<https://ns.cascadeprotocol.org/cascade#SourcePathNotAccounted>	"/ExampleRecordSet/ExampleRecord[1]"	"*[local-name()='Extension' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1'][1]"	"/ExampleRecord/*[local-name()='Extension' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1']"	2

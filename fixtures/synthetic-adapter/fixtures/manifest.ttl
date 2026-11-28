@@ -17,6 +17,11 @@
     <#example-0002-and-example-0007-name-one-record>
     <#example-0008-names-two-records>
     <#example-release-2026-01>
+    <#example-0001-with-its-notes-as-rows>
+    <#example-0003-with-its-notes-as-rows>
+    <#example-0004-with-its-notes-as-rows>
+    <#example-0005-with-its-notes-as-rows>
+    <#example-0001-with-no-notes-file>
   ) .
 
 <#example-0001> a bridge:IsomorphicConversionTest ;
@@ -150,4 +155,75 @@
   mf:action [
     bridge:dataset <https://example.org/synthetic-adapter/releases/example-release-2026-01.xml.gz> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set>
+  ] .
+
+<#example-0001-with-its-notes-as-rows> a bridge:IsomorphicConversionTest ;
+  mf:name "example-0001-with-its-notes-as-rows" ;
+  rdfs:comment "The notes of example-0001, written as rows." ;
+  mf:action [
+    bridge:input <in/example-0001.xml> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/example-0001.ttl> ;
+    bridge:expectedFindingRows <findings/example-0001-with-its-notes-as-rows.tsv>
+  ] .
+
+<#example-0003-with-its-notes-as-rows> a bridge:IsomorphicConversionTest ;
+  mf:name "example-0003-with-its-notes-as-rows" ;
+  rdfs:comment "The schema failures of example-0003, written as rows: a row has no severity, so a row of a broken rule is the violation a Bridge writes it as." ;
+  mf:action [
+    bridge:input <in/example-0003.xml> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/example-0003.ttl> ;
+    bridge:expectedFindingRows <findings/example-0003-with-its-notes-as-rows.tsv>
+  ] .
+
+<#example-0004-with-its-notes-as-rows> a bridge:IsomorphicConversionTest ;
+  mf:name "example-0004-with-its-notes-as-rows" ;
+  rdfs:comment "The census of example-0004, written as rows, each path the test names." ;
+  bridge:testsUnaccountedSourcePath
+    "/ExampleRecord/Novelty" ,
+    "/ExampleRecord/Label/@lang" ,
+    "/ExampleRecord/@Curated" ,
+    "/ExampleRecord/@*[local-name()='origin' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1']" ;
+  mf:action [
+    bridge:input <in/example-0004.xml> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/example-0004.ttl> ;
+    bridge:expectedFindingRows <findings/example-0004-with-its-notes-as-rows.tsv>
+  ] .
+
+<#example-0005-with-its-notes-as-rows> a bridge:IsomorphicConversionTest ;
+  mf:name "example-0005-with-its-notes-as-rows" ;
+  rdfs:comment "The notes of example-0005 that stand more than once, written as rows with the column that counts them." ;
+  bridge:testsUnaccountedSourcePath
+    "/ExampleRecord/*[local-name()='Extension' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1']" ;
+  mf:action [
+    bridge:input <in/example-0005.xml> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/example-0005.ttl> ;
+    bridge:expectedFindingRows <findings/example-0005-with-its-notes-as-rows.tsv>
+  ] .
+
+<#example-0001-with-no-notes-file> a bridge:IsomorphicConversionTest ;
+  mf:name "example-0001-with-no-notes-file" ;
+  rdfs:comment "The records of example-0001, named by no notes file: the notes they draw are not compared." ;
+  mf:action [
+    bridge:input <in/example-0001.xml> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/example-0001.ttl>
   ] .
