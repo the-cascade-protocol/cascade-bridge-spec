@@ -389,7 +389,14 @@ XML_GRAPH = """<urn:d> a ex:Document ; ex:title "A document" ; ex:documentId "d1
 
 
 def an_adapter(
-    folder, accounting=ACCOUNTING, manifest=MANIFEST, inputs=INPUTS, graphs=GRAPHS, findings=FINDINGS, crate=CRATE
+    folder,
+    accounting=ACCOUNTING,
+    manifest=MANIFEST,
+    inputs=INPUTS,
+    graphs=GRAPHS,
+    findings=FINDINGS,
+    crate=CRATE,
+    rows=None,
 ):
     write(folder / "ro-crate-metadata.json", json.dumps(crate, indent=2))
     write(folder / "vocab" / "accounting.ttl", PREFIXES + accounting)
@@ -403,6 +410,8 @@ def an_adapter(
         write(folder / "fixtures" / "expected" / f"{name}.ttl", PREFIXES + graphs[name])
     for name, text in findings.items():
         write(folder / "fixtures" / "findings" / f"{name}.ttl", PREFIXES + text)
+    for name, text in (rows or {}).items():
+        write(folder / "fixtures" / "findings" / f"{name}.tsv", text)
     return committed(folder)
 
 
@@ -643,6 +652,29 @@ def explorer_with_two_places_carried_from_one_case(tmp_path_factory):
         graphs={"two-places": '<urn:r> a ex:Observation ; ex:subject <urn:p> ; ex:noteText "b" .'},
         findings={},
     )
+    vocabulary = tmp_path_factory.mktemp("vocabulary")
+    write(vocabulary / "ontologies" / "example.ttl", PREFIXES + VOCABULARY)
+    return explore(tmp_path_factory, (adapter, vocabulary, commit))
+
+
+THE_GAP_ROW = "<https://example.org/adapter#categoryTextNotCarried>"
+ROWS = {
+    "category-coded-at-length": f'?body\t?record\t?at\t?value\n{THE_GAP_ROW}\t""\t"/category/text"\t\n',
+    "nothing-to-find": "?body\t?record\t?at\t?value\n",
+}
+MANIFEST_OF_ROWS = MANIFEST.replace(
+    "bridge:expectedFindings <findings/category-coded-at-length.ttl>",
+    "bridge:expectedFindingRows <findings/category-coded-at-length.tsv>",
+).replace(
+    "bridge:expectedFindings <findings/nothing-to-find.ttl>",
+    "bridge:expectedFindingRows <findings/nothing-to-find.tsv>",
+)
+
+
+@pytest.fixture(scope="module")
+def explorer_with_findings_as_rows(tmp_path_factory):
+    adapter = tmp_path_factory.mktemp("adapter")
+    commit = an_adapter(adapter, manifest=MANIFEST_OF_ROWS, findings={}, rows=ROWS)
     vocabulary = tmp_path_factory.mktemp("vocabulary")
     write(vocabulary / "ontologies" / "example.ttl", PREFIXES + VOCABULARY)
     return explore(tmp_path_factory, (adapter, vocabulary, commit))
@@ -1552,3 +1584,34 @@ class TestAnAdaptersExplorer:
             """links nowhere back without one"""
             assert "../index.html" not in explorer.page
             assert "<footer" not in explorer.page
+
+    class TestGivenFindingsWrittenAsRows:
+        def test_shows_a_case_whose_findings_are_rows_as_it_shows_the_same_case_in_turtle(
+            self, explorer, explorer_with_findings_as_rows
+        ):
+            for name in ("category-coded-at-length", "nothing-to-find"):
+                turtle = explorer.case(name)["expectedFindings"]
+                rows = explorer_with_findings_as_rows.case(name)["expectedFindings"]
+                assert rows["empty"] == turtle["empty"]
+                assert rows["file"] == f"fixtures/findings/{name}.tsv"
+            assert "This case expects no findings" in explorer_with_findings_as_rows.page
+
+        def test_marks_where_a_row_points_in_the_input_as_it_marks_where_the_finding_does(
+            self, explorer, explorer_with_findings_as_rows
+        ):
+            def marks(explorer):
+                (link,) = explorer.fragment("/category/text").having("data-case")
+                case = explorer.case("category-coded-at-length")
+                lines = case["input"]["text"].split("\n")
+                marked = json.loads(link.attrs["data-marks"])
+                return [lines[at - 1].strip() for at in marked["input"]], marked["expectedFindings"], case
+
+            turtle_input, _, _ = marks(explorer)
+            rows_input, rows_lines, case = marks(explorer_with_findings_as_rows)
+            assert rows_input == turtle_input == ['"text": "Vital signs"']
+            shown = case["expectedFindings"]["text"].split("\n")
+            assert [shown[at - 1].split("\t")[0] for at in rows_lines] == [THE_GAP_ROW]
+
+        def test_traces_the_gap_to_the_same_case(self, explorer, explorer_with_findings_as_rows):
+            assert explorer_with_findings_as_rows.mapping("/category/text")["case"] == "category-coded-at-length"
+            assert explorer.mapping("/category/text")["case"] == "category-coded-at-length"
