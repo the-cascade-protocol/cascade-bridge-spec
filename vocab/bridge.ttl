@@ -555,7 +555,7 @@ dct:conformsTo a rdf:Property ;
 bridge:IsomorphicConversionTest a owl:Class ;
   rdfs:subClassOf mf:ManifestEntry ;
   rdfs:label "Isomorphic conversion test"@en ;
-  rdfs:comment "Convert bridge:input, supplied with the facts bridge:facts names where the action names them. The produced graph must be isomorphic to bridge:expectedGraph (blank nodes relabelled, IRIs and literals exact) after every triple whose subject is the prov:agent of a prov:qualifiedAssociation that has a prov:hadPlan, the Bridge's release, is removed from both sides. The produced findings must be isomorphic to bridge:expectedFindings in the same way, except that two selectors of one kind, oa:XPathSelector or an oa:FragmentSelector conforming to JSON Pointer, are equal when their rdf:values select the same one node: a record's selector evaluated against bridge:input, a refinement against the record that selector selects, read as a document of its own. An address selecting no node, or more than one, fails the entry. A finding produced twice is two blank nodes and counts twice."@en ;
+rdfs:comment "Convert bridge:input, supplied with the facts bridge:facts names where the action names them. The produced graph must be isomorphic to bridge:expectedGraph (blank nodes relabelled, IRIs and literals exact) after every triple whose subject is the prov:agent of a prov:qualifiedAssociation that has a prov:hadPlan, the Bridge's release, is removed from both sides. The produced findings are held to what the result names. Naming bridge:expectedFindingRows, they must be, as a multiset, the rows of that file: a row is a finding's body, its record's address, the address inside the record where it has one, its sh:value as the term it is, and its cascade:occurrenceCount where it is not 1. Naming bridge:expectedFindings, they must be isomorphic to it in the same way as the graph. Naming neither, none is compared. Two addresses of one kind, oa:XPathSelector or an oa:FragmentSelector conforming to JSON Pointer, are equal when they select the same one node: a record's address evaluated against bridge:input, the address inside it against the record the first selects, read as a document of its own. An address selecting no node, or more than one, fails the entry. A finding produced twice counts twice. A finding a row cannot say fails an entry naming rows: one with a predicate other than rdf:type, oa:hasTarget, oa:hasBody, oa:motivatedBy, sh:resultSeverity, sh:value, cascade:occurrenceCount, sh:resultPath and sh:focusNode, one at a severity other than the one its body declares, one with more than one body, address, value or count. Whatever the result names, the entry fails when the conversion writes cascade:SourcePathNotAccounted at a path the test does not name by bridge:testsUnaccountedSourcePath, and when the test names a path at which it writes none. Naming no findings file, it also fails when the conversion writes a finding of a broken source schema rule, a finding of the produced graph at sh:Violation, bridge:predicateNotDeclared or bridge:addressNotOneNode: a test whose input breaks one of these on purpose names the findings that say so."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:InputOnlyTest a owl:Class ;
@@ -614,6 +614,10 @@ bridge:IdentityRelationTest a owl:Class ;
 
 bridge:conversionWritesWhatTheAccountingCarries a earl:TestRequirement ;
   rdfs:label "the conversion writes what the accounting carries"@en ;
+  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+
+bridge:findingsAreWhatTheTestNames a earl:TestRequirement ;
+  rdfs:label "the findings are what the test names"@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:expectedFailedCheck a owl:ObjectProperty ;
@@ -684,6 +688,11 @@ bridge:expectedGraph a owl:ObjectProperty ;
 
 bridge:expectedFindings a owl:ObjectProperty ;
   rdfs:label "expected findings"@en ;
+  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+
+bridge:expectedFindingRows a owl:ObjectProperty ;
+  rdfs:label "expected finding rows"@en ;
+  rdfs:comment "A tab-separated file of the findings a conversion of the test's input must write, one line each; adapter/fixtures/README.md says how it is written."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:testsUnaccountedSourcePath a owl:DatatypeProperty ;
