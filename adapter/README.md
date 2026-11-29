@@ -223,13 +223,12 @@ entry names that gap. A `bridge:carriedInPart` entry may not name one.
 
 ## Showing an adapter to a reader
 
-[`../scripts/adapter_explorer.py`](../scripts/adapter_explorer.py) builds a page from a git checkout of an adapter: its
-source paths as a tree to open like folders, by kind of record, by concern and what it does not carry, and each mapping
-beside the test case that holds the adapter to it. It reads only what the adapter declares, so what the page lacks is
-fixed in the adapter, by the tags above.
+[`../scripts/adapter_explorer.py`](../scripts/adapter_explorer.py) builds a page from a git checkout of an adapter: a page
+for each type its list of carried fields names, with the lines of the list that begin with the type, and its gaps and
+test cases. It reads only the files the crate names, so what the page lacks is fixed in the adapter's list.
 
-    python3 scripts/adapter_explorer.py <adapter> --vocabulary <cascade-vocabulary> \
-        --repository https://github.com/<owner>/<adapter> --report <conformance report URL> --out <empty folder>
+    python3 scripts/adapter_explorer.py <adapter> --repository https://github.com/<owner>/<adapter> \
+        --report <conformance report URL> --out <empty folder>
 
-The labels of terms come from the files the crate's `bridge:vocabularyFile` names in `<cascade-vocabulary>`. Serve the
-folder over HTTP: the page reads a place's mappings and a test case's files when a reader opens them.
+Under a line, the page shows what the names of the adapter's tests (`tests/**/*.test.*js`) that begin with the line say
+after it. Serve the folder over HTTP: the page reads a test case's files when a reader opens it.
