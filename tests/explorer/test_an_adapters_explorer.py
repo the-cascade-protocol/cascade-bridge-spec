@@ -2,8 +2,10 @@
 
 import json
 import re
+import shutil
 import subprocess
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 import pytest
@@ -1634,3 +1636,40 @@ class TestAnAdaptersExplorer:
         def test_traces_the_gap_to_the_same_case(self, explorer, explorer_with_findings_as_rows):
             assert explorer_with_findings_as_rows.mapping("/category/text")["case"] == "category-coded-at-length"
             assert explorer.mapping("/category/text")["case"] == "category-coded-at-length"
+
+
+SYNTHETIC_JSON_ADAPTER = Path(__file__).resolve().parents[2] / "fixtures" / "synthetic-json-adapter"
+
+
+@pytest.fixture(scope="module")
+def explorer_of_an_adapter_without_an_accounting(tmp_path_factory):
+    adapter = tmp_path_factory.mktemp("adapter") / "adapter"
+    shutil.copytree(SYNTHETIC_JSON_ADAPTER, adapter)
+    crate_file = adapter / "ro-crate-metadata.json"
+    crate = json.loads(crate_file.read_text(encoding="utf-8"))
+    for node in crate["@graph"]:
+        node.pop("bridge:sourceAccounting", None)
+    write(crate_file, json.dumps(crate, indent=2))
+    (adapter / "vocab" / "example-accounting.ttl").unlink()
+    commit = committed(adapter)
+    return explore(tmp_path_factory, (adapter, tmp_path_factory.mktemp("vocabulary"), commit))
+
+
+class TestAnExplorerOfAListOfCarriedFields:
+    """An explorer of the list of carried fields · scripts/adapter_explorer.py"""
+
+    def test_writes_a_page_of_each_type_the_list_names_with_its_lines_in_the_files_order(
+        self, explorer_of_an_adapter_without_an_accounting
+    ):
+        page = explorer_of_an_adapter_without_an_accounting.page
+        record = page.split('id="type-record"')[1].split("</article>")[0]
+        assert re.findall(r"<code>(record/[^<]*)</code>", record) == [
+            "record/accession",
+            "record/contained/id",
+            "record/contained/label",
+            "record/contained/status",
+            "record/label",
+            "record/lastUpdated",
+            "record/status",
+            "record/version",
+        ]
