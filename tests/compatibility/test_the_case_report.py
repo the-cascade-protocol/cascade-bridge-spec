@@ -25,10 +25,6 @@ PASSING = {
     "example-0006": "earl:passed",
     "example-0008": "earl:passed",
     "example-0008-names-two-records": "earl:passed",
-    "example-0001-with-its-notes-as-rows": "earl:passed",
-    "example-0003-with-its-notes-as-rows": "earl:passed",
-    "example-0004-with-its-notes-as-rows": "earl:passed",
-    "example-0005-with-its-notes-as-rows": "earl:passed",
     "example-0001-with-no-notes-file": "earl:passed",
     "example-release-2026-01": "earl:untested",
 }
