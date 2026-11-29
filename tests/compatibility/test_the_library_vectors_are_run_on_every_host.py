@@ -97,7 +97,7 @@ class TestLibraryCasesRunOnEveryHostOfAnEngine:
                 "test-reports-each-entry-as-its-manifest-lists-it: call 1, test, its report has faults:"
                 in (row["result"])
             ), row["result"]
-            assert "label-not-written is reported passed, not failed" in row["result"], row["result"]
+            assert "rows-say-another-value is reported passed, not failed" in row["result"], row["result"]
 
     class TestGivenAnEngineWritingNoLibraryResults:
         def test_fails_the_row_saying_it_wrote_none(self, world):

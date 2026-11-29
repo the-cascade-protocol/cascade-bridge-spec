@@ -3,7 +3,6 @@ from rdflib import URIRef
 
 import gap_scheme
 from _terms import BRIDGE
-from adapter_profile_world import AT_MOST_ONE_CONCERN, THE_CONCERNS
 
 GAP_SCHEME = "vocab/example-gaps.ttl"
 
@@ -33,7 +32,6 @@ def scheme_of_one_gap(
     broader="skos:broader bridge:noPredicate",
     closed_by=None,
     severity=None,
-    concern=None,
     see_also=None,
 ):
     written = ["ex:no-term-for-a-free-text-note a skos:Concept"]
@@ -44,8 +42,6 @@ def scheme_of_one_gap(
         written.append(f"rdfs:seeAlso {see_also}")
     if severity is not None:
         written.append(f"sh:resultSeverity {severity}")
-    if concern is not None:
-        written.append(f"bridge:concern {concern}")
     return PREFIXES + "\n" + " ;\n  ".join(written) + " .\n"
 
 
@@ -86,16 +82,6 @@ class TestAnAdaptersGapScheme:
             assert THE_GAP in said
             assert "sh:resultSeverity" in said
             assert not said_about(package, severity="sh:Violation")
-
-        @pytest.mark.parametrize(
-            "concern",
-            ["bridge:concernCode", '"codes"', "bridge:concernCodes, bridge:concernDates"],
-            ids=["outside the scheme of the five", "a string", "two concerns"],
-        )
-        def test_reports_a_gap_whose_concern_is_not_exactly_one_of_the_five(self, package, concern):
-            said = said_about(package, concern=concern)
-            assert THE_GAP in said
-            assert AT_MOST_ONE_CONCERN in said
 
         @pytest.mark.parametrize(
             "see_also",
@@ -170,13 +156,11 @@ class TestAnAdaptersGapScheme:
                 None,
                 "skos:broader bridge:noPredicate, bridge:carriedWithLoss",
                 "skos:broader ex:a-kind-of-our-own",
-                "skos:broader cascade:SourcePathNotAccounted",
             ],
             ids=[
                 "no kind",
                 "two kinds",
                 "a kind outside the kinds the vocabulary declares",
-                "the concept a census carries",
             ],
         )
         def test_reports_a_gap_that_is_not_skos_broader_exactly_one_kind_a_gap_may_name(self, package, broader):
@@ -229,10 +213,6 @@ class TestAnAdaptersGapScheme:
             crate.graph.remove((crate.root, BRIDGE.findingsQuery, None))
             crate.graph.remove((crate.root, BRIDGE.gapScheme, None))
             assert not list(gap_scheme.faulty(crate))
-
-        @pytest.mark.parametrize("concern", THE_CONCERNS)
-        def test_reports_nothing_for_a_gap_tagged_with_one_of_the_five_concerns(self, package, concern):
-            assert not said_about(package, concern=concern)
 
         @pytest.mark.parametrize(
             "see_also",

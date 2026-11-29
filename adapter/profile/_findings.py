@@ -38,7 +38,7 @@ processor.SPARQLProcessor.query = parse_each_sparql_text_once(processor.SPARQLPr
 
 
 def named(node, graph, within=frozenset()):
-    """How a reader finds the node in the file: its IRI, an entry's bridge:sourcePath, or what a blank node states."""
+    """How a reader finds the node in the file: its IRI, or what a blank node states."""
     if not isinstance(node, BNode):
         return str(node)
     paths = list(graph.objects(node, BRIDGE.sourcePath))

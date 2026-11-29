@@ -61,16 +61,13 @@ def committed(folder):
     return subprocess.run([*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
 
 
-def the_synthetic_adapter_without_its_accounting(folder, carried=None, tests=None):
-    """A copy of the synthetic JSON adapter, its accounting removed from the crate, a gap given an issue, a list of
+def the_synthetic_adapter_with_an_issue_on_a_gap(folder, carried=None, tests=None):
+    """A copy of the synthetic JSON adapter, a gap given an issue, a list of
     its own where one is given, and the tests where they are."""
     shutil.copytree(SYNTHETIC_JSON_ADAPTER, folder)
     crate_file = folder / "ro-crate-metadata.json"
     crate = json.loads(crate_file.read_text(encoding="utf-8"))
-    for node in crate["@graph"]:
-        node.pop("bridge:sourceAccounting", None)
     write(crate_file, json.dumps(crate, indent=2))
-    (folder / "vocab" / "example-accounting.ttl").unlink()
     with (folder / "vocab" / "example-gaps.ttl").open("a", encoding="utf-8") as gaps:
         gaps.write(f"\n{THE_GAP} {SEE_ALSO} <{THE_ISSUE}> .\n")
     if carried is not None:
@@ -110,7 +107,7 @@ class Explorer:
 
 def explore(tmp_path_factory, *more, **given):
     adapter = tmp_path_factory.mktemp("adapter") / "adapter"
-    commit = the_synthetic_adapter_without_its_accounting(adapter, **given)
+    commit = the_synthetic_adapter_with_an_issue_on_a_gap(adapter, **given)
     out = tmp_path_factory.mktemp("explorer")
     adapter_explorer.main([str(adapter), "--repository", REPOSITORY, "--report", REPORT, "--out", str(out), *more])
     return Explorer(out, commit)
@@ -243,7 +240,7 @@ class TestAnAdaptersExplorer:
 
         def test_says_which_adapter_names_no_list_of_carried_fields(self, tmp_path):
             adapter = tmp_path / "adapter"
-            the_synthetic_adapter_without_its_accounting(adapter)
+            the_synthetic_adapter_with_an_issue_on_a_gap(adapter)
             crate_file = adapter / "ro-crate-metadata.json"
             write(crate_file, crate_file.read_text(encoding="utf-8").replace("bridge:carriedFields", "bridge:other"))
             with pytest.raises(SystemExit, match="adapter names no bridge:carriedFields"):

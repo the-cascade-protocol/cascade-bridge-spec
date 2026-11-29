@@ -15,7 +15,6 @@
       "bridge:documentTableQuery": "bridge:documentTableQuery",
       "bridge:gapScheme": "bridge:gapScheme",
       "bridge:table": "bridge:table",
-      "bridge:sourceAccounting": "bridge:sourceAccounting",
       "bridge:carriedFields": "bridge:carriedFields",
       "bridge:detectQuery": "bridge:detectQuery",
       "bridge:testManifest": "bridge:testManifest",
@@ -123,9 +122,6 @@
           "@id": "vocab/example-statuses.ttl"
         }
       ],
-      "bridge:sourceAccounting": {
-        "@id": "vocab/example-accounting.ttl"
-      },
       "bridge:carriedFields": {
         "@id": "vocab/example-carried.txt"
       },
@@ -156,9 +152,6 @@
         },
         {
           "@id": "vocab/example-gaps.ttl"
-        },
-        {
-          "@id": "vocab/example-accounting.ttl"
         },
         {
           "@id": "vocab/example-carried.txt"
@@ -298,11 +291,6 @@
     },
     {
       "@id": "vocab/example-gaps.ttl",
-      "@type": "File",
-      "encodingFormat": "text/turtle"
-    },
-    {
-      "@id": "vocab/example-accounting.ttl",
       "@type": "File",
       "encodingFormat": "text/turtle"
     },

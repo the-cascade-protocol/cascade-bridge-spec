@@ -4,18 +4,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rdflib import Graph, URIRef
-from rdflib.namespace import DCTERMS, RDF
+from rdflib import URIRef
 from rocrate_validator.models import ValidationContext
 from rocrate_validator.requirements.python import PyFunctionCheck, check, requirement
 
 from _codes import bodies_a_finding_may_carry, no_gap_of_the_scheme
 from _crate import file_name_of
 from _finding_rows import RowsFileError, parse_file
-from _findings import SHAPES, report_findings, shapes_of, unmet
-from _json_source import RFC_6901, NotJson, parsed, records_of, selected_by, syntax_of
+from _findings import report_findings
+from _json_source import NotJson, parsed, records_of, selected_by, syntax_of
 from _selectors import local_name_of, notes_named_by
-from _terms import BRIDGE, MF, OA
+from _terms import BRIDGE, MF
 
 
 def expected_findings_of(crate):
@@ -34,20 +33,6 @@ class Address:
     record: str | None
     refinement: str | None
     source: URIRef | None = None
-
-
-def addresses_of(graph):
-    for annotation in graph.subjects(RDF.type, OA.Annotation):
-        target = graph.value(annotation, OA.hasTarget)
-        if target is None:
-            continue
-        selector = graph.value(target, OA.hasSelector)
-        refined = None if selector is None else graph.value(selector, OA.refinedBy)
-        yield Address(
-            None if selector is None else str(graph.value(selector, RDF.value)),
-            None if refined is None else str(graph.value(refined, RDF.value)),
-            graph.value(target, OA.hasSource),
-        )
 
 
 class Fault(str):
@@ -154,30 +139,6 @@ def unselected(addresses, document, document_name, source, record_name, etree):
             )
 
 
-def of_the_wrong_kind(graph, json):
-    """Each selector whose kind is not the one the adapter's source syntax takes."""
-    for target in graph.objects(None, OA.hasTarget):
-        selector = graph.value(target, OA.hasSelector)
-        for chosen in (selector, None if selector is None else graph.value(selector, OA.refinedBy)):
-            if chosen is None:
-                continue
-            pointer = (chosen, RDF.type, OA.FragmentSelector) in graph and (
-                chosen,
-                DCTERMS.conformsTo,
-                URIRef(RFC_6901),
-            ) in graph
-            if json and not pointer:
-                yield (
-                    f"{graph.value(chosen, RDF.value)} is not written as a JSON Pointer, where a finding about a "
-                    f"JSON document selects by an oa:FragmentSelector whose dcterms:conformsTo is <{RFC_6901}>"
-                )
-            elif not json and (chosen, RDF.type, OA.XPathSelector) not in graph:
-                yield (
-                    f"{graph.value(chosen, RDF.value)} is not written as an XPath, where a finding about an "
-                    "XML document selects by an oa:XPathSelector"
-                )
-
-
 def one_of(value, pointer, document_name):
     """The one (reference tokens, node) a pointer selects, or a Fault."""
     chosen = selected_by(value, pointer)
@@ -235,7 +196,6 @@ def faulty(crate):
         yield "lxml is not installed (pip install lxml), so no finding's selector was evaluated"
         return
 
-    shapes = shapes_of(SHAPES)
     coded = bodies_a_finding_may_carry(crate)
     no_gap = no_gap_of_the_scheme(crate)
     record_name = str(crate.graph.value(crate.root, BRIDGE.elementNameOfEachRecord) or "")
@@ -246,40 +206,16 @@ def faulty(crate):
         if path is None:
             yield f"{name}: {notes.named_by} names {notes.iri}, which is not a file in this package"
             continue
-        if notes.rows:
-            try:
-                rows = parse_file(path)
-            except (RowsFileError, UnicodeDecodeError) as error:
-                yield f"{name}: {path.name}: {error}"
-                continue
-            bodies = {URIRef(row.body) for row in rows}
-            addresses = [Address(row.record, row.at) for row in rows]
-        else:
-            graph = Graph()
-            try:
-                graph.parse(path, format="turtle", publicID=str(notes.iri))
-            except Exception as error:
-                yield f"{name}: {path.name} does not parse as Turtle\n{error}"
-                continue
-            if not len(graph):
-                continue
-            if (None, RDF.type, OA.Annotation) not in graph:
-                yield (
-                    f"{name}: {path.name} holds statements and carries no oa:Annotation, where an entry's "
-                    "bridge:expectedFindings is every finding its input produces, each one an oa:Annotation, "
-                    "and is empty where it produces none"
-                )
-                continue
-            for message in unmet(graph, shapes):
-                yield f"{name}: {path.name}: {message}"
-            bodies = set(graph.objects(None, OA.hasBody))
-            addresses = list(addresses_of(graph))
+        try:
+            rows = parse_file(path)
+        except (RowsFileError, UnicodeDecodeError) as error:
+            yield f"{name}: {path.name}: {error}"
+            continue
+        bodies = {URIRef(row.body) for row in rows}
+        addresses = [Address(row.record, row.at) for row in rows]
         for body in sorted(bodies):
             if isinstance(body, URIRef) and body not in coded:
                 yield f"{name}: {path.name}: {body} {no_gap}"
-        if not notes.rows:
-            for message in sorted(set(of_the_wrong_kind(graph, json))):
-                yield f"{name}: {path.name}: {message}"
         input_path = None if source is None else crate.file_at(source)
         if input_path is None:
             continue

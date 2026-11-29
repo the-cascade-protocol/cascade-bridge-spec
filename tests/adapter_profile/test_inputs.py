@@ -74,34 +74,6 @@ class TestCommittedInputsHeldToTheirSchemas:
             package.edit("fixtures/in/example-0001.xml", 'Version="3"', 'Version="third"')
             assert "does not validate against" in "\n".join(inputs.invalid(package.crate))
 
-        def test_reports_a_schema_failure_its_entrys_expected_findings_record_at_a_lesser_severity(self, package):
-            """reports a schema failure its entry's expected findings record at a lesser severity"""
-            package.edit("fixtures/findings/example-0003.ttl", "sh:Violation", "sh:Warning", times=2)
-            assert "example-0003.xml does not validate against example-set.xsd" in "\n".join(
-                inputs.invalid(package.crate)
-            )
-
-        def test_reports_nothing_for_a_schema_failure_recorded_against_the_same_node_named_another_way(self, package):
-            package.edit(
-                "fixtures/findings/example-0003.ttl",
-                '"/ExampleRecordSet"',
-                "\"/*[local-name()='ExampleRecordSet']\"",
-                times=2,
-            )
-            assert not [message for message in inputs.invalid(package.crate) if "example-0003" in message]
-
-        def test_reports_a_schema_failure_its_entrys_expected_findings_record_against_another_node(self, package):
-            """reports a schema failure its entry's expected findings record against another node"""
-            package.edit(
-                "fixtures/findings/example-0003.ttl",
-                '"/ExampleRecordSet"',
-                '"/ExampleRecordSet/ExampleRecord[1]"',
-                times=2,
-            )
-            assert "example-0003.xml does not validate against example-set.xsd" in "\n".join(
-                inputs.invalid(package.crate)
-            )
-
         def test_reports_a_record_that_fails_the_source_schema_where_the_document_schema_passes_the_document(
             self, package
         ):
@@ -131,20 +103,6 @@ class TestCommittedInputsHeldToTheirSchemas:
             """reports an input that is not well formed XML where the schema is one it reads"""
             package.edit("fixtures/in/example-0001.xml", "</ExampleRecordSet>", "")
             assert "example-0001.xml is not well-formed XML" in "\n".join(inputs.invalid(package.crate))
-
-        def test_reports_a_schema_failure_its_entrys_expected_findings_record_as_a_gap_rather_than_a_broken_rule(
-            self, package
-        ):
-            """reports a schema failure its entry's expected findings record as a gap rather than a broken rule"""
-            for rule in ("cvc-complex-type", "cvc-elt"):
-                package.edit(
-                    "fixtures/findings/example-0003.ttl",
-                    f"<https://www.w3.org/TR/xmlschema-1/#{rule}>",
-                    "<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>",
-                )
-            assert "example-0003.xml does not validate against example-set.xsd" in "\n".join(
-                inputs.invalid(package.crate)
-            )
 
     class TestGivenTheSchemaAnAdapterNames:
         def test_reports_a_source_schema_no_record_was_validated_against_for_want_of_an_element_name(self, crate):
@@ -277,7 +235,7 @@ class TestCommittedInputsHeldToTheirSchemas:
 
         def test_reports_nothing_for_a_failure_recorded_against_the_same_node_named_another_way(self, package):
             package.edit(
-                "fixtures/findings/example-0003.ttl",
+                "fixtures/findings/example-0003.tsv",
                 '"/ExampleRecordSet"',
                 "\"/*[local-name()='ExampleRecordSet']\"",
                 times=2,
@@ -287,7 +245,7 @@ class TestCommittedInputsHeldToTheirSchemas:
 
         def test_reports_a_failure_recorded_against_another_node(self, package):
             package.edit(
-                "fixtures/findings/example-0003.ttl",
+                "fixtures/findings/example-0003.tsv",
                 '"/ExampleRecordSet"',
                 '"/ExampleRecordSet/ExampleRecord[1]"',
                 times=2,
@@ -298,7 +256,7 @@ class TestCommittedInputsHeldToTheirSchemas:
         def test_reports_a_failure_recorded_as_a_gap_rather_than_a_broken_rule(self, package):
             for rule in ("cvc-complex-type", "cvc-elt"):
                 package.edit(
-                    "fixtures/findings/example-0003.ttl",
+                    "fixtures/findings/example-0003.tsv",
                     f"<https://www.w3.org/TR/xmlschema-1/#{rule}>",
                     "<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>",
                 )
@@ -325,5 +283,5 @@ class TestCommittedInputsHeldToTheirSchemas:
     class TestGivenAConversionTestThatNamesNoNotes:
         def test_reports_a_schema_failure_of_its_input_though_no_notes_record_it(self, crate):
             test = next(test for test in crate.entries if crate.name_of(test) == "example-0003")
-            crate.graph.remove((crate.graph.value(test, MF.result), BRIDGE.expectedFindings, None))
+            crate.graph.remove((crate.graph.value(test, MF.result), BRIDGE.expectedFindingRows, None))
             assert "example-0003.xml does not validate against example-set.xsd" in "\n".join(inputs.invalid(crate))

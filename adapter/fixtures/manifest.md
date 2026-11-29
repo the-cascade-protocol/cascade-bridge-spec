@@ -9,10 +9,6 @@ how each entry type is judged is that type's `rdfs:comment` in
 [`../../fixtures/synthetic-adapter/fixtures/manifest.ttl`](../../fixtures/synthetic-adapter/fixtures/manifest.ttl)
 is one that passes.
 
-A test case may name its concern with `bridge:concern`; the profile module that reads the tag is
-[`../profile/must/shapes.py`](../profile/must/shapes.py), and the tag is described in
-[`../README.md`](../README.md#saying-what-a-mapping-is-about).
-
 Relative IRIs resolve against the manifest's own location, so `<../>` is the
 crate's root entity.
 
@@ -31,19 +27,12 @@ A conversion test names a rows file, `bridge:expectedFindingRows`
 - **it is the test of a findings query**: each body a findings query writes keeps at least one rows test, because only a
   rows test notices a query that stops reporting or reports at the wrong record.
 
-Any other test names none, and compares no notes. An input that carries a path no entry of the accounting names is not
-broken: its test names the path by `bridge:testsUnaccountedSourcePath`.
-
-A test is failed by a Bridge, whatever it names, when the conversion writes `cascade:SourcePathNotAccounted` at a path the
-test does not name by `bridge:testsUnaccountedSourcePath`, or the test names a path at which it writes none. A test that
-names no notes file, of either form, is also failed when the conversion writes
+Any other test names none, and compares no notes. A test that names no notes file is failed when the conversion writes
 
 - a finding of a broken rule of the source schema;
 - a finding of the produced graph at `sh:Violation`, or `bridge:predicateNotDeclared`;
 - `bridge:addressNotOneNode`, an address of the adapter's findings query that selects other than one node.
 
-Two things are no longer caught by a test about none of them: a lookup finding, and `bridge:versionNotKept`, either of
-which written wrongly changes the expected graph as well; and a note of a SHACL result below `sh:Violation`.
+Two things are no longer caught by a test about none of them: `bridge:versionNotKept`, which written wrongly
+changes the expected graph as well; and a note of a SHACL result below `sh:Violation`.
 
-A conversion test names at most one of `bridge:expectedFindingRows` and `bridge:expectedFindings`, which names the same
-notes as a Turtle graph and is read until it is taken out of conversion tests.

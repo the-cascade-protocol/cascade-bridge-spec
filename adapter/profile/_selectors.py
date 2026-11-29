@@ -1,13 +1,12 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from rdflib import Graph, URIRef
-from rdflib.namespace import RDF, SH
+from rdflib import URIRef
 
 from _codes import BODIES_OF_A_SCHEMA_FAILURE
 from _finding_rows import RowsFileError, parse_file
 from _json_source import selected_by
-from _terms import BRIDGE, MF, OA
+from _terms import BRIDGE, MF
 
 
 def local_name_of(node):
@@ -41,27 +40,20 @@ def selector_of(element):
 
 @dataclass(frozen=True)
 class NotesFile:
-    """A file of the notes a test's conversion must write, in the form its result names it: Turtle or rows."""
+    """A file of the rows of the notes a test's conversion must write."""
 
     iri: URIRef
     path: Path | None
-    rows: bool
 
-    @property
-    def named_by(self):
-        return "bridge:expectedFindingRows" if self.rows else "bridge:expectedFindings"
+    named_by = "bridge:expectedFindingRows"
 
 
 def notes_named_by(crate, test):
-    """Each notes file a test's result names, whichever form it is written in."""
+    """Each rows file a test's result names."""
     result = crate.graph.value(test, MF.result)
     if result is None:
         return []
-    return [
-        NotesFile(iri, crate.file_at(iri), rows)
-        for rows, predicate in ((False, BRIDGE.expectedFindings), (True, BRIDGE.expectedFindingRows))
-        for iri in crate.graph.objects(result, predicate)
-    ]
+    return [NotesFile(iri, crate.file_at(iri)) for iri in crate.graph.objects(result, BRIDGE.expectedFindingRows)]
 
 
 def rows_in(path):
@@ -73,34 +65,15 @@ def rows_in(path):
 
 
 def schema_failures_in(notes):
-    """The (record's address, address inside it or None) of each finding a notes file records of a broken schema rule.
+    """The (record's address, address inside it or None) of each row of a broken schema rule.
 
-    A finding in Turtle records one as sh:Violation. A row has no severity: a Bridge writes a broken schema rule only
-    as sh:Violation, so a row of one is a violation.
+    A row has no severity: a Bridge writes a broken schema rule only as sh:Violation, so a row of one is a violation.
     """
     if notes.path is None:
         return
-    if notes.rows:
-        for row in rows_in(notes.path) or []:
-            if URIRef(row.body) in BODIES_OF_A_SCHEMA_FAILURE:
-                yield row.record, row.at
-        return
-    graph = Graph()
-    try:
-        graph.parse(notes.path, format="turtle")
-    except Exception:
-        return
-    for annotation in graph.subjects(RDF.type, OA.Annotation):
-        if graph.value(annotation, SH.resultSeverity) != SH.Violation:
-            continue
-        if BODIES_OF_A_SCHEMA_FAILURE.isdisjoint(graph.objects(annotation, OA.hasBody)):
-            continue
-        target = graph.value(annotation, OA.hasTarget)
-        selector = None if target is None else graph.value(target, OA.hasSelector)
-        if selector is None:
-            continue
-        refined = graph.value(selector, OA.refinedBy)
-        yield str(graph.value(selector, RDF.value)), None if refined is None else str(graph.value(refined, RDF.value))
+    for row in rows_in(notes.path) or []:
+        if URIRef(row.body) in BODIES_OF_A_SCHEMA_FAILURE:
+            yield row.record, row.at
 
 
 def violations_recorded_on(notes, document):

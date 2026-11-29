@@ -62,15 +62,10 @@ class TestLibraryCasesRunOnEveryHostOfAnEngine:
       bridge:document [ bridge:iri <https://example.org/documents/doc.xml> ; bridge:file <doc.xml> ] ;
       bridge:graphFormat "turtle" ;
       bridge:asksForFindings true ]
-    [ a bridge:ConvertCall ;
-      bridge:document [ bridge:iri <https://example.org/documents/doc.xml> ; bridge:file <doc.xml> ] ;
-      bridge:graphFormat "turtle" ;
-      bridge:asksForFindings true ;
-      bridge:asksForCensus true ]
   ) .
 """
 
-        def test_gives_the_library_only_the_findings_and_the_census_the_call_asks_for(self, tmp_path, monkeypatch):
+        def test_gives_the_library_only_the_findings_the_call_asks_for(self, tmp_path, monkeypatch):
             (tmp_path / "first").mkdir()
             (tmp_path / "doc.xml").write_text("<doc/>", encoding="utf-8")
             manifest = tmp_path / "manifest.ttl"
@@ -80,8 +75,7 @@ class TestLibraryCasesRunOnEveryHostOfAnEngine:
             cases, _ = library.read_cases()
 
             asked = [
-                {key: value for key, value in call.given.items() if key in ("findings", "census")}
-                for call in cases[0].calls[1:]
+                {key: value for key, value in call.given.items() if key in ("findings",)} for call in cases[0].calls[1:]
             ]
-            assert asked == [{}, {"findings": True}, {"findings": True, "census": True}], asked
+            assert asked == [{}, {"findings": True}], asked
             library.calls_file(cases)

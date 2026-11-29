@@ -11,7 +11,7 @@ class TestWhatAnAdaptersCrateNames:
     """What an adapter's crate names · adapter/profile/must/adapter.ttl
 
     The crate's root entity is the adapter: it names its format id, its mappings, the vocabulary files it reads and,
-    where it has them, its gap scheme, source accounting and list of carried fields. A failing run prints the sentence of the shape that was
+    where it has them, its gap scheme and list of carried fields. A failing run prints the sentence of the shape that was
     broken.
     """
 
@@ -19,13 +19,10 @@ class TestWhatAnAdaptersCrateNames:
         def test_reports_nothing_for_an_adapter_that_conforms(self, crate):
             assert not shape_file_messages(crate, "adapter.ttl")
 
-        def test_reports_nothing_for_an_adapter_naming_carried_fields_a_path_of_type_ids_and_an_accounting(
-            self, json_crate
-        ):
+        def test_reports_nothing_for_an_adapter_naming_carried_fields_and_a_path_of_type_ids(self, json_crate):
             json_crate.graph.add((json_crate.root, BRIDGE.pathOfTypeIdBelowNode, Literal("*/resourceType")))
             json_crate.graph.add((json_crate.root, BRIDGE.pathOfTypeIdBelowNode, Literal("Extension/url")))
             assert (json_crate.root, BRIDGE.carriedFields, None) in json_crate.graph
-            assert (json_crate.root, BRIDGE.sourceAccounting, None) in json_crate.graph
             assert not shape_file_messages(json_crate, "adapter.ttl")
 
     class TestGivenACrateThatLacksOrMisstatesOneThing:
@@ -75,22 +72,6 @@ class TestWhatAnAdaptersCrateNames:
             scheme = crate.graph.value(crate.root, BRIDGE.gapScheme)
             crate.graph.set((scheme, SCHEMA.encodingFormat, Literal("text/plain")))
             assert "A gap scheme is declared text/turtle." in shape_file_messages(crate, "adapter.ttl")
-
-        def test_reports_source_record_types_are_identifiers_that_is_not_a_boolean(self, crate):
-            crate.graph.set((crate.root, BRIDGE.sourceRecordTypesAreIdentifiers, Literal("yes")))
-            assert "bridge:sourceRecordTypesAreIdentifiers" in shape_file_messages(crate, "adapter.ttl")
-
-        def test_reports_a_crate_whose_source_accounting_is_no_file_entity_in_it(self, crate):
-            accounting = crate.graph.value(crate.root, BRIDGE.sourceAccounting)
-            assert accounting is not None
-            crate.graph.remove((accounting, None, None))
-            assert "bridge:sourceAccounting" in shape_file_messages(crate, "adapter.ttl")
-
-        def test_reports_a_crate_whose_source_accounting_is_declared_in_another_media_type(self, crate):
-            accounting = crate.graph.value(crate.root, BRIDGE.sourceAccounting)
-            assert accounting is not None
-            crate.graph.set((accounting, SCHEMA.encodingFormat, Literal("text/plain")))
-            assert "text/turtle" in shape_file_messages(crate, "adapter.ttl")
 
         def test_reports_a_crate_that_names_two_lists_of_carried_fields(self, json_crate):
             second = URIRef(json_crate.root + "vocab/more-carried.txt")

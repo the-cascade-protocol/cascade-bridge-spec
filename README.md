@@ -20,6 +20,6 @@ and [`compatibility.md`](compatibility.md).
 ## Docs
 
 - [The Cascade hub](https://reference.cascadeprotocol.org/): where to go for each thing, and every repository.
-- [Adapters](https://reference.cascadeprotocol.org/adapters/): each adapter's crosswalk, built from the source accounting this spec defines.
+- [Adapters](https://reference.cascadeprotocol.org/adapters/): each adapter's crosswalk, built from the list of carried fields each adapter keeps.
 
 Apache-2.0.
