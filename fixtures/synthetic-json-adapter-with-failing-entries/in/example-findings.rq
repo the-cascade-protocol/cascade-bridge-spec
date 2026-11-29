@@ -21,8 +21,7 @@ CONSTRUCT {
     oa:hasBody ?gap ;
     oa:motivatedBy oa:classifying ;
     sh:value ?written ;
-    sh:resultMessage ?message ;
-    sh:resultSeverity ?severity .
+    sh:resultMessage ?message .
 }
 WHERE {
   ?record a fx:root .
@@ -31,7 +30,6 @@ WHERE {
     FILTER(?written = "[redacted]")
     BIND("/label" AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -40,7 +38,6 @@ WHERE {
     FILTER(?written = "[redacted]")
     BIND("/label/text" AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -48,7 +45,6 @@ WHERE {
     FILTER(?written = "[unaddressed]")
     BIND("" AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -57,7 +53,6 @@ WHERE {
     BIND("/label" AS ?written)
     BIND("/accession" AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -66,7 +61,6 @@ WHERE {
     FILTER(?written = "[dropped]")
     BIND("/related" AS ?pointer)
     BIND(ex:a-related-record-of-which-nothing-is-carried AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -75,7 +69,6 @@ WHERE {
     FILTER(?written = "[unmapped]")
     BIND("/related" AS ?pointer)
     BIND(ex:a-related-value-the-source-could-not-map AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -85,7 +78,6 @@ WHERE {
     FILTER(?written = "[withheld]")
     BIND(CONCAT("/contained/", STR(xsd:integer(STRAFTER(STR(?slot), "#_")) - 1)) AS ?pointer)
     BIND(ex:a-contained-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -95,7 +87,6 @@ WHERE {
     FILTER(?written = "[redacted]")
     BIND(CONCAT("/contained/", STR(xsd:integer(STRAFTER(STR(?slot), "#_")) - 1)) AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -105,7 +96,6 @@ WHERE {
     FILTER(?written = "[dropped]")
     BIND(CONCAT("/contained/", STR(xsd:integer(STRAFTER(STR(?slot), "#_")) - 1)) AS ?pointer)
     BIND(ex:a-contained-record-the-source-held-back-whole AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -115,7 +105,6 @@ WHERE {
     FILTER(?written = "[dropped]")
     BIND(CONCAT("/contained/", STR(xsd:integer(STRAFTER(STR(?slot), "#_")) - 1), "/note") AS ?pointer)
     BIND(ex:a-contained-record-the-source-held-back-whole AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -125,7 +114,6 @@ WHERE {
     FILTER(?written = "[unmapped]")
     BIND(CONCAT("/contained/", STR(xsd:integer(STRAFTER(STR(?slot), "#_")) - 1)) AS ?pointer)
     BIND(ex:a-contained-value-the-source-could-not-map AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -135,7 +123,6 @@ WHERE {
     FILTER(?written = "withdrawn")
     BIND(CONCAT("/contained/", STR(xsd:integer(STRAFTER(STR(?slot), "#_")) - 1)) AS ?pointer)
     BIND(ex:a-contained-value-the-source-could-not-map AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -143,7 +130,6 @@ WHERE {
     FILTER(?written = "2026-07-16")
     BIND("" AS ?pointer)
     BIND(ex:a-last-update-with-no-time-zone AS ?gap)
-    BIND(sh:Warning AS ?severity)
   }
   UNION
   {
@@ -151,7 +137,6 @@ WHERE {
     FILTER(?written != "2026-07-16" && !REGEX(?written, "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]+)?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"))
     BIND("/lastUpdated" AS ?pointer)
     BIND(ex:a-last-update-with-no-time-zone AS ?gap)
-    BIND(sh:Warning AS ?severity)
   }
   UNION
   {
@@ -160,7 +145,6 @@ WHERE {
     FILTER(?written != "2026-07-17")
     BIND("/lastUpdated" AS ?pointer)
     BIND(ex:a-last-update-of-a-record-no-mapping-reads AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -168,7 +152,6 @@ WHERE {
     FILTER(?written = "2026-07-19T09:30:00Z")
     BIND("" AS ?pointer)
     BIND(ex:a-last-update-of-a-record-no-mapping-reads AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -178,7 +161,6 @@ WHERE {
            && ?written NOT IN ("[unreported]", "[reported-at-the-record]"))
     BIND(CONCAT("/phone/", STR(xsd:integer(STRAFTER(STR(?slot), "#_")) - 1)) AS ?pointer)
     BIND(ex:a-phone-number-no-predicate-carries AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -187,7 +169,6 @@ WHERE {
     FILTER(?written = "[reported-at-the-record]")
     BIND("" AS ?pointer)
     BIND(ex:a-phone-number-no-predicate-carries AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -198,7 +179,6 @@ WHERE {
     BIND(CONCAT("/phone/", STR(xsd:integer(STRAFTER(STR(?slot), "#_")) - 1),
                 IF(?written = "555-0100", "", "/number")) AS ?pointer)
     BIND(ex:a-phone-number-no-predicate-carries AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -207,7 +187,6 @@ WHERE {
     BIND(xsd:integer(?label) AS ?written)
     BIND("/label" AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -216,7 +195,6 @@ WHERE {
     BIND(STRLANG("bonjour", "fr") AS ?written)
     BIND("/label" AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -225,7 +203,6 @@ WHERE {
     BIND(IRI("urn:example:somewhere") AS ?written)
     BIND("/label" AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
   }
   UNION
   {
@@ -233,7 +210,6 @@ WHERE {
     FILTER(?written = "[with-a-message]")
     BIND("/label" AS ?pointer)
     BIND(ex:a-label-the-source-withheld AS ?gap)
-    BIND(sh:Info AS ?severity)
     BIND("a message a row cannot say" AS ?message)
   }
 }

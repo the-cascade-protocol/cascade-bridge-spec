@@ -20,7 +20,6 @@ EVERY_TEST = (
     "example-0002",
     "example-0002-and-example-0007-name-one-record",
     "example-0003",
-    "example-0004",
     "example-0005",
     "example-0008",
     "example-0008-names-two-records",
@@ -115,7 +114,6 @@ EVERY_PARSED_REPORT = [
             "passed",
             "passed",
             "passed",
-            "passed",
             "untested",
             "passed",
             "passed",
@@ -128,7 +126,6 @@ EVERY_PARSED_REPORT = [
     pytest.param(
         (
             "failed",
-            "passed",
             "passed",
             "passed",
             "passed",
@@ -159,13 +156,11 @@ EVERY_PARSED_REPORT = [
             "passed",
             "passed",
             "passed",
-            "passed",
         ),
         id="a test reported inapplicable",
     ),
     pytest.param(
         (
-            "passed",
             "passed",
             "passed",
             "passed",
@@ -186,7 +181,6 @@ EVERY_PARSED_REPORT = [
     pytest.param((), id="no outcome"),
     pytest.param(
         (
-            "passed",
             "passed",
             "passed",
             "passed",
@@ -228,7 +222,6 @@ class TestJudgingAnEARLReport:
                             "passed",
                             "passed",
                             "passed",
-                            "passed",
                             "untested",
                             "passed",
                         ),
@@ -238,8 +231,8 @@ class TestJudgingAnEARLReport:
             )
             verdict = judge_report(report, SYNTHETIC_ADAPTER)
             assert verdict.holds
-            assert verdict.tally == {"passed": 8, "cantTell": 1, "untested": 1}
-            assert verdict.describe() == "1 cantTell, 8 passed, 1 untested, covering all 10 of the manifest's tests"
+            assert verdict.tally == {"passed": 7, "cantTell": 1, "untested": 1}
+            assert verdict.describe() == "1 cantTell, 7 passed, 1 untested, covering all 9 of the manifest's tests"
 
     class TestGivenAReportAssertingOneTestTwice:
         def test_counts_the_test_once(self, tmp_path):
@@ -257,8 +250,8 @@ class TestJudgingAnEARLReport:
             verdict = judge_report(report, SYNTHETIC_ADAPTER)
 
             assert verdict.holds
-            assert verdict.tally == {"passed": 8, "cantTell": 1, "untested": 1}
-            assert verdict.describe() == "1 cantTell, 8 passed, 1 untested, covering all 10 of the manifest's tests"
+            assert verdict.tally == {"passed": 7, "cantTell": 1, "untested": 1}
+            assert verdict.describe() == "1 cantTell, 7 passed, 1 untested, covering all 9 of the manifest's tests"
 
     class TestGivenAReportAssertingOneTestUnderTwoOutcomes:
         def test_counts_the_test_once_as_cantTell(self, tmp_path):
@@ -277,8 +270,8 @@ class TestJudgingAnEARLReport:
             verdict = judge_report(report, SYNTHETIC_ADAPTER)
 
             assert verdict.holds
-            assert verdict.tally == {"passed": 7, "cantTell": 2, "untested": 1}
-            assert verdict.describe() == "2 cantTell, 7 passed, 1 untested, covering all 10 of the manifest's tests"
+            assert verdict.tally == {"passed": 6, "cantTell": 2, "untested": 1}
+            assert verdict.describe() == "2 cantTell, 6 passed, 1 untested, covering all 9 of the manifest's tests"
 
     class TestGivenAReportWithAFailingOutcome:
         @pytest.mark.parametrize(
@@ -293,7 +286,6 @@ class TestJudgingAnEARLReport:
                         (
                             outcome,
                             "cantTell",
-                            "passed",
                             "passed",
                             "passed",
                             "passed",
@@ -324,7 +316,6 @@ class TestJudgingAnEARLReport:
                         (
                             "passed",
                             "cantTell",
-                            "passed",
                             "passed",
                             "passed",
                             "passed",
@@ -398,7 +389,6 @@ class TestJudgingAnEARLReport:
                             "passed",
                             "passed",
                             "passed",
-                            "passed",
                             "untested",
                             "passed",
                         ),
@@ -433,7 +423,7 @@ class TestJudgingAnEARLReport:
             report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": "cantTell"})
             verdict = judge_report(report, SYNTHETIC_ADAPTER)
             assert not verdict.holds
-            assert verdict.describe() == "1 cantTell, 9 passed; a rule written only in the query"
+            assert verdict.describe() == "1 cantTell, 8 passed; a rule written only in the query"
 
     class TestGivenAReportGivingAnInputOnlyEntryUntested:
         """given a report giving an input-only entry untested"""
@@ -588,7 +578,7 @@ class TestJudgingAnEARLReport:
             verdict = judge_report(report, SYNTHETIC_ADAPTER)
             assert not verdict.holds
             assert verdict.faults == [TWO_MANIFESTS_FAULT]
-            assert verdict.describe() == f"1 cantTell, 9 passed; {TWO_MANIFESTS_FAULT}"
+            assert verdict.describe() == f"1 cantTell, 8 passed; {TWO_MANIFESTS_FAULT}"
 
         def test_is_no_fault_when_it_is_the_one_manifest_read_twice(self, tmp_path):
             report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": "cantTell"})

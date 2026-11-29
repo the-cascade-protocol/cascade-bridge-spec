@@ -43,8 +43,8 @@ whole document, as a JSON Pointer writes it), at `/label` inside the record (`?a
 `[redacted]` (`?value`). The cells are separated by tabs.
 
 - **The file** is UTF-8, tab-separated, a line feed ending each line, no empty line and no comment. Line 1 is exactly
-  `?body`, `?record`, `?at` and `?value`, tab-separated. A row has as many
-  cells as the header, so a row whose last cells are empty keeps its tabs.
+  `?body`, `?record`, `?at` and `?value`, tab-separated. A row has as many cells as the header, so a row
+  whose last cells are empty keeps its tabs.
 - **`?body`** is the IRI in angle brackets, written in full (no prefix, no relative IRI), of the note's body: a gap of the
   adapter's scheme, or one a Bridge writes itself (a rule of the source schema, a `sh:` constraint component,
   `bridge:predicateNotDeclared`).

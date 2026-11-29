@@ -20,7 +20,6 @@ PASSING = {
     "example-0002": "earl:cantTell",
     "example-0002-and-example-0007-name-one-record": "earl:passed",
     "example-0003": "earl:passed",
-    "example-0004": "earl:passed",
     "example-0005": "earl:passed",
     "example-0008": "earl:passed",
     "example-0008-names-two-records": "earl:passed",

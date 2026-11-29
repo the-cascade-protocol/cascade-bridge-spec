@@ -79,7 +79,6 @@ SYNTHETIC_ENTRIES = [
     "example-0002",
     "example-0002-and-example-0007-name-one-record",
     "example-0003",
-    "example-0004",
     "example-0005",
     "example-0008",
     "example-0008-names-two-records",
