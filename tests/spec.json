@@ -7,8 +7,6 @@
     "Checks of the reference versioning · tests/specification/versioning.py",
     "Repeating a document's entries for a benchmark input · bench/generate/repeat_entries.py",
     "Making a Synthea person's record safe to commit · bench/generate/synthea_person.py",
-    "Counting the entries of each Synthea person · bench/generate/synthea_entries.py",
-    "Comparing and merging result files · bench/compare.mjs",
-    "Checks of the suite's own checks · tests/compatibility/"
+    "Comparing and merging result files · bench/compare.mjs"
   ]
 }
