@@ -6,7 +6,7 @@ class TestEnvelopesASourceDocumentArrivesIn:
     """Envelopes a source document arrives in · adapter/profile/must/envelope.ttl
 
     An envelope is one outer form a source document takes around its records, such as a set of records or one record
-    alone. The adapter lists each by a short name and the element at the document's root.
+    alone. An XML adapter names each by the element at the document's root.
     """
 
     class TestGivenAnEnvelopeAtFault:

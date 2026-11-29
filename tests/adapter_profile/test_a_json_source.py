@@ -4,10 +4,10 @@ from adapter_profile_world import envelope_named, shape_file_messages
 
 
 class TestDeclaringAJSONSourceFormat:
-    """Declaring a JSON source format · bridge:recordPath, bridge:rootMember
+    """Declaring a JSON source format · adapter/profile/must/envelope.ttl
 
-    A JSON source has no element names, so its adapter says where the records are with a JSONPath, in a subset a Bridge
-    reads without a JSONPath library.
+    A JSON source has no element names, so each envelope of its adapter names the member at the document's root and
+    says where the records are with a JSONPath.
     """
 
     class TestGivenACrateThatDeclaresItWrongly:

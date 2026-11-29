@@ -3,18 +3,6 @@ from rdflib.namespace import RDF, SKOS
 
 from _terms import BRIDGE
 
-KINDS_A_GAP_MAY_NAME = (
-    BRIDGE.carriedWithLoss,
-    BRIDGE.elementNotCarried,
-    BRIDGE.idRepeated,
-    BRIDGE.noPredicate,
-    BRIDGE.schemaRuleUnnamed,
-    BRIDGE.sourceLacksRequired,
-    BRIDGE.valueNotMapped,
-)
-
-THE_KINDS_A_GAP_MAY_NAME = ", ".join(str(kind).replace(str(BRIDGE), "bridge:") for kind in KINDS_A_GAP_MAY_NAME)
-
 
 def scheme_named_by(crate):
     """The graph of the one gap scheme the adapter names, empty where it names none a Bridge could read."""

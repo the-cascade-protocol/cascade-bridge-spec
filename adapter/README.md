@@ -38,15 +38,12 @@ is in no entry: the manifest's test `example-0001` names it.
 ## Saying which issue tracks a gap
 
 Link the issue or pull request that tracks a gap from the gap with `rdfs:seeAlso`. It is optional, and a gap may carry
-more than one. Each value is an IRI of the form `https://github.com/<owner>/<repo>/issues/<n>` or
-`https://github.com/<owner>/<repo>/pull/<n>`, with nothing after the number, no trailing slash, query or fragment; the shape
-in [`../shapes/gap-scheme.shapes.ttl`](../shapes/gap-scheme.shapes.ttl) refuses any other value. It is not
-`bridge:closedBy`, which names the Cascade term that would let the adapter carry the gap.
+more than one. It is not `bridge:closedBy`, which names the Cascade term that would let the adapter carry the gap.
 
 ## Saying what the adapter carries
 
 An adapter never carries everything in a document. One plain file says what it does carry, named in the crate by
-`bridge:carriedFields`, a `File` declared `text/plain`; FHIR's would be `vocab/fhir-carried.txt`.
+`bridge:carriedFields`, a `File`; FHIR's would be `vocab/fhir-carried.txt`.
 
 **The list.** One line per place, the type first, then the path, as the standard names them:
 
