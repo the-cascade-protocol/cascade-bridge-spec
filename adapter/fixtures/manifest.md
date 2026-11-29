@@ -22,8 +22,7 @@ A conversion test names a rows file, `bridge:expectedFindingRows`
 ([how the file is written](README.md#notes-and-the-file-that-lists-them)), when
 
 - **it is about a note**: its name and description say that a path raises a gap, or that a note sits at a record;
-- **its input breaks the source schema on purpose**, whatever the test is about: the rows list the broken rules, and the
-  profile holds every input to its schema except where its test's notes record the failure;
+- **its input breaks the source schema on purpose**, whatever the test is about: the rows list the broken rules;
 - **it is the test of a findings query**: each body a findings query writes keeps at least one rows test, because only a
   rows test notices a query that stops reporting or reports at the wrong record.
 
