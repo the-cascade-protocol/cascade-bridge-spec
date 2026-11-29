@@ -6,8 +6,8 @@
 <adapter> is a git checkout of an adapter; --repository is the adapter's repository on the web, where the page links
 each file at the checkout's commit; --report is the adapter's conformance report; --way-back names the page the
 explorer was reached from, which the page links in its bar; each --stylesheet is linked ahead of the
-page's own, which reads the site's tokens by name and falls back to the site's values. Writes index.html and
-cases/<n>.json (a test case, read when a reader opens it) into <folder>.
+page's own, which reads the site's tokens by name and falls back to the site's values. Writes index.html into
+<folder>.
 """
 
 import argparse
@@ -20,12 +20,12 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import url2pathname
 
-from rdflib import RDF, RDFS, SKOS, Graph, Literal, URIRef
+from rdflib import RDF, RDFS, SKOS, Graph, Literal
 
 SPEC = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SPEC / "adapter" / "profile"))
 
-from _terms import BRIDGE, MF, SCHEMA
+from _terms import BRIDGE, SCHEMA
 
 # a line's content: up to a TAB, or a "#" that starts the line or follows a space (as carried.rs reads it)
 CONTENT_OF_A_LINE = re.compile(r"(?:[^\t#]|(?<=\S)#)*")
@@ -50,11 +50,8 @@ def main(argv=None):
     if out.exists() and any(out.iterdir()):
         sys.exit(f"{out} is not empty; the explorer is written into an empty folder")
     adapter = Adapter(arguments.adapter, arguments.repository.rstrip("/"))
-    cases = read_cases(adapter)
-    (out / "cases").mkdir(parents=True, exist_ok=True)
-    for number, case in enumerate(cases, 1):
-        (out / "cases" / f"{number}.json").write_text(json.dumps(case, ensure_ascii=False), encoding="utf-8")
-    text = page(adapter, cases, arguments)
+    out.mkdir(parents=True, exist_ok=True)
+    text = page(adapter, arguments)
     (out / "index.html").write_text(text, encoding="utf-8")
 
 
@@ -89,9 +86,6 @@ class Adapter:
         self.crate = Graph().parse(data=json.dumps(crate), format="json-ld", base=crate_file.as_uri())
         (self.root,) = self.crate.subjects(RDF.type, BRIDGE.Adapter)
         self.gaps = Graph().parse(self.file(BRIDGE.gapScheme), format="turtle")
-        manifest = self.file(BRIDGE.testManifest)
-        self.manifest = Graph().parse(manifest, format="turtle", publicID=manifest.as_uri())
-        self.manifest_iri = URIRef(manifest.as_uri())
         self.carried = self.file(BRIDGE.carriedFields)
 
     def value(self, predicate):
@@ -125,33 +119,6 @@ class Adapter:
             for file in sorted((self.folder / "tests").glob("**/*.test.*js"))
             for _, name in TEST_NAME.findall(file.read_text(encoding="utf-8"))
         ]
-
-
-def read_cases(adapter):
-    cases = []
-    head = adapter.manifest.value(adapter.manifest_iri, MF.entries)
-    for test in [] if head is None else adapter.manifest.items(head):
-        action, result = adapter.manifest.value(test, MF.action), adapter.manifest.value(test, MF.result)
-        if result is None or adapter.manifest.value(result, BRIDGE.expectedGraph) is None:
-            continue
-        iris = {
-            "input": adapter.manifest.value(action, BRIDGE.input),
-            "expectedGraph": adapter.manifest.value(result, BRIDGE.expectedGraph),
-            "expectedFindings": adapter.manifest.value(result, BRIDGE.expectedFindings)
-            or adapter.manifest.value(result, BRIDGE.expectedFindingRows),
-        }
-        case = {"name": str(adapter.manifest.value(test, MF.name) or local_name(test))}
-        case["comment"] = english(adapter.manifest, test, RDFS.comment)
-        for role, iri in iris.items():
-            if iri is not None and path_of(iri).is_file():
-                file = adapter.relative(path_of(iri))
-                case[role] = {
-                    "file": file,
-                    "link": adapter.blob + file,
-                    "text": path_of(iri).read_bytes().decode("utf-8"),
-                }
-        cases.append(case)
-    return cases
 
 
 def e(text):
@@ -189,7 +156,7 @@ def type_view(name, lines, ids, names):
     )
 
 
-def page(adapter, cases, arguments):
+def page(adapter, arguments):
     types, ids = adapter.types()
     names = adapter.test_names()
     name, identifier, version = (
@@ -215,17 +182,11 @@ def page(adapter, cases, arguments):
             for iri in set(adapter.gaps.subjects(SKOS.inScheme, None))
         )
     )
-    listed = "".join(
-        f'<details data-case="cases/{number}.json"><summary>{e(case["name"])}</summary>'
-        + (f"<p>{e(case['comment'])}</p>" if case["comment"] else "")
-        + "</details>"
-        for number, case in enumerate(cases, 1)
-    )
     views = [
         f'<article class="view" id="overview"><div class="insp"><h1>{e(name)}</h1>'
         f'<p class="sub"><code>{e(identifier)}</code> {e(version)} at {at}</p>'
-        f"<p>It carries {figures}, listed in {link(adapter.blob + adapter.relative(adapter.carried), 'its list of carried fields')}. "
-        f"{len(cases)} test cases of a conversion hold it to what it makes.</p></div></article>",
+        f"<p>It carries {figures}, listed in {link(adapter.blob + adapter.relative(adapter.carried), 'its list of carried fields')}.</p>"
+        "</div></article>",
         f'<article class="view" id="paths"><div class="insp"><h1>What it carries</h1>'
         f'<table class="et"><thead><tr><th>type</th><th class="fig">lines</th></tr></thead><tbody>{rows}</tbody></table>'
         "</div></article>",
@@ -233,7 +194,6 @@ def page(adapter, cases, arguments):
         f'<article class="view" id="not-carried"><div class="insp"><h1>Not carried</h1><p>{NOT_CARRIED}</p></div></article>',
         f'<article class="view" id="gaps"><div class="insp"><h1>Gaps</h1><table class="et"><tbody>{gaps}</tbody></table>'
         "</div></article>",
-        f'<article class="view" id="cases"><div class="insp"><h1>Test cases</h1>{listed}</div></article>',
     ]
     stops = "".join(
         f'<a class="stop" href="#{target}">{label}</a>'
@@ -242,14 +202,12 @@ def page(adapter, cases, arguments):
             ("paths", "What it carries"),
             ("not-carried", "Not carried"),
             ("gaps", "Gaps"),
-            ("cases", "Test cases"),
         )
     )
     back = link(arguments.way_back[1], e(arguments.way_back[0])) if arguments.way_back else ""
     steps = ([f"← {back}"] if back else []) + [link(arguments.report, "Its conformance report")]
     linked = "".join(f'<link rel="stylesheet" href="{e(href)}">\n' for href in arguments.stylesheet)
     style = Path(__file__).with_suffix(".css").read_text(encoding="utf-8")
-    script = Path(__file__).with_suffix(".js").read_text(encoding="utf-8")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -271,7 +229,6 @@ def page(adapter, cases, arguments):
 <main id="views">
 {chr(10).join(views)}
 </main>
-<script>{script}</script>
 </body>
 </html>
 """
