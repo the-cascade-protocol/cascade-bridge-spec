@@ -2,12 +2,12 @@ import functools
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import Graph, URIRef
-from rdflib.namespace import RDF, SH, XSD
+from rdflib import Graph
+from rdflib.namespace import RDF, SH
 
 from _findings import SHAPES as FINDING_SHAPES
 from _findings import unmet
-from _terms import BRIDGE, CASCADE, OA, SCHEMA
+from _terms import BRIDGE, OA, SCHEMA
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "fixtures" / "synthetic-adapter"
