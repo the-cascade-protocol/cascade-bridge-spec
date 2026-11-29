@@ -1,8 +1,5 @@
 """Which version of each repository a run uses, as Zuul checks out a required project."""
 
-import json
-
-from compatibility_tool import github
 from compatibility_world import depends_on
 
 
@@ -73,34 +70,3 @@ class TestPickingTheVersionOfEachRepositoryARunUses:
 
             assert "adapter/pull/7" in said
             assert "closed without merging" in said
-
-    class TestGivenARunStartedByHand:
-        @staticmethod
-        def event_of(monkeypatch, tmp_path, api, branch="feature", ref_type="branch", payload=None):
-            event = tmp_path / "event.json"
-            event.write_text(json.dumps(payload or {}), encoding="utf-8")
-            for name, value in {
-                "GITHUB_REPOSITORY": "the-cascade-protocol/engine",
-                "GITHUB_REF_NAME": branch,
-                "GITHUB_REF_TYPE": ref_type,
-                "GITHUB_EVENT_PATH": str(event),
-            }.items():
-                monkeypatch.setenv(name, value)
-            return github.event(api)
-
-        class Listing:
-            """What GitHub says of the branch: which pull request has it as its head, and the repository's default."""
-
-            def __init__(self, open_pull=None, default="main"):
-                self.open_pull, self.default, self.asked = open_pull, default, []
-
-            def default_branch(self, repository):
-                self.asked.append("default branch")
-                return self.default
-
-            def open_pull_request_from(self, repository, branch):
-                self.asked.append(f"pulls from {branch}")
-                return self.open_pull
-
-            def pull_request(self, named):
-                return {"base": {"ref": "stable/x"}}

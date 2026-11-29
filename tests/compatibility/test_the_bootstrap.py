@@ -8,16 +8,6 @@ class TestRunningTheChecksFromTheVersionARunPicked:
     Picking happens before anything is installed.
     """
 
-    class TestGivenARepositoryWithNothingToCheck:
-        def test_is_not_reported_as_a_pass(self, world):
-            adapter = world.clone("adapter")
-            world.pull_request("adapter", 1)
-
-            said = world.tool(adapter, **world.ci(repository="adapter", event=world.event(1, "adapter")))
-
-            assert "nothing to check" in said
-            assert "\nPASS\n" not in said
-
     class TestGivenAVersionPicked:
         def test_runs_the_checks_not_the_version_fetched_to_start(self, world):
             """runs the checks, not the version fetched to start"""

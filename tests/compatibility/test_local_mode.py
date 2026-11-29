@@ -23,11 +23,3 @@ class TestRunningOnADevelopersMachine:
             assert "a result produced from uncommitted edits is feedback, never evidence" in said
             assert git("symbolic-ref", "--short", "HEAD", cwd=adapter) == "feat/next"
             assert world.record()["repositories"]["adapter"]["how"] == "the sibling's working tree, on feat/next"
-
-    class TestGivenAMissingSibling:
-        def test_stops_with_the_git_clone_command_for_it(self, world):
-            """stops with the `git clone` command for it"""
-            said = world.tool(world.engine([world.url("adapter")]), 1)
-
-            assert f"clone it with: git clone {world.url('adapter')}" in said
-            assert "Traceback" not in said

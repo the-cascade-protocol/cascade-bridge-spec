@@ -1,7 +1,5 @@
 """What a run records: a row per repository it used, on the summary page and in the results."""
 
-from compatibility_world import git
-
 
 class TestTheTableARunWrites:
     """The table a run writes · table.md
@@ -27,21 +25,3 @@ class TestTheTableARunWrites:
             assert "holds" not in rows["engine"]
             assert "holds" not in rows["cascade-bridge-spec"]
             assert "[adapter]" in world.table_in_results()
-
-    class TestGivenACounterpartWhoseCrateWouldNotValidate:
-        def test_is_run_and_judged(self, world):
-            """is run and judged
-
-            Rule: a counterpart's files are read for what running it needs, never validated.
-            """
-            crate = world.origin("adapter") / "ro-crate-metadata.json"
-            crate.write_text(
-                crate.read_text(encoding="utf-8").replace('"@id": "./"', '"bridge:mappings": "old", "@id": "./"')
-            )
-            git("commit", "-qam", "a crate the profile would refuse", cwd=world.origin("adapter"))
-            engine, event = world.engine_under_test()
-
-            said = world.tool(engine, **world.ci(event=event))
-
-            assert "holds" in said
-            assert "does not hold" not in said

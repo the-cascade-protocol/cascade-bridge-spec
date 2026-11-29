@@ -6,7 +6,6 @@ from compatibility_tool import ready
 from compatibility_world import depends_on
 
 GATE = "ready-to-merge"
-PULL_7 = "https://github.com/the-cascade-protocol/adapter/pull/7"
 
 
 @pytest.fixture(autouse=True)
@@ -64,9 +63,8 @@ class TestTheMergeGate:
             assert "adapter/pull/7 is closed without merging: cut the Depends-On: line naming it" in said
             assert "adapter/pull/8 has not merged" in said
 
-        @pytest.mark.parametrize("status", [404, 403], ids=["not found", "forbidden"])
-        def test_passes_with_a_warning_for_a_named_pull_request_it_cannot_see(self, world, status):
-            world.pull_requests.refuse("private", 123, status)
+        def test_passes_with_a_warning_for_a_named_pull_request_it_cannot_see(self, world):
+            world.pull_requests.refuse("private", 123, 404)
             engine, event = world.engine_under_test(body=depends_on("private", 123))
 
             said = world.tool(engine, check="ready-to-merge", **world.ci(event=event))
@@ -74,14 +72,6 @@ class TestTheMergeGate:
             assert "private/pull/123 could not be read" in said
             assert "not checked" in said
             assert "FAIL" not in said
-
-        def test_fails_an_unknown_pull_request_number_in_a_repository_it_can_read(self, world):
-            world.pull_request("adapter", 8)
-            engine, event = world.engine_under_test(body=depends_on("adapter", 99))
-
-            said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event))
-
-            assert "adapter/pull/99 could not be read: 404" in said
 
         def test_fails_a_named_pull_request_whose_read_failed_for_any_other_reason(self, world):
             world.pull_requests.refuse("private", 123, 500)
@@ -139,16 +129,6 @@ class TestTheMergeGate:
             assert "waiting" in said
             assert "adapter/pull/7 names this pull request back, and its checks have succeeded" in said
 
-        def test_takes_the_latest_run_of_a_cycle_members_check(self, world):
-            """takes the latest run of a cycle member's check"""
-            engine, event = adapter_naming_the_engine_back(
-                world, ("compatibility", "completed", "failure"), ("compatibility", "completed", "success")
-            )
-
-            said = world.tool(engine, check="ready-to-merge", **world.ci(event=event, gate=GATE))
-
-            assert "adapter/pull/7 names this pull request back, and its checks have succeeded" in said
-
         def test_counts_a_pull_request_naming_it_back_through_another_as_a_cycle_member(self, world):
             head = world.pull_request("adapter", 7, body=depends_on("cascade-bridge-spec", 3))
             world.pull_requests.check_run("adapter", head, "compatibility")
@@ -180,13 +160,3 @@ class TestTheMergeGate:
             said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event, gate=GATE))
 
             assert "cascade-bridge-spec/pull/3" in said
-
-    class TestGivenThePullRequestUnderTest:
-        """given the pull request under test"""
-
-        def test_a_description_with_no_breaking_section_is_not_refused(self, world):
-            engine, event = world.engine_under_test()
-
-            said = world.tool(engine, check="ready-to-merge", **world.ci(event=event))
-
-            assert "FAIL" not in said

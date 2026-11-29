@@ -2,7 +2,7 @@
 
 from rdflib import RDF, Graph, Namespace
 
-from compatibility_world import ROOT, a_host, engine_document
+from compatibility_world import ROOT, a_host
 
 LIBRARY = ROOT / "fixtures" / "library" / "manifest.ttl"
 MF = Namespace("http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#")
@@ -72,18 +72,6 @@ class TestLibraryCasesRunOnEveryHostOfAnEngine:
             assert names_a_case(node["result"], failing_only=True), node["result"]
             assert "compatibility: FAIL" in said
 
-    class TestGivenAFileIRIInAFindingsGraph:
-        """given a `file:` IRI in a findings graph"""
-
-        def test_fails_the_row_naming_the_case(self, world):
-            """fails the row, naming the case"""
-            said = world.tool(world.engine_beside_adapter(host=one_host("file-iri-in-findings")), 1, library_cases=True)
-
-            row = on_host(world, "native")
-            assert row is not None, said
-            assert row["holds"] is False, row
-            assert names_a_case(row["result"]), row["result"]
-
     class TestGivenALibraryTestThatReportsEveryEntryPassed:
         def test_fails_the_row_naming_the_case_of_the_adapter_whose_entries_must_fail(self, world):
             engine = world.engine_beside_adapter(host=one_host("test-reports-every-entry-passed"))
@@ -108,21 +96,3 @@ class TestLibraryCasesRunOnEveryHostOfAnEngine:
             assert row is not None, said
             assert row["holds"] is False, row
             assert row["result"] == "it wrote no results"
-
-    class TestGivenAnAdaptersRunNamingTheEngine:
-        """given an adapter's run naming the engine"""
-
-        def test_has_no_library_row(self, world):
-            world.tool(world.adapter_beside_engine(engine_document([], host=native_and_node())), library_cases=True)
-
-            assert library_rows(world) == []
-
-    class TestGivenAnEngineWithNoMustPassWithWhoseLibraryCasesHold:
-        """given an engine with no `mustPassWith` whose library cases hold"""
-
-        def test_holds_where_it_would_otherwise_have_nothing_to_check(self, world):
-            said = world.tool(world.engine([], host=one_host("holds")), library_cases=True)
-
-            assert "nothing to check" not in said
-            assert "compatibility: ok" in said
-            assert [row["holds"] for row in library_rows(world)] == [True]

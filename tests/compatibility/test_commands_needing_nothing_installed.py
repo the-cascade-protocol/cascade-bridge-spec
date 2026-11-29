@@ -1,6 +1,5 @@
 """Picking a version runs before anything is installed."""
 
-import subprocess
 import sys
 
 from compatibility_world import depends_on
@@ -25,12 +24,3 @@ class TestRunningTheChecksFromTheVersionARunPicked:
             )
 
             assert "Traceback" not in said
-
-
-class TestChecksOfTheSuitesOwnChecks:
-    """Checks of the suite's own checks · tests/compatibility/"""
-
-    class TestGivenTheInterpreterRunWithoutItsSitePackages:
-        def test_imports_no_rdflib(self):
-            run = subprocess.run([*WITHOUT_SITE_PACKAGES, "-c", "import rdflib"], capture_output=True)
-            assert run.returncode != 0

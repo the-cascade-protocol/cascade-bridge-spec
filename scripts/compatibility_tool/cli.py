@@ -149,8 +149,6 @@ def compatibility(directory, options, event, api, spec, partners):
         if not runs_runtimes:
             written = cases.write(record, options)
     judge.write_table(record, options, cases.pointer(options) if written else "")
-    if written and options.mode == "ci":
-        judge.append_to_summary(written)
     return status
 
 

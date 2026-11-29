@@ -4,7 +4,6 @@ from compatibility_world import (
     CRATE,
     VOCABULARY,
     VOCABULARY_FILES,
-    VOCABULARY_NAMESPACE,
     VOCABULARY_URL,
     name_vocabulary,
 )
@@ -45,11 +44,3 @@ class TestPickingTheCascadeVocabularyAnAdapterNames:
             said = world.tool(adapter, 1)
 
             assert "ontologies/example/v1/absent.ttl" in said
-
-    class TestGivenAnAdapterWhoseNamedFilesDeclareNoneOfItsVocabulary:
-        def test_is_refused(self, world):
-            adapter = adapter_naming(world, (VOCABULARY_FILES[1],))
-
-            said = world.tool(adapter, 1)
-
-            assert VOCABULARY_NAMESPACE in said

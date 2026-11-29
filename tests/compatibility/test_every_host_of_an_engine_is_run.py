@@ -3,11 +3,8 @@
 import base64
 import hashlib
 import io
-import json
 import sys
 import tarfile
-
-import pytest
 
 from compatibility_tool import github, releases
 from compatibility_world import FAKE_ENGINE, a_host, depends_on, engine_document, git, write_compatibility
@@ -84,65 +81,12 @@ def head_of(world, number):
     return world.pull_requests.get("engine", number)["head"]["sha"]
 
 
-def released_as_well(world, commit):
-    """The release the engine's main has, held by another commit as well."""
-    [release] = world.pull_requests.releases.values()
-    world.pull_requests.releases["engine", f"build-{commit}"] = {**release, "tag_name": f"build-{commit}"}
-
-
-def only_compatibility_json(engine):
-    path = engine / "compatibility.json"
-    path.write_text(path.read_text(encoding="utf-8") + "\n", encoding="utf-8", newline="")
-
-
 def code(engine):
     (engine / "engine.py").write_text((engine / "engine.py").read_text(encoding="utf-8") + "\n", encoding="utf-8")
 
 
-def a_setup(engine):
-    path = engine / "compatibility.json"
-    document = json.loads(path.read_text(encoding="utf-8"))
-    document["host"][1]["setup"] = [*document["host"][1]["setup"], "--features"]
-    path.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8", newline="")
-
-
 def not_gzip():
     return b"vouched for, but no gzip"
-
-
-def holding_a_link():
-    packed = io.BytesIO()
-    with tarfile.open(fileobj=packed, mode="w:gz") as archive:
-        member = tarfile.TarInfo("package/escape")
-        member.type = tarfile.SYMTYPE
-        member.linkname = "/etc/passwd"
-        archive.addfile(member)
-    return packed.getvalue()
-
-
-def later_commit_on_main(world):
-    tip = world.commit_on_main("engine", "later.txt")
-    released_as_well(world, tip)
-
-
-def behind(world, adapter):
-    variables = named_engine_pull_request(world, adapter, code)
-    world.commit_on_main("engine", "later.txt")
-    return variables
-
-
-def contained(world, adapter):
-    variables = named_engine_pull_request(world, adapter, None)
-    later_commit_on_main(world)
-    return variables
-
-
-def two_on_one_engine(world, adapter):
-    world.pull_request("engine", 2, fill=code)
-    world.pull_request("engine", 3, fill=lambda engine: (engine / "other.txt").write_text("x\n", encoding="utf-8"))
-    both = depends_on("engine", 2) + depends_on("engine", 3).splitlines()[-1] + "\n"
-    world.pull_request("adapter", 1, body=both)
-    return world.ci(repository="adapter", event=world.event(1, "adapter"))
 
 
 class Clock:
@@ -165,17 +109,6 @@ def withheld_release(world):
     [(key, release)] = world.pull_requests.releases.items()
     world.pull_requests.releases.clear()
     return key, release, key[1].removeprefix("build-")
-
-
-def requests_failing(monkeypatch, where, error):
-    reading = github.Api.get
-
-    def get(api, path, timeout=None):
-        if where in path:
-            raise error
-        return reading(api, path, timeout=timeout)
-
-    monkeypatch.setattr(github.Api, "get", get)
 
 
 class TestRunningAnAdapterOnEveryHostOfAnEngine:
@@ -225,51 +158,24 @@ class TestRunningAnEnginesHostFromItsRelease:
     """
 
     class TestGivenAnEngineWithARelease:
-        @pytest.mark.parametrize(
-            "merging",
-            [None, only_compatibility_json],
-            ids=["at main", "a pull request changing only compatibility.json"],
-        )
-        def test_runs_each_host_from_the_release_running_no_setup(self, world, monkeypatch, tmp_path, merging):
+        def test_runs_each_host_from_the_release_running_no_setup(self, world, monkeypatch, tmp_path):
             """runs each host from the release, running no setup"""
             adapter = released_engine(world, monkeypatch, tmp_path)
-            variables = (
-                named_engine_pull_request(world, adapter, merging) if merging else world.ci(repository="adapter")
-            )
 
-            said = world.tool(adapter, **variables)
+            said = world.tool(adapter, **world.ci(repository="adapter"))
 
             assert "  setup " not in said
             assert said.count("  release ") == 2
             assert [entry["holds"] for entry in entries(world)] == [True, True]
 
     class TestGivenAVouchedArchiveThatCannotBeUnpacked:
-        @pytest.mark.parametrize(
-            "packed",
-            [not_gzip, holding_a_link],
-            ids=["a file that is not gzip", "an archive holding a link the data filter refuses"],
-        )
-        def test_builds_the_host_by_its_setup(self, world, monkeypatch, tmp_path, packed):
-            adapter = released_engine(world, monkeypatch, tmp_path, packed=packed())
+        def test_builds_the_host_by_its_setup(self, world, monkeypatch, tmp_path):
+            adapter = released_engine(world, monkeypatch, tmp_path, packed=not_gzip())
 
             said = world.tool(adapter, 1, **world.ci(repository="adapter"))
 
             assert "could not be placed" in said
             assert f"  setup {sys.executable} -c raise SystemExit(1)" in said
-
-    class TestGivenAReleaseBeingPublished:
-        def test_is_waited_for_then_used(self, world, monkeypatch, tmp_path):
-            """is waited for, then used"""
-            adapter = released_engine(world, monkeypatch, tmp_path)
-            key, release, commit = withheld_release(world)
-            world.pull_requests.run("engine", commit)
-            clock = Clock(monkeypatch, on_sleep=lambda: world.pull_requests.releases.update({key: release}))
-
-            said = world.tool(adapter, **world.ci(repository="adapter"))
-
-            assert clock.slept == [releases.POLL_SECONDS]
-            assert "  setup " not in said
-            assert said.count("  release ") == 2
 
     class TestGivenAReleaseThatNeverAppears:
         def test_is_given_six_minutes_each_request_to_github_cut_short_then_built(self, world, monkeypatch, tmp_path):

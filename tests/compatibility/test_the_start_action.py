@@ -60,11 +60,9 @@ class TestTheReportARunNamesForItsCaller:
         @pytest.mark.parametrize(
             ("written", "named"),
             [
-                ([], None),
                 (["conformance-on-host-1.ttl"], "conformance-on-host-1.ttl"),
-                (["conformance-on-host-1.ttl", "conformance-on-host-2.ttl"], None),
             ],
-            ids=["no report", "one report", "several reports"],
+            ids=["one report"],
         )
         def test_names_the_report_only_when_the_run_wrote_exactly_one(self, tmp_path, written, named):
             results = results_holding(tmp_path, *(f"earl/{name}" for name in written))

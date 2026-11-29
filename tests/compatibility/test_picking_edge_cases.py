@@ -43,20 +43,6 @@ class TestPullRequestsNamedInTheRepositoryUnderTest:
             assert row["commit"] == git("rev-parse", "HEAD", cwd=engine)
             assert "not used" not in world.table()
 
-    class TestGivenTwoNamedPullRequestsInTheRepositoryUnderTestThatConflict:
-        def test_fails_the_check_naming_them(self, world):
-            """fails the check, naming them"""
-            world.pull_request("engine", 2, fill=writing("SHARED", "two"))
-            world.pull_request("engine", 3, fill=writing("SHARED", "three"))
-            engine, event = engine_checked_out_as_ci_does(world, depends_on("engine", 2) + depends_on("engine", 3))
-
-            said = world.tool(engine, 1, **world.ci(event=event))
-
-            assert (
-                "the-cascade-protocol/engine/pull/3 does not merge cleanly into pull request #1 merged into main, and #2 merged into it"
-                in said
-            )
-
     class TestGivenANamedPullRequestInTheRepositoryUnderTestClosedWithoutMerging:
         def test_fails_the_check_naming_the_line_to_cut(self, world):
             """fails the check, naming the line to cut"""

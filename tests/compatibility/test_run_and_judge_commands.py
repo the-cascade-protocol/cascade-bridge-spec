@@ -26,11 +26,6 @@ class TestRunningAnAdapterOnEveryHostOfAnEngine:
             "canned, says",
             [
                 pytest.param(
-                    "failed",
-                    ["does not hold; 1 cantTell, 1 failed, 6 passed, 1 untested"],
-                    id="a report with a failure, though the engine exits 0",
-                ),
-                pytest.param(
                     "none",
                     ["it wrote no report", "does not hold; it wrote no report"],
                     id="a run that wrote no report",

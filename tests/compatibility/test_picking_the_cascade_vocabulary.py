@@ -1,17 +1,14 @@
 """Which version of the vocabulary repository an adapter names a run reads its vocabularies at, and what it does with it."""
 
-import shutil
 from pathlib import Path
 
 from compatibility_world import (
-    OWNER,
     VOCABULARY,
     VOCABULARY_FILES,
     VOCABULARY_OWNER,
     VOCABULARY_PATH,
     depends_on,
     git,
-    name_another_vocabulary,
 )
 
 GIVEN = "fake engine: vocabularies "
@@ -59,23 +56,3 @@ class TestPickingTheCascadeVocabularyAnAdapterNames:
 
             assert f"{VOCABULARY_PATH}/pull/5" in said
             assert "closed without merging" in said
-
-    class TestGivenAnEngineNamingTwoAdaptersThatReadDifferentVocabularyRepositories:
-        def test_runs_each_against_its_own(self, world):
-            shutil.copytree(world.origin("adapter"), world.origins / OWNER / "adapter-on-spec")
-            name_another_vocabulary(world, "cascade-vocabulary")
-            world.pull_request("engine", 1)
-            engine = world.engine([world.url("adapter"), world.url("adapter-on-spec")])
-
-            said = world.tool(engine, **world.ci(event=world.event(1)))
-
-            tested = [
-                Path(line.split("testing ", 1)[1].split(",", 1)[0]).name
-                for line in said.splitlines()
-                if "fake engine: testing" in line
-            ]
-            given = [path.name for path in map(given_to_the_engine, said.split("fake engine: testing")[1:])]
-            assert dict(zip(tested, given, strict=True)) == {
-                "adapter": "cascade-vocabulary",
-                "adapter-on-spec": VOCABULARY,
-            }

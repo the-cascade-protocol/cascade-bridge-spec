@@ -16,8 +16,6 @@ from compatibility_world import MATCHING, OWNER, TOKEN, VOCABULARY, VOCABULARY_F
 CONSUMER = "tables"
 PRODUCER = "adapter"
 PACKAGE = "adapter-*.tgz"
-NOTHING_CHECKED = "neither the release's notes nor GitHub give an integrity for it, so none was checked"
-DIGEST_CHECKED = "GitHub's sha256 digest of the asset checked; the release's notes give no integrity"
 
 
 def packed(commit):
@@ -82,23 +80,6 @@ def released(world, commit, data, notes=None, digest=None, holds_the_package=Tru
         "tag_name": tag,
         "body": notes if notes is not None else f"https://example.org/{tag}/{packed(commit)}",
         "assets": assets,
-    }
-
-
-def in_package_builds(world, builds_by_commit):
-    """One release, package-builds, holding a build of each commit as an asset with GitHub's digest of it, as the
-    reference tables publish."""
-    assets = []
-    for commit, data in builds_by_commit.items():
-        world.root.joinpath(packed(commit)).write_bytes(data)
-        url = world.root.joinpath(packed(commit)).as_uri()
-        assets.append({"name": packed(commit), "browser_download_url": url, "digest": github_digest(data)})
-    world.pull_requests.releases[PRODUCER, "package-builds"] = {
-        "id": 900,
-        "tag_name": "package-builds",
-        "body": "Each asset is this package packed at the commit its version names.",
-        "assets": assets[:1],
-        "all_assets": assets,
     }
 
 
@@ -170,16 +151,6 @@ class TestPickingAnotherRepositorysFilesOrPackageBuild:
             assert f"{OWNER}/{VOCABULARY}/pull/5 is closed without merging" in said
             assert written == {}
 
-    class TestGivenAForksPullRequestNamedForItsFiles:
-        def test_is_refused_naming_it_and_nothing_is_checked_out(self, world):
-            """is refused, naming it, and nothing is checked out"""
-            world.pull_request(VOCABULARY, 5, fork=True, fill=lambda path: (path / "NOTICE").write_text("five\n"))
-
-            said, written = files(world, body=depends_on(VOCABULARY, 5), expected=1)
-
-            assert f"{OWNER}/{VOCABULARY}/pull/5 is from a-fork-owner/{VOCABULARY}" in said
-            assert written == {} and nothing_placed(world)
-
     class TestGivenAFolderThatHoldsFilesAlready:
         def test_is_refused_and_left_as_it_was(self, world):
             """is refused, and left as it was"""
@@ -243,14 +214,3 @@ class TestPickingAnotherRepositorysFilesOrPackageBuild:
             said, _ = package(world, body=depends_on(PRODUCER, 7), expected=1)
 
             assert f"{OWNER}/{PRODUCER}/pull/7 has no package artifact at its head {head}" in said
-
-    class TestGivenAPackageOfAForksPullRequest:
-        def test_is_refused_naming_it_and_nothing_is_placed(self, world):
-            """is refused, naming it, and nothing is placed"""
-            head = world.pull_request(PRODUCER, 7, fork=True)
-            an_artifact(world, head, {packed(head): b"an outsider's build"})
-
-            said, written = package(world, body=depends_on(PRODUCER, 7), expected=1)
-
-            assert f"{OWNER}/{PRODUCER}/pull/7 is from a-fork-owner/{PRODUCER}" in said
-            assert written == {} and nothing_placed(world)

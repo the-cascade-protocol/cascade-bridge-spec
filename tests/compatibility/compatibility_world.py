@@ -23,7 +23,6 @@ SYNTHETIC_VOCABULARIES = ROOT / "fixtures" / "synthetic-vocabularies"
 FAKE_ENGINE = ROOT / "fixtures" / "fake-engine"
 FAKE_RUNTIME = ROOT / "fixtures" / "fake-runtime"
 BRIDGE = "example-bridge"
-BRIDGE_OWNER = "example-org"
 CONTEXT_IRI = "https://ns.cascadeprotocol.org/bridge/v1-draft/compatibility.jsonld"
 OWNER = "the-cascade-protocol"
 TOKEN = "the job's token"
@@ -37,7 +36,6 @@ VOCABULARY = "spec"
 VOCABULARY_OWNER = "the-cascade-protocol"
 VOCABULARY_PATH = f"{VOCABULARY_OWNER}/{VOCABULARY}"
 VOCABULARY_URL = f"https://github.com/{VOCABULARY_PATH}"
-VOCABULARY_NAMESPACE = "https://example.org/synthetic-adapter/v1#"
 AN_ONTOLOGY = "ontologies/example/v1/example.ttl"
 ITS_SHAPES = "ontologies/example/v1/example.shapes.ttl"
 VOCABULARY_FILES = (AN_ONTOLOGY, ITS_SHAPES)
@@ -151,16 +149,6 @@ def describe_the_repository(specification, url):
     described.write_text(named.sub(f"bridge:cascadeVocabularyRepository <{url}>", text), encoding="utf-8", newline="")
 
 
-def name_another_vocabulary(world, name):
-    """The adapter's origin, naming a copy of this world's the-cascade-protocol/spec published as the-cascade-protocol/<name>."""
-    shutil.copytree(world.origin(VOCABULARY), world.origins / OWNER / name)
-    origin = world.origin("adapter")
-    name_vocabulary(origin / CRATE, f"https://github.com/{OWNER}/{name}")
-    git("add", "-A", cwd=origin)
-    git("commit", "-q", "-m", f"the adapter reads {name}", cwd=origin)
-    return world.commits[VOCABULARY]
-
-
 def depends_on(repository, number, owner=OWNER):
     return f"Some description.\n\nDepends-On:https://github.com/{owner}/{repository}/pull/{number}\n"
 
@@ -188,16 +176,6 @@ def engine_document(must_pass_with, canned="passed", host=(), **overrides):
     document = {"host": host, "mustPassWith": must_pass_with}
     document.update(overrides)
     return {key: value for key, value in document.items() if value is not None}
-
-
-def earl_report(manifest, outcomes):
-    """An EARL report asserting each test of the manifest at this address: its name, and the outcome as EARL writes it."""
-    assertions = "".join(
-        f"[] a earl:Assertion ; earl:test <{manifest}#{test}> ; "
-        f"earl:result [ a earl:TestResult ; earl:outcome {outcome} ] .\n"
-        for test, outcome in outcomes.items()
-    )
-    return "@prefix earl: <http://www.w3.org/ns/earl#> .\n" + assertions
 
 
 def writing(directory, report):
