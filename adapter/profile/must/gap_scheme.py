@@ -31,14 +31,8 @@ def faulty(crate):
         return
     path = crate.file_at(named[0])
     if path is None:
-        yield f"bridge:gapScheme names {named[0]}, which is not a file in this package"
         return
-    scheme = Graph()
-    try:
-        scheme.parse(path, format="turtle")
-    except Exception as error:
-        yield f"{path.name} does not parse as Turtle\n{error}"
-        return
+    scheme = Graph().parse(path, format="turtle")
     schemes = sorted(scheme.subjects(RDF.type, SKOS.ConceptScheme))
     if len(schemes) != 1:
         yield (

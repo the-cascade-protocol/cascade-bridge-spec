@@ -42,9 +42,6 @@ class Crate:
         head = self.graph.value(self.manifest_iri, MF.entries)
         return [] if head is None else list(self.graph.items(head))
 
-    def name_of(self, test):
-        return str(self.graph.value(test, MF.name) or test)
-
 
 def bare_terms(node):
     if isinstance(node, list):

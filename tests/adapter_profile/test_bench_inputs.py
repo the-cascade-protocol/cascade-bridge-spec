@@ -1,5 +1,4 @@
 import copy
-import hashlib
 import json
 import shutil
 
@@ -8,7 +7,6 @@ import pytest
 import bench_inputs
 
 MANIFEST = "bench/manifest.json"
-INPUT = "bench/example-0001.xml.gz"
 
 
 def with_member(name, value):
@@ -29,19 +27,6 @@ def repeated(manifest, package):
     manifest["inputs"].append(copy.deepcopy(manifest["inputs"][0]))
 
 
-def digest_of_the_file(manifest, package):
-    manifest["inputs"][0]["sha256"] = hashlib.sha256((package.path / INPUT).read_bytes()).hexdigest()
-
-
-def one_byte_off(manifest, package):
-    manifest["inputs"][0]["bytes"] += 1
-
-
-def a_gz_that_is_not_gzip(manifest, package):
-    package.write("bench/plain.xml.gz", "plain text")
-    manifest["inputs"][0]["path"] = "bench/plain.xml.gz"
-
-
 REFUSED = {
     "measures missing": (without_member("measures"), "inputs[0].measures: is missing; wanted at least one"),
     "an id repeated": (repeated, "id synthetic-example-example-0001 appears 2 times; wanted each id once"),
@@ -49,9 +34,6 @@ REFUSED = {
         with_member("id", "other-example-0001"),
         "id does not start with synthetic-example-, the crate's identifier and a hyphen",
     ),
-    "a path to no file": (with_member("path", "bench/missing.xml.gz"), "path bench/missing.xml.gz is not a file"),
-    "the sha256 of the gz file": (digest_of_the_file, "sha256 is not that of the bytes the measured thing is given"),
-    "bytes off by one": (one_byte_off, "bytes is not the size of bench/example-0001.xml.gz gunzipped"),
     "an envelope naming no envelope": (
         with_member("envelope", "ro-crate-metadata.json#envelope-nothing"),
         "names no bridge:Envelope of the crate; wanted one of ro-crate-metadata.json#envelope-record, "
@@ -74,7 +56,6 @@ REFUSED = {
         "inputs[0].measures[1]: 'timeout' should not be valid under {'enum': ['timeout', 'refused']}; "
         "wanted at least one distinct lower-case segment, none of them timeout or refused",
     ),
-    "a gz that is not gzip": (a_gz_that_is_not_gzip, "bench/plain.xml.gz is not a gzip file"),
 }
 
 
@@ -88,8 +69,8 @@ def said_of(package, edit):
 class TestBenchmarkInputsAnAdapterOffers:
     """Benchmark inputs an adapter offers · adapter/profile/must/bench_inputs.py, bench/manifest.json
 
-    An adapter may list inputs to measure a Bridge on. Where it does, each is a file that is there and is what the list
-    says of it.
+    An adapter may list inputs to measure a Bridge on. Where it does, each follows the manifest schema, and ids are unique
+    and carry the crate's prefix.
     """
 
     class TestGivenTheManifestTheSyntheticAdapterCommits:

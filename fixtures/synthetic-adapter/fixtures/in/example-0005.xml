@@ -10,4 +10,8 @@
     <ext:Extension>an element in a namespace no entry of the accounting mentions</ext:Extension>
     <ext:Extension>a second of them, so the census counts what it stands for</ext:Extension>
   </ExampleRecord>
+  <ExampleRecord Accession="EX000009" Version="1">
+    <Label>a record the concept map maps to withdrawn, which the mapping does not lift</Label>
+    <Status>withdrawn</Status>
+  </ExampleRecord>
 </ExampleRecordSet>
