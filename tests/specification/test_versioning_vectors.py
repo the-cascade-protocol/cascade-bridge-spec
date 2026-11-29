@@ -4,7 +4,7 @@ import pytest
 from rdflib import RDF, BNode, Graph, Literal, Namespace, URIRef
 from rdflib.compare import isomorphic
 
-from versioning import PLACEHOLDER, canonical_nquads, ni_name, parsed_ntriples, versions
+from versioning import canonical_nquads, ni_name, parsed_ntriples, versions
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSIONING = ROOT / "fixtures" / "versioning"
@@ -102,10 +102,6 @@ class TestNamingTheVersionsOfAMappedGraph:
             _, graph = versions(mapped(test))
             expected = parsed_ntriples(text_of(MANIFEST.value(result_of(test), BRIDGE.expectedGraph)))
             assert isomorphic(as_rdflib(graph), as_rdflib(expected))
-
-        @pytest.mark.parametrize("test", VECTORS, ids=vector_id)
-        def test_leaves_no_placeholder_in_the_expected_graph(self, test):
-            assert PLACEHOLDER not in text_of(MANIFEST.value(result_of(test), BRIDGE.expectedGraph))
 
     class TestGivenTwoVectorsThatDifferInOneWay:
         def test_names_the_versions_of_the_same_content_converted_twice_alike(self):

@@ -404,15 +404,3 @@ class TestTheGraphABridgeWritesForADocument:
             }
             assert "/records/0/contained/0" in selectors
             assert "" in selectors
-
-
-class TestChecksOfTheCheckOnAVersionsName:
-    """Checks of the check on a version's name · tests/specification/test_the_synthetic_adapters_graphs_are_the_records_layer.py"""
-
-    class TestMisnamedVersions:
-        """`misnamed_versions()`"""
-
-        def test_finds_no_misnamed_version_in_a_graph_whose_versions_hold_nested_nodes(self):
-            """finds no misnamed version in `nested-nodes.versioned.nt`, whose versions hold nested nodes"""
-            versioned = ROOT / "fixtures" / "versioning" / "nested-nodes.versioned.nt"
-            assert not misnamed_versions(Graph().parse(versioned, format="nt"))

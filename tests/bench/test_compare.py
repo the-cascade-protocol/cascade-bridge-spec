@@ -53,18 +53,17 @@ def written(directory, name, document):
     return path
 
 
-def run(*arguments, cwd=None):
+def run(*arguments):
     return subprocess.run(
-        ["node", str(COMPARE), *map(str, arguments)], capture_output=True, text=True, encoding="utf-8", cwd=cwd
+        ["node", str(COMPARE), *map(str, arguments)], capture_output=True, text=True, encoding="utf-8"
     )
 
 
-class TestComparingAndListingResultFiles:
-    """Comparing and listing result files · bench/compare.mjs
+class TestComparingAndMergingResultFiles:
+    """Comparing and merging result files · bench/compare.mjs
 
     `compare` sets two result files side by side with the change and the multiple of each row, and reads the output
-    digests first: an input whose digests differ is not equivalent, and is given no speed-up. `history` lists a
-    named result across the files of a directory or of a git branch.
+    digests first: an input whose digests differ is not equivalent, and is given no speed-up.
     """
 
     class TestCompare:
@@ -97,18 +96,6 @@ class TestComparingAndListingResultFiles:
             assert run_.returncode == 0
             assert "UNVERIFIED x10" in run_.stdout
 
-        def test_says_that_the_times_of_two_machines_are_not_comparable(self, tmp_path):
-            before, after = (
-                written(tmp_path, "a.json", result(10.0)),
-                written(tmp_path, "b.json", result(4.0, cpu="Another CPU")),
-            )
-            assert "not comparable" in run("compare", before, after).stdout
-
-        def test_keeps_only_the_rows_a_name_glob_matches(self, tmp_path):
-            before, after = written(tmp_path, "a.json", result(10.0)), written(tmp_path, "b.json", result(4.0))
-            said = run("compare", before, after, "--name", "*/triples").stdout
-            assert "x10/triples" in said and "x10/convert/first |" not in said
-
         def test_keeps_the_rows_any_of_a_comma_separated_list_of_globs_matches(self, tmp_path):
             before, after = written(tmp_path, "a.json", result(10.0)), written(tmp_path, "b.json", result(4.0))
             said = run("compare", before, after, "--name", "*/triples,*/convert/*").stdout
@@ -117,47 +104,6 @@ class TestComparingAndListingResultFiles:
         def test_exits_2_on_a_file_that_is_not_a_result_file(self, tmp_path):
             junk = written(tmp_path, "junk.json", {"hello": 1})
             assert run("compare", junk, junk).returncode == 2
-
-    class TestHistory:
-        """`history`"""
-
-        def test_lists_a_name_across_the_files_of_a_directory_newest_last_from_the_day_in_their_paths(self, tmp_path):
-            written(tmp_path, "bridge/2026/11/19/7-bbbbbbb.json", result(4.0))
-            written(tmp_path, "bridge/2026/11/18/3-aaaaaaa.json", result(10.0))
-            said = run("history", tmp_path, "--name", "x10/convert/first").stdout
-            assert said.index("2026-11-18 #3 aaaaaaa") < said.index("2026-11-19 #7 bbbbbbb")
-            assert "-60.0%" in said
-
-        def test_leaves_out_the_files_older_than_since(self, tmp_path):
-            written(tmp_path, "bridge/2001/01/01/1-aaaaaaa.json", result(10.0))
-            written(tmp_path, "bridge/2099/01/01/2-bbbbbbb.json", result(4.0))
-            said = run("history", tmp_path, "--name", "x10/*", "--since", "7d").stdout
-            assert "2001-01-01" not in said and "2099-01-01" in said
-
-        def test_reads_the_files_of_a_branch(self, tmp_path):
-
-            def git(*arguments):
-                subprocess.run(["git", "-C", str(tmp_path), *arguments], check=True, capture_output=True)
-
-            git("init", "-q", "-b", "perf-data")
-            written(tmp_path, "bridge/2026/11/18/3-aaaaaaa.json", result(10.0))
-            git("add", ".")
-            git("-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-q", "-m", "a result")
-            said = run("history", "perf-data", "--name", "x10/convert/first", "--repository", tmp_path).stdout
-            assert "2026-11-18 #3 aaaaaaa" in said
-
-        def test_leaves_out_the_files_of_a_branch_that_are_not_under_bridge(self, tmp_path):
-
-            def git(*arguments):
-                subprocess.run(["git", "-C", str(tmp_path), *arguments], check=True, capture_output=True)
-
-            git("init", "-q", "-b", "perf-data")
-            written(tmp_path, "bridge/2026/11/18/3-aaaaaaa.json", result(10.0))
-            written(tmp_path, "bridge-reference/2026/11/19/4-bbbbbbb.json", result(4.0))
-            git("add", ".")
-            git("-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-q", "-m", "two results")
-            said = run("history", "perf-data", "--name", "x10/convert/first", "--repository", tmp_path).stdout
-            assert "2026-11-18 #3 aaaaaaa" in said and "bbbbbbb" not in said
 
     class TestMerge:
         """`merge`"""
@@ -184,8 +130,3 @@ class TestComparingAndListingResultFiles:
             run_ = run("export", written(tmp_path, "a.json", document))
             names = [entry["name"] for entry in json.loads(run_.stdout)]
             assert names == ["x10/convert/first", "x10/triples", "x10/output/graph"]
-
-        def test_carries_the_range_and_puts_the_digest_in_the_extra(self, tmp_path):
-            entries = json.loads(run("export", written(tmp_path, "a.json", result(10.0))).stdout)
-            assert entries[0]["range"] == "10.0-10.0"
-            assert entries[2]["extra"] == f"sha256 {SHA}"

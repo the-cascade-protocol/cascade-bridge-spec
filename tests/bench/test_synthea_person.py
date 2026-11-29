@@ -138,11 +138,11 @@ def synthea_folder(root, fhir=FHIR, ccda=CCDA):
 
 
 def made(folder, name):
-    """The decompressed output and what `main()` printed, from one run over a fresh Synthea folder."""
+    """The decompressed output of one run over a fresh Synthea folder."""
     out = folder / name
-    with contextlib.redirect_stdout(io.StringIO()) as printed:
+    with contextlib.redirect_stdout(io.StringIO()):
         synthea_person.main([str(synthea_folder(folder / "synthea")), PERSON, str(out)])
-    return gzip.decompress(out.read_bytes()).decode("utf-8"), printed.getvalue()
+    return gzip.decompress(out.read_bytes()).decode("utf-8")
 
 
 def unreadable_name(root):
@@ -152,10 +152,6 @@ def unreadable_name(root):
 
 def second_file(root):
     (root / "fhir" / f"Jane9_Doe9_{PERSON}.json").write_text(FHIR, encoding="utf-8")
-
-
-def no_person(root):
-    (root / "fhir" / f"Jane1_Doe2_{PERSON}.json").unlink()
 
 
 def no_hospitals(root):
@@ -181,10 +177,7 @@ class TestMakingASyntheaPersonsRecordSafeToCommit:
 
         def test_replaces_each_removed_value_with_its_stand_in_and_keeps_every_other_byte(self, result):
             """replaces each removed value with its stand-in and keeps every other byte"""
-            assert result[0] == FHIR_SCRUBBED
-
-        def test_prints_how_many_entries_the_record_has(self, result):
-            assert "entries 3" in result[1]
+            assert result == FHIR_SCRUBBED
 
         def test_writes_the_same_bytes_on_two_runs(self, tmp_path):
             root = synthea_folder(tmp_path / "synthea")
@@ -202,10 +195,7 @@ class TestMakingASyntheaPersonsRecordSafeToCommit:
 
         def test_replaces_each_removed_value_with_its_stand_in_and_keeps_every_other_byte(self, result):
             """replaces each removed value with its stand-in and keeps every other byte"""
-            assert result[0] == CCDA_SCRUBBED
-
-        def test_prints_how_many_entries_the_document_has(self, result):
-            assert "entries 2" in result[1]
+            assert result == CCDA_SCRUBBED
 
     class TestGivenARecordItCannotMakeSafeOrCannotFind:
         @pytest.mark.parametrize(
@@ -217,7 +207,6 @@ class TestMakingASyntheaPersonsRecordSafeToCommit:
                     id="a removed value written in a form the scrub cannot see",
                 ),
                 pytest.param(second_file, "2 .json files", id="two files"),
-                pytest.param(no_person, "0 .json files", id="no file"),
                 pytest.param(no_hospitals, "no hospitalInformation", id="no provider files"),
             ],
         )

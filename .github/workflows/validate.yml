@@ -60,13 +60,8 @@ jobs:
         include:
           - name: the compatibility tool
             tests: tests/compatibility
-          - name: the adapter profile's findings queries
-            tests: tests/adapter_profile/test_queries.py
           - name: the rest
-            tests: >-
-              tests
-              --ignore=tests/compatibility
-              --ignore=tests/adapter_profile/test_queries.py
+            tests: tests --ignore=tests/compatibility
     steps:
       - uses: actions/checkout@v7
 

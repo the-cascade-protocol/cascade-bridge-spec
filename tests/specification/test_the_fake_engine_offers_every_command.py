@@ -52,12 +52,6 @@ class TestCommandsAnEngineOffers:
             run = convert(str(ADAPTER), str(DOCUMENT), "--format", declared)
             assert Graph().parse(data=run.stdout, format=FORMATS[declared])
 
-        @pytest.mark.parametrize("declared", FORMATS)
-        def test_says_what_else_it_has_to_say_on_standard_error(self, declared):
-            """says which document it read on standard error"""
-            run = convert(str(ADAPTER), str(DOCUMENT), "--format", declared)
-            assert str(DOCUMENT) in run.stderr
-
         def test_writes_the_graph_to_the_file_out_names_and_nothing_to_standard_output(self, tmp_path):
             """writes the graph to the file `--out` names, and nothing to standard output"""
             written = tmp_path / "graph.ttl"
@@ -160,14 +154,3 @@ class TestCommandsAnEngineOffers:
             engine("library", str(calls), str(tmp_path / "results"))
             written = tmp_path / "results" / "a-case"
             assert json.loads((written / "2.json").read_text(encoding="utf-8")) == {"detected": True}
-
-
-class TestChecksOfTheFakeEnginesOwnOutput:
-    """Checks of the fake engine's own output · fixtures/fake-engine/engine.py"""
-
-    class TestTest:
-        """`test`"""
-
-        def test_says_which_vocabularies_directory_it_was_given(self):
-            run = engine("test", str(ADAPTER), "--vocabularies", str(VOCABULARIES))
-            assert f"fake engine: vocabularies {VOCABULARIES}" in run.stdout

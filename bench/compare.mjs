@@ -1,21 +1,16 @@
 #!/usr/bin/env node
-// Compares and lists result files of result.schema.json, whichever harness wrote them. No dependencies.
+// Compares and merges result files of result.schema.json, whichever harness wrote them. No dependencies.
 //
 //   node compare.mjs compare <before.json> <after.json> [--name <glob>[,<glob>...]]
-//   node compare.mjs history <directory | branch> --name <glob>[,<glob>...] [--since 7d] [--repository <git checkout>]
 //   node compare.mjs merge <file.json>... > merged.json
 //   node compare.mjs export <file.json> > benchmarks.json
 //
 // `compare` first reads each input's `<input>/output/*` digests. Where they differ the input is
 // NOT EQUIVALENT: its rows show no change, and the exit status is 1. Where one side has no digest
-// the input is UNVERIFIED, said and not failed. `history` reads a directory of result files, or a
-// git branch of them (`bridge/YYYY/MM/DD/<run>-<sha7>.json`), newest last.
-import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+// the input is UNVERIFIED, said and not failed.
+import { readFileSync } from "node:fs";
 
 const USAGE = `usage: node compare.mjs compare <before.json> <after.json> [--name <glob>[,<glob>...]]
-       node compare.mjs history <directory | branch> --name <glob>[,<glob>...] [--since <n>h|<n>d|<n>w|<date>] [--repository <git checkout>]
        node compare.mjs merge <file.json>...
        node compare.mjs export <file.json>`;
 
@@ -161,103 +156,6 @@ function compare(argv) {
   return failed ? 1 : 0;
 }
 
-function since(text) {
-  if (text === undefined) return undefined;
-  const relative = /^(\d+)([hdw])$/.exec(text);
-  if (relative) return Date.now() - Number(relative[1]) * { h: 3600e3, d: 86400e3, w: 7 * 86400e3 }[relative[2]];
-  const date = Date.parse(text);
-  if (Number.isNaN(date)) throw new Refusal(`--since ${text}: not <n>h, <n>d, <n>w or a date`);
-  return date;
-}
-
-function git(repository, ...args) {
-  return execFileSync("git", ["-C", repository, ...args], {
-    encoding: "utf8",
-    maxBuffer: 1 << 30,
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-}
-
-function directoryFiles(directory, prefix = "") {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) =>
-    entry.isDirectory()
-      ? directoryFiles(join(directory, entry.name), `${prefix}${entry.name}/`)
-      : entry.name.endsWith(".json")
-        ? [{ path: `${prefix}${entry.name}`, read: () => readFile(join(directory, entry.name)), mtime: statSync(join(directory, entry.name)).mtimeMs }]
-        : [],
-  );
-}
-
-// `<year>/<month>/<day>/<run>-<sha7>.json` anywhere in the path gives the day and run; a file elsewhere has its modification time.
-function dated(files) {
-  return files
-    .map((file) => {
-      const found = /(\d{4})\/(\d{2})\/(\d{2})\/(\d+)-([0-9a-f]+)\.json$/.exec(file.path);
-      return found
-        ? { ...file, time: Date.UTC(Number(found[1]), Number(found[2]) - 1, Number(found[3])), run: Number(found[4]), label: `${found[1]}-${found[2]}-${found[3]} #${found[4]} ${found[5]}` }
-        : { ...file, time: file.mtime ?? 0, run: 0, label: file.path };
-    })
-    .sort((a, b) => a.time - b.time || a.run - b.run);
-}
-
-function branchFiles(repository, branch) {
-  const ref = [branch, `origin/${branch}`].find((candidate) => {
-    try {
-      git(repository, "rev-parse", "--verify", "--quiet", candidate);
-      return true;
-    } catch {
-      return false;
-    }
-  });
-  if (ref === undefined) throw new Refusal(`${branch}: neither a directory nor a branch of ${repository}`);
-  return git(repository, "ls-tree", "-r", "--name-only", ref)
-    .split("\n")
-    .filter((path) => path.startsWith("bridge/") && path.endsWith(".json"))
-    .map((path) => ({ path, read: () => JSON.parse(git(repository, "show", `${ref}:${path}`)) }));
-}
-
-function history(argv) {
-  const { positional, named } = flags(argv, ["--name", "--since", "--repository"]);
-  if (positional.length !== 1 || named.name === undefined) throw new Refusal(USAGE);
-  const [source] = positional;
-  const only = globbed(named.name);
-  const from = since(named.since);
-  let isDirectory = false;
-  try {
-    isDirectory = statSync(source).isDirectory();
-  } catch {}
-  const files = dated(isDirectory ? directoryFiles(source) : branchFiles(named.repository ?? ".", source)).filter(
-    (file) => from === undefined || file.time >= from,
-  );
-  const rows = new Map();
-  for (const file of files) {
-    const result = file.read();
-    for (const entry of result.results) {
-      if (!only.test(entry.name)) continue;
-      if (!rows.has(entry.name)) rows.set(entry.name, []);
-      rows.get(entry.name).push({ label: file.label, entry, cpu: result.env?.cpu });
-    }
-  }
-  let said = `${files.length} files${from === undefined ? "" : ` since ${new Date(from).toISOString().slice(0, 10)}`}\n`;
-  for (const [name, points] of [...rows].sort(([a], [b]) => a.localeCompare(b))) {
-    said += `\n${name}\n\n| file | value | range | change vs previous | sha256 |\n|---|---|---|---|---|\n`;
-    points.forEach(({ label, entry }, index) => {
-      const previous = points[index - 1]?.entry;
-      const change =
-        previous === undefined || previous.unit !== entry.unit
-          ? ""
-          : entry.sha256 !== undefined
-            ? previous.sha256 === entry.sha256
-              ? "same sha256"
-              : "NOT EQUIVALENT to the previous"
-            : percent(previous.value, entry.value);
-      said += `| ${label} | ${shown(entry)} | ${entry.range ?? ""} | ${change} | ${entry.sha256?.slice(0, 12) ?? ""} |\n`;
-    });
-  }
-  process.stdout.write(said);
-  return 0;
-}
-
 // The files of one run, made by one harness on one machine, as one file: the first's env, every commit, every result.
 function merge(argv) {
   if (argv.length === 0) throw new Refusal(USAGE);
@@ -300,7 +198,6 @@ function exported(argv) {
 try {
   const [command, ...rest] = process.argv.slice(2);
   if (command === "compare") process.exitCode = compare(rest);
-  else if (command === "history") process.exitCode = history(rest);
   else if (command === "merge") process.exitCode = merge(rest);
   else if (command === "export") process.exitCode = exported(rest);
   else throw new Refusal(USAGE);

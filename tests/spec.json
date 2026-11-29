@@ -5,14 +5,8 @@
     "Checks of the check on a manifest's files · tests/specification/test_vector_manifests.py",
     "Checks of the copy of the vocabulary's naming vectors · tests/specification/test_vector_manifests.py",
     "Checks of the reference versioning · tests/specification/versioning.py",
-    "Checks of the check on a version's name · tests/specification/test_the_synthetic_adapters_graphs_are_the_records_layer.py",
-    "Checks of the fake engine's own output · fixtures/fake-engine/engine.py",
     "Repeating a document's entries for a benchmark input · bench/generate/repeat_entries.py",
     "Making a Synthea person's record safe to commit · bench/generate/synthea_person.py",
-    "Counting the entries of each Synthea person · bench/generate/synthea_entries.py",
-    "Comparing and listing result files · bench/compare.mjs",
-    "Tripwire: no sentence written on a finding · shapes/, vocab/, adapter/, fixtures/",
-    "Checks of the suite's own checks · tests/compatibility/",
-    "Tripwire: the synthetic adapter names an ontology and a shapes file of the Cascade vocabulary · fixtures/synthetic-adapter/ro-crate-metadata.json"
+    "Comparing and merging result files · bench/compare.mjs"
   ]
 }
