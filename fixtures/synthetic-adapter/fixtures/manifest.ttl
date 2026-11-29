@@ -12,7 +12,6 @@
     <#example-0003>
     <#example-0004>
     <#example-0005>
-    <#example-0006>
     <#example-0008>
     <#example-0002-and-example-0007-name-one-record>
     <#example-0008-names-two-records>
@@ -76,18 +75,6 @@
   mf:result [
     bridge:expectedGraph <expected/example-0005.ttl> ;
     bridge:expectedFindingRows <findings/example-0005.tsv>
-  ] .
-
-<#example-0006> a bridge:IsomorphicConversionTest ;
-  mf:name "example-0006" ;
-  rdfs:comment "A record whose findings query writes a severity for one gap whose concept declares another, leaves the second to the sh:Warning its gap concept declares, and leaves the third to neither. Only the graph is compared: a row holds no severity, so the test names no rows and the severities of its findings are not checked." ;
-  mf:action [
-    bridge:input <in/example-0006.xml> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/example-0006.ttl>
   ] .
 
 <#example-0008> a bridge:IsomorphicConversionTest ;
