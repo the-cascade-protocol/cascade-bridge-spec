@@ -101,9 +101,6 @@ class Explorer:
     def style(self):
         return self.page.split("<style>")[1].split("</style>")[0]
 
-    def case(self, number):
-        return json.loads((self.out / "cases" / f"{number}.json").read_text(encoding="utf-8"))
-
 
 def explore(tmp_path_factory, *more, **given):
     adapter = tmp_path_factory.mktemp("adapter") / "adapter"
@@ -168,13 +165,6 @@ class TestAnAdaptersExplorer:
             gaps = explorer.view("gaps")
             assert "no term for a free-text note" in gaps
             assert f'<a href="{THE_ISSUE}">example-adapter#7</a>' in gaps
-
-        def test_lists_its_test_cases_and_writes_each_with_its_files_linked_at_the_commit(self, explorer):
-            case = explorer.case(1)
-            assert f"<summary>{case['name']}</summary>" in explorer.view("cases")
-            assert case["input"]["link"] == f"{REPOSITORY}/blob/{explorer.commit}/{case['input']['file']}"
-            assert case["input"]["text"] == (SYNTHETIC_JSON_ADAPTER / case["input"]["file"]).read_text(encoding="utf-8")
-            assert {"expectedGraph", "expectedFindings"} <= case.keys()
 
         def test_names_its_version_and_commit_in_the_header(self, explorer):
             header = explorer.page.split("</header>")[0]

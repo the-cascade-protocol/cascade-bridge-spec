@@ -98,18 +98,6 @@ class TestTheFormOfAFinding:
             """accepts a finding whose body is an IRI classifying it and the source value that made it fire"""
             assert not said_about_findings(a_finding(value='"clinically significant"'))
 
-        def test_rejects_a_finding_carrying_two_occurrence_counts(self):
-            assert "cascade:occurrenceCount" in said_about_findings(a_finding(occurrences="2, 3"))
-            assert not said_about_findings(a_finding(occurrences="2"))
-
-        def test_rejects_a_finding_whose_occurrence_count_is_no_integer(self):
-            assert "cascade:occurrenceCount" in said_about_findings(a_finding(occurrences='"two"'))
-            assert not said_about_findings(a_finding(occurrences="297"))
-
-        def test_rejects_a_finding_whose_occurrence_count_is_one_where_a_count_of_one_is_written_by_omitting_it(self):
-            assert "cascade:occurrenceCount" in said_about_findings(a_finding(occurrences="1"))
-            assert not said_about_findings(a_finding())
-
         def test_rejects_a_finding_with_no_severity(self):
             assert "carries exactly one sh:resultSeverity" in said_about_findings(a_finding(severity=None))
 

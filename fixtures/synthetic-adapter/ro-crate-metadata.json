@@ -92,9 +92,6 @@
           "@id": "in/example-findings.rq"
         },
         {
-          "@id": "in/example-severities.rq"
-        },
-        {
           "@id": "in/example-repeated-accession.rq"
         }
       ],
@@ -121,9 +118,6 @@
         },
         {
           "@id": "in/example-findings.rq"
-        },
-        {
-          "@id": "in/example-severities.rq"
         },
         {
           "@id": "in/example-detect.rq"
@@ -203,11 +197,6 @@
     },
     {
       "@id": "in/example-findings.rq",
-      "@type": "File",
-      "encodingFormat": "application/sparql-query"
-    },
-    {
-      "@id": "in/example-severities.rq",
       "@type": "File",
       "encodingFormat": "application/sparql-query"
     },

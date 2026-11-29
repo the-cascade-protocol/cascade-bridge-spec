@@ -10,9 +10,7 @@
     <#example-0001>
     <#example-0002>
     <#example-0003>
-    <#example-0004>
     <#example-0005>
-    <#example-0006>
     <#example-0008>
     <#example-0002-and-example-0007-name-one-record>
     <#example-0008-names-two-records>
@@ -53,18 +51,6 @@
     bridge:expectedFindingRows <findings/example-0003.tsv>
   ] .
 
-<#example-0004> a bridge:IsomorphicConversionTest ;
-  mf:name "example-0004" ;
-  rdfs:comment "A record carrying an element, an attribute of a child element, an attribute of the record element and an attribute in a namespace that the mapping writes nothing from: no note is written for any of them, and the test names none." ;
-  mf:action [
-    bridge:input <in/example-0004.xml> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/example-0004.ttl>
-  ] .
-
 <#example-0005> a bridge:IsomorphicConversionTest ;
   mf:name "example-0005" ;
   rdfs:comment "A record whose Note the findings query reports once for each note it holds, and whose Extension elements in a namespace the mapping reads nothing from draw no note." ;
@@ -76,18 +62,6 @@
   mf:result [
     bridge:expectedGraph <expected/example-0005.ttl> ;
     bridge:expectedFindingRows <findings/example-0005.tsv>
-  ] .
-
-<#example-0006> a bridge:IsomorphicConversionTest ;
-  mf:name "example-0006" ;
-  rdfs:comment "A record whose findings query writes a severity for one gap whose concept declares another, leaves the second to the sh:Warning its gap concept declares, and leaves the third to neither. Only the graph is compared: a row holds no severity, so the test names no rows and the severities of its findings are not checked." ;
-  mf:action [
-    bridge:input <in/example-0006.xml> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/example-0006.ttl>
   ] .
 
 <#example-0008> a bridge:IsomorphicConversionTest ;

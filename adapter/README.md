@@ -84,7 +84,7 @@ template the list does not name is one counted row, named by its id.
 everywhere the other lines read into that type.
 
 **Not listed means not carried.** `AllergyIntolerance/onsetString` is not carried because it is not there. Nobody
-writes a line, a reason or a verdict for it.
+writes anything for it.
 
 **You keep it true.** A change that makes the adapter carry a field adds its line and a test whose expected result
 shows the value arriving: the mapping starts reading `onsetString`, so the change adds `AllergyIntolerance/onsetString`
@@ -101,11 +101,11 @@ How a document's nodes match the lines, and what a Bridge counts of the rest, is
 ## Showing an adapter to a reader
 
 [`../scripts/adapter_explorer.py`](../scripts/adapter_explorer.py) builds a page from a git checkout of an adapter: a page
-for each type its list of carried fields names, with the lines of the list that begin with the type, and its gaps and
-test cases. It reads only the files the crate names, so what the page lacks is fixed in the adapter's list.
+for each type its list of carried fields names, with the lines of the list that begin with the type, and its gaps. It
+reads only the files the crate names, so what the page lacks is fixed in the adapter's list.
 
     python3 scripts/adapter_explorer.py <adapter> --repository https://github.com/<owner>/<adapter> \
         --report <conformance report URL> --out <empty folder>
 
-Under a line, the page shows what the names of the adapter's tests (`tests/**/*.test.*js`) that begin with the line say
-after it. Serve the folder over HTTP: the page reads a test case's files when a reader opens it.
+Under a line, the page shows what the names of the adapter's tests (`tests/**/*.test.*js`) that begin
+with the line say after it.

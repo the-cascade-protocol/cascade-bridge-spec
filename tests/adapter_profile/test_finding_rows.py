@@ -10,7 +10,6 @@ from _selectors import rows_in
 
 BODY = "https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note"
 HEADER = "?body\t?record\t?at\t?value"
-WITH_A_COUNT = HEADER + "\t?count"
 
 
 TABLE = Path(__file__).resolve().parents[2] / "fixtures" / "finding-rows"
@@ -29,8 +28,8 @@ def written_as_in_the_table(value):
     return {"plain": str(value)}
 
 
-def one_row(*cells, header=HEADER):
-    return f"{header}\n<{BODY}>\t" + "\t".join(cells) + "\n"
+def one_row(*cells):
+    return f"{HEADER}\n<{BODY}>\t" + "\t".join(cells) + "\n"
 
 
 def refused(text):
@@ -43,15 +42,12 @@ class TestReadingAFileOfRows:
     """Reading a file of rows · adapter/profile/_finding_rows.py
 
     A rows file is tab-separated: a header, then one line for each finding the conversion of a test's input writes,
-    saying the body, the record's address, the address inside it, the value and, where it is not one, the count.
+    saying the body, the record's address, the address inside it and the value.
     """
 
     class TestGivenAHeader:
         def test_reads_a_file_of_no_rows_from_its_header_alone(self):
             assert parse(HEADER) == parse(HEADER + "\n") == []
-
-        def test_takes_a_header_that_adds_the_count_column(self):
-            assert parse(one_row('"/a"', "", "", "3", header=WITH_A_COUNT)) == [Row(BODY, "/a", None, None, 3)]
 
         @pytest.mark.parametrize(
             "header",
@@ -61,12 +57,12 @@ class TestReadingAFileOfRows:
         def test_refuses_a_header_that_is_not_the_columns_in_order(self, header):
             said = refused(header + "\n")
             assert said.startswith("line 1 is ")
-            assert '"?body\\t?record\\t?at\\t?value"' in said and "?count" in said
+            assert '"?body\\t?record\\t?at\\t?value"' in said
 
     class TestGivenALineEnding:
         def test_ignores_a_carriage_return_before_a_line_feed_and_the_last_line_feed(self):
             text = f'{HEADER}\r\n<{BODY}>\t"/a"\t\t\r\n'
-            assert parse(text) == [Row(BODY, "/a", None, None, None)]
+            assert parse(text) == [Row(BODY, "/a", None, None)]
 
         def test_refuses_an_empty_line_between_rows(self):
             assert refused(f'{HEADER}\n<{BODY}>\t"/a"\t\t\n\n<{BODY}>\t"/b"\t\t\n').startswith("line 3 has 1 cell(s)")
@@ -212,17 +208,6 @@ class TestReadingAFileOfRows:
         def test_refuses_what_is_none_of_them(self, cell):
             assert "line 2: " in refused(one_row('"/a"', "", cell))
 
-    class TestGivenTheCountCell:
-        @pytest.mark.parametrize(("cell", "count"), [("", None), ("1", None), ("2", 2), ("10", 10)])
-        def test_reads_a_count_of_one_as_no_count(self, cell, count):
-            assert parse(one_row('"/a"', "", "", cell, header=WITH_A_COUNT))[0].count == count
-
-        @pytest.mark.parametrize("cell", ["0", "-1", "two", "2.0", "+2", '"2"', " 2"])
-        def test_refuses_what_is_no_positive_integer_written_bare(self, cell):
-            assert (
-                refused(one_row('"/a"', "", "", cell, header=WITH_A_COUNT)) == f"line 2: {json.dumps(cell)} is no count"
-            )
-
     class TestGivenTheSameFindingWrittenTwice:
         def test_keeps_both_rows_and_their_order_matters_to_nothing(self):
             text = one_row('"/a"', "", "") + f'<{BODY}>\t"/a"\t\t\n'
@@ -245,7 +230,6 @@ class TestReadingAFileOfRows:
                     "record": row.record,
                     "at": row.at,
                     "value": written_as_in_the_table(row.value),
-                    "count": row.count,
                 }
                 for row in parse_file(TABLE / name)
             ]

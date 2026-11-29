@@ -212,8 +212,7 @@ For each source record of a document, in document order, a Bridge:
    `oa:refinedBy`.
 
 A finding a `bridge:findingsQuery` constructs carries as its `sh:resultSeverity`
-the one the query constructed for it, the `sh:resultSeverity` the gap concept its
-body names declares where the query constructed none, and `sh:Info` where that
+the one the gap concept its body names declares, and `sh:Info` where that
 concept declares none, where its body is no concept of the adapter's
 `bridge:gapScheme`, or where it carries no body.
 

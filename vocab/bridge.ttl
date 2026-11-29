@@ -103,27 +103,6 @@ bridge:jsonPathOfEachRecord a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:pathOfContentInRecord a owl:DatatypeProperty ;
-  rdfs:label "path of content in record"@en ;
-  rdfs:comment "Where the content the source format defines begins in a record read in the envelope; the empty string where the record is the content."@en ;
-  rdfs:domain bridge:Envelope ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:pathOfContainedContentBelowContent a owl:DatatypeProperty ;
-  rdfs:label "path of contained content below content"@en ;
-  rdfs:comment "Where, below the content of a record, the content of a record nested in it begins."@en ;
-  rdfs:domain bridge:Envelope ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:pathOfRecordKindBelowContent a owl:DatatypeProperty ;
-  rdfs:label "path of record kind below content"@en ;
-  rdfs:comment "Where, below the content of a record, or of a record nested in it, the record names its kind."@en ;
-  rdfs:domain bridge:Envelope ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
 bridge:mapping a owl:ObjectProperty ;
   rdfs:label "mapping"@en ;
   rdfs:comment "A SPARQL 1.1 CONSTRUCT a Bridge runs on each record. A record's graph is the union of every mapping's results."@en ;
@@ -400,7 +379,7 @@ dct:conformsTo a rdf:Property ;
 bridge:IsomorphicConversionTest a owl:Class ;
   rdfs:subClassOf mf:ManifestEntry ;
   rdfs:label "Isomorphic conversion test"@en ;
-  rdfs:comment "Convert bridge:input, supplied with the facts bridge:facts names where the action names them. Naming bridge:expectedGraph, the produced graph must be isomorphic to it (blank nodes relabelled, IRIs and literals exact) after every triple whose subject is the prov:agent of a prov:qualifiedAssociation that has a prov:hadPlan, the Bridge's release, is removed from both sides; naming none, none is compared. The produced findings are held to what the result names. Naming bridge:expectedFindingRows, they must be, as a multiset, the rows of that file: a row is a finding's body, its record's address, the address inside the record where it has one, its sh:value as the term it is, and its cascade:occurrenceCount where it is not 1. Naming no rows file, none is compared. Two addresses of one kind, oa:XPathSelector or an oa:FragmentSelector conforming to JSON Pointer, are equal when they select the same one node: a record's address evaluated against bridge:input, the address inside it against the record the first selects, read as a document of its own. An address selecting no node, or more than one, fails the entry. A finding produced twice counts twice. A finding a row cannot say fails an entry naming a rows file: one with a predicate other than rdf:type, oa:hasTarget, oa:hasBody, oa:motivatedBy, sh:resultSeverity, sh:value, cascade:occurrenceCount, sh:resultPath and sh:focusNode, one at a severity other than the one its body declares, one with more than one body, address, value or count. Naming no rows file, the entry also fails when the conversion writes a finding of a broken source schema rule, a finding of the produced graph at sh:Violation, bridge:predicateNotDeclared or bridge:addressNotOneNode: a test whose input breaks one of these on purpose names the findings that say so."@en ;
+  rdfs:comment "Convert bridge:input, supplied with the facts bridge:facts names where the action names them. Naming bridge:expectedGraph, the produced graph must be isomorphic to it (blank nodes relabelled, IRIs and literals exact) after every triple whose subject is the prov:agent of a prov:qualifiedAssociation that has a prov:hadPlan, the Bridge's release, is removed from both sides; naming none, none is compared. The produced findings are held to what the result names. Naming bridge:expectedFindingRows, they must be, as a multiset, the rows of that file: a row is a finding's body, its record's address, the address inside the record where it has one, and its sh:value as the term it is. Naming no rows file, none is compared. Two addresses of one kind, oa:XPathSelector or an oa:FragmentSelector conforming to JSON Pointer, are equal when they select the same one node: a record's address evaluated against bridge:input, the address inside it against the record the first selects, read as a document of its own. An address selecting no node, or more than one, fails the entry. A finding produced twice counts twice. A finding a row cannot say fails an entry naming a rows file: one with a predicate other than rdf:type, oa:hasTarget, oa:hasBody, oa:motivatedBy, sh:resultSeverity, sh:value, sh:resultPath and sh:focusNode, one at a severity other than the one its body declares, one with more than one body, address or value. Naming no rows file, the entry also fails when the conversion writes a finding of a broken source schema rule, a finding of the produced graph at sh:Violation, bridge:predicateNotDeclared or bridge:addressNotOneNode: a test whose input breaks one of these on purpose names the findings that say so."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:InputOnlyTest a owl:Class ;

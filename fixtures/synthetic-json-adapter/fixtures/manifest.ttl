@@ -9,7 +9,6 @@
     <#json-0001>
     <#json-0002>
     <#json-0003>
-    <#json-0004>
     <#json-0005>
     <#json-0006>
     <#json-0007>
@@ -58,18 +57,6 @@
   mf:result [
     bridge:expectedGraph <expected/json-0003.ttl> ;
     bridge:expectedFindingRows <findings/json-0003.tsv>
-  ] .
-
-<#json-0004> a bridge:IsomorphicConversionTest ;
-  mf:name "json-0004" ;
-  rdfs:comment "A record carrying members the mapping writes nothing from, one of them an array of objects: no note is written for them." ;
-  mf:action [
-    bridge:input <in/json-0004.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/json-0004.ttl>
   ] .
 
 <#json-0005> a bridge:IsomorphicConversionTest ;

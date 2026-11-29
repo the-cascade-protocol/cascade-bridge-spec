@@ -45,9 +45,6 @@ main { flex: 1; min-height: 0; overflow: auto; }
 .adapter-explorer table.et th { font: 500 12px var(--fm); background: var(--paper, #f6f7f8); white-space: nowrap; }
 .adapter-explorer table.et .fig { text-align: right; color: var(--muted, #5a6873); white-space: nowrap; }
 
-details[data-case] { padding: 4px 0; border-bottom: 1px solid var(--rule-soft, #e3e8eb); }
-details[data-case] > summary { cursor: pointer; font: 600 13px var(--fm); overflow-wrap: anywhere; }
-details[data-case] pre { margin: .3rem 0 .6rem; padding: .5rem .6rem; max-height: 22rem; overflow: auto; background: var(--paper, #f6f7f8); border-radius: 4px; font: 12px/1.5 var(--fm); white-space: pre-wrap; overflow-wrap: anywhere; }
 body.adapter-explorer > footer { flex: none; padding: 4px 14px; border-top: 1px solid var(--rule, #c9d1d6); font-size: 12.5px; }
 body.adapter-explorer > footer p { margin: 0; }
 

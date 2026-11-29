@@ -20,9 +20,6 @@
       "bridge:docRootMemberName": "bridge:docRootMemberName",
       "bridge:docRootMemberValue": "bridge:docRootMemberValue",
       "bridge:jsonPathOfEachRecord": "bridge:jsonPathOfEachRecord",
-      "bridge:pathOfContentInRecord": "bridge:pathOfContentInRecord",
-      "bridge:pathOfContainedContentBelowContent": "bridge:pathOfContainedContentBelowContent",
-      "bridge:pathOfRecordKindBelowContent": "bridge:pathOfRecordKindBelowContent",
       "bridge:documentSchema": "bridge:documentSchema"
     }
   ],
@@ -44,7 +41,7 @@
         "bridge:Adapter"
       ],
       "identifier": "synthetic-json-example-with-failing-entries",
-      "name": "Synthetic Example JSON Records, whose mapping writes only some of what it carries",
+      "name": "Synthetic Example JSON Records, whose test entries an engine must report as listed",
       "version": "0.1.0",
       "description": "An invented adapter package whose test entries an engine must report as the manifest lists them, some of them failed.",
       "datePublished": "2026-09-27",
@@ -178,10 +175,7 @@
       "@type": "bridge:Envelope",
       "name": "record",
       "bridge:docRootMemberName": "kind",
-      "bridge:jsonPathOfEachRecord": "$",
-      "bridge:pathOfContentInRecord": "",
-      "bridge:pathOfContainedContentBelowContent": "/contained",
-      "bridge:pathOfRecordKindBelowContent": "/kind"
+      "bridge:jsonPathOfEachRecord": "$"
     },
     {
       "@id": "#envelope-set",

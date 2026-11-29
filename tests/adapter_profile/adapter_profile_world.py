@@ -2,12 +2,12 @@ import functools
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import Graph, URIRef
-from rdflib.namespace import RDF, SH, XSD
+from rdflib import Graph
+from rdflib.namespace import RDF, SH
 
 from _findings import SHAPES as FINDING_SHAPES
 from _findings import unmet
-from _terms import BRIDGE, CASCADE, OA, SCHEMA
+from _terms import BRIDGE, OA, SCHEMA
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "fixtures" / "synthetic-adapter"
@@ -47,7 +47,6 @@ def a_finding(
     selector=None,
     motivation="oa:classifying",
     value=None,
-    occurrences=None,
     path=None,
     focus=None,
 ):
@@ -63,7 +62,6 @@ def a_finding(
             ("oa:motivatedBy", motivation),
             ("sh:resultSeverity", severity),
             ("sh:value", value),
-            ("cascade:occurrenceCount", occurrences),
             ("sh:resultPath", path),
             ("sh:focusNode", focus),
         )
@@ -129,53 +127,12 @@ def quoted(text):
     return f'"{text}"'
 
 
-def cell_of(term):
-    """A finding's sh:value as a row's cell holds it: N-Triples, or the empty cell where it has none."""
-    if term is None:
-        return ""
-    if isinstance(term, URIRef):
-        return f"<{term}>"
-    if term.language:
-        return f"{quoted(str(term))}@{term.language}"
-    if term.datatype not in (None, XSD.string):
-        return f"{quoted(str(term))}^^<{term.datatype}>"
-    return quoted(str(term))
+def a_row(body=THE_GAP, record="/ExampleRecordSet/ExampleRecord[1]", at="Note", value=""):
+    return "\t".join([f"<{body}>", quoted(record), "" if at is None else quoted(at), value])
 
 
-def a_row(body=THE_GAP, record="/ExampleRecordSet/ExampleRecord[1]", at="Note", value="", count=None):
-    cells = [f"<{body}>", quoted(record), "" if at is None else quoted(at), value]
-    return "\t".join(cells + ([] if count is None else [str(count)]))
-
-
-def rows_file(*rows, count=False):
-    return "\n".join(["\t".join([*THE_COLUMNS, *(["?count"] if count else [])]), *rows]) + "\n"
-
-
-def rows_of(turtle):
-    """The rows a findings file in Turtle says, one line each: what a conversion writes with --finding-rows."""
-    graph = Graph().parse(data=turtle, format="turtle")
-    said = []
-    for finding in graph.subjects(RDF.type, OA.Annotation):
-        selector = graph.value(graph.value(finding, OA.hasTarget), OA.hasSelector)
-        refined = graph.value(selector, OA.refinedBy)
-        count = graph.value(finding, CASCADE.occurrenceCount)
-        said.append(
-            (
-                str(graph.value(finding, OA.hasBody)),
-                str(graph.value(selector, RDF.value)),
-                None if refined is None else str(graph.value(refined, RDF.value)),
-                cell_of(graph.value(finding, SH.value)),
-                None if count is None or int(count) == 1 else int(count),
-            )
-        )
-    counted = any(count is not None for *_, count in said)
-    return rows_file(
-        *[
-            a_row(*row[:4], count=row[4] if row[4] is not None else ("" if counted else None))
-            for row in sorted(said, key=lambda row: tuple("" if cell is None else str(cell) for cell in row))
-        ],
-        count=counted,
-    )
+def rows_file(*rows):
+    return "\n".join(["\t".join(THE_COLUMNS), *rows]) + "\n"
 
 
 def named_by_rows(package, test, rows=None):

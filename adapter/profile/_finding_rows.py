@@ -6,7 +6,6 @@ from rdflib import Literal, URIRef
 from rdflib.namespace import XSD
 
 COLUMNS = ("?body", "?record", "?at", "?value")
-COUNT_COLUMN = "?count"
 SIMPLE_ESCAPES = {"\\": "\\", '"': '"', "'": "'", "t": "\t", "n": "\n", "r": "\r", "b": "\b", "f": "\f"}
 HEX = re.compile(r"[0-9a-fA-F]+")
 ALPHA, DIGIT, ALNUM = "[A-Za-z]", "[0-9]", "[A-Za-z0-9]"
@@ -23,8 +22,6 @@ LANGUAGE = re.compile(
 )
 SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
 NOT_IN_AN_IRI = frozenset('<>"{}|^`\\')
-LARGEST_COUNT = 2**64 - 1
-DIGITS = re.compile(r"[0-9]+")
 
 
 class RowsFileError(ValueError):
@@ -37,7 +34,6 @@ class Row:
     record: str
     at: str | None
     value: Literal | URIRef | None
-    count: int | None
 
 
 def shown(text):
@@ -133,14 +129,6 @@ def value_of(cell):
     )
 
 
-def count_of(cell):
-    if not cell:
-        return None
-    if not DIGITS.fullmatch(cell) or not 0 < int(cell) <= LARGEST_COUNT:
-        raise ValueError(f"{shown(cell)} is no count")
-    return None if int(cell) == 1 else int(cell)
-
-
 def row_of(cells):
     body = bracketed(cells[0])
     if body is None:
@@ -150,7 +138,6 @@ def row_of(cells):
         unescaped(cells[1]),
         unescaped(cells[2]) if cells[2] else None,
         value_of(cells[3]) if cells[3] else None,
-        count_of(cells[4]) if len(cells) > 4 else None,
     )
 
 
@@ -159,13 +146,9 @@ def parse(text):
     lines = [line.removesuffix("\r") for line in text.split("\n")]
     header = "\t".join(COLUMNS)
     first = lines[0]
-    with_count = first == f"{header}\t{COUNT_COLUMN}"
-    if not with_count and first != header:
-        raise RowsFileError(
-            f"line 1 is {shown(first)}, where the header is {shown(header)}, "
-            f"with {shown(COUNT_COLUMN)} after it where a row says a count"
-        )
-    width = len(COLUMNS) + with_count
+    if first != header:
+        raise RowsFileError(f"line 1 is {shown(first)}, where the header is {shown(header)}")
+    width = len(COLUMNS)
     numbered = list(enumerate(lines[1:], start=2))
     if numbered and not numbered[-1][1]:
         numbered.pop()
