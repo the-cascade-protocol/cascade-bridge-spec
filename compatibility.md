@@ -37,9 +37,7 @@ match a digest the release's notes give. Otherwise the setup runs.
 An adapter's file has only `mustPassWith`, naming engines and runtimes. A runtime it
 names is picked as a counterpart is, run as a vocabulary under test's runtimes are, with the adapter under test
 handed in for the one its `cascade-runtime.json` names and the rest picked as a counterpart is: **a runtime whose
-report does not hold blocks the merge.** A change to the adapter that changes the output a vocabulary's kits
-save lands as a pair, the adapter's pull request and the vocabulary's that saves it again, each naming the
-other on a `Depends-On:` line.
+report does not hold blocks the merge.**
 
 A runtime is a repository holding `cascade-runtime.json`, which names the
 vocabulary and each adapter it loads by repository: those are its counterparts.
@@ -122,8 +120,7 @@ A pull request merges only once every pull request it names directly has merged,
 or names it back, directly or through others, and has passed every check but its
 own merge gate. A cycle merges only once every pull request it names outside
 itself has merged. While a member's checks are still running and none has failed,
-the gate waits for them. A description with no `## Breaking` section means none
-and is never refused. Pull requests naming each other are how a breaking change
+the gate waits for them. Pull requests naming each other are how a breaking change
 across an engine and an adapter lands, as Zuul's
 [circular dependencies](https://zuul-ci.org/docs/zuul/latest/config/queue.html)
 allow.
