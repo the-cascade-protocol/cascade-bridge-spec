@@ -1,6 +1,5 @@
-"""The report of each case a run's engine hosts ran: report.ctrf.json for a tool, report.md for a person."""
+"""The report of each case a run's engine hosts ran: report.ctrf.json."""
 
-import html
 import json
 import os
 import re
@@ -12,22 +11,19 @@ from compatibility_tool.bootstrap import SPEC_ROOT
 from compatibility_tool.console import first_line
 from compatibility_tool.document import is_adapter
 from compatibility_tool.github import url_on_this_server
-from compatibility_tool.judge import MF, graph_of, linked, read_test_manifest
+from compatibility_tool.judge import MF, graph_of, read_test_manifest
 from compatibility_tool.record import Role
 
 CTRF = "report.ctrf.json"
-MARKDOWN = "report.md"
 TOOL = "cascade-bridge-spec compatibility"
 STATUS_OF = {"passed": "passed", "cantTell": "other", "untested": "skipped"}
-MARKS = {"passed": "✅", "failed": "❌", "skipped": "➖", "other": "❔"}
 MANIFEST_CASE = "the adapter's test manifest"
 FRAGMENT = re.compile(r"<#([^>\s]+)>")
 
 
 def remove(results):
     """A results directory is reused, and the start action uploads whatever is in it."""
-    for name in (CTRF, MARKDOWN):
-        (results / name).unlink(missing_ok=True)
+    (results / CTRF).unlink(missing_ok=True)
 
 
 def one_line(text):
@@ -255,64 +251,18 @@ def ctrf(record, cases):
     }
 
 
-def markdown(record, cases):
-    groups = {}
-    for found in cases:
-        groups.setdefault(tuple(found["suite"]), []).append(found)
-    count = {status: sum(found["status"] == status for found in cases) for status in MARKS}
-    said = ", ".join(
-        f"{count[status]} {word}"
-        for status, word in (("passed", "passed"), ("failed", "failed"), ("skipped", "skipped"), ("other", "undecided"))
-        if count[status]
-    )
-    lines = [
-        f"### Each case of {record.directory.name} on each engine host",
-        "",
-        f"{len(cases)} cases in {len(groups)} {'group' if len(groups) == 1 else 'groups'}: {said}.",
-        "",
-    ]
-    ordered = sorted(groups.items(), key=lambda group: all(found["status"] != "failed" for found in group[1]))
-    for (label, host), held in ordered:
-        failed = sum(found["status"] == "failed" for found in held)
-        counts = f"{len(held)} cases" + (f", {failed} failed" if failed else "")
-        lines += [
-            f"<details{' open' if failed else ''}>",
-            f"<summary>{html.escape(label)}, {html.escape(host)}: {counts}</summary>",
-            "",
-        ]
-        for found in sorted(held, key=lambda one: one["status"] != "failed"):
-            name = found["name"].replace("`", "'")
-            line = f"- {MARKS[found['status']]} `{name}`"
-            message = found.get("message")
-            if message and message != found["name"]:
-                line += f": {message}"
-            comment = found["extra"].get("description")
-            if found["status"] == "failed" and comment:
-                line += f" ({comment})"
-            lines.append(line)
-        lines += ["", "</details>", ""]
-    return "\n".join(lines)
-
-
 def write(record, options):
-    """Writes the case report where a run judged each engine host's report; its Markdown, or None where it wrote none."""
+    """Writes the case report where a run judged each engine host's report; whether it wrote one."""
     cases = Cases(record).collect()
     if not cases:
-        return None
+        return False
     (options.results / CTRF).write_text(json.dumps(ctrf(record, cases), indent=2) + "\n", encoding="utf-8")
-    written = markdown(record, cases)
-    (options.results / MARKDOWN).write_text(written, encoding="utf-8")
-    return written
+    return True
 
 
 def pointer(options):
     """The line of table.md that says where the case report is, for a run that wrote one in CI."""
-    url = build_url()
-    if options.mode != "ci" or url is None:
-        return ""
-    where = linked("this run's summary", url)
-    if where == "this run's summary":
-        where += f" at {url}"
     artifact = os.environ.get("CASCADE_REPORT_ARTIFACT")
-    held = f"; for a tool, `{CTRF}` in the run's artifact `{artifact}`" if artifact else ""
-    return f"\nEach case on each engine host: {where}{held}.\n"
+    if options.mode != "ci" or not artifact:
+        return ""
+    return f"\nEach case on each engine host: `{CTRF}` in the run's artifact `{artifact}`.\n"

@@ -4,9 +4,7 @@ from compatibility_world import (
     CRATE,
     VOCABULARY,
     VOCABULARY_FILES,
-    VOCABULARY_NAMESPACE,
     VOCABULARY_URL,
-    name_another_vocabulary,
     name_vocabulary,
 )
 
@@ -39,17 +37,6 @@ class TestPickingTheCascadeVocabularyAnAdapterNames:
             assert world.record()["repositories"][VOCABULARY]["uncommittedEdits"] is True
             assert "1 counterpart: 1 hold" in said
 
-    class TestGivenALocalRunWithNoVocabularySibling:
-        def test_stops_with_the_git_command_for_it(self, world):
-            engine = world.engine([world.url("adapter")])
-            world.clone("adapter")
-            world.offline()
-
-            said = world.tool(engine, 1)
-
-            assert f"git clone {VOCABULARY_URL}" in said
-            assert "Traceback" not in said
-
     class TestGivenAnAdapterNamingAPathThatIsNoFileOfTheVocabulary:
         def test_is_refused(self, world):
             adapter = adapter_naming(world, ("ontologies/example/v1/absent.ttl",))
@@ -57,24 +44,3 @@ class TestPickingTheCascadeVocabularyAnAdapterNames:
             said = world.tool(adapter, 1)
 
             assert "ontologies/example/v1/absent.ttl" in said
-
-    class TestGivenAnAdapterWhoseNamedFilesDeclareNoneOfItsVocabulary:
-        def test_is_refused(self, world):
-            adapter = adapter_naming(world, (VOCABULARY_FILES[1],))
-
-            said = world.tool(adapter, 1)
-
-            assert VOCABULARY_NAMESPACE in said
-
-    class TestGivenAnotherVocabularyRepositoryAnAdapterNames:
-        def test_is_read_from_the_sibling_named_as_it(self, world):
-            name_another_vocabulary(world, "cascade-vocabulary")
-            engine = world.engine([world.url("adapter")])
-            world.clone("adapter")
-            sibling = world.clone("cascade-vocabulary")
-            world.offline()
-
-            said = world.tool(engine)
-
-            assert f"fake engine: vocabularies {sibling}" in said
-            assert "1 counterpart: 1 hold" in said

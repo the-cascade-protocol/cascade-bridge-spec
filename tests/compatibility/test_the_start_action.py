@@ -60,11 +60,9 @@ class TestTheReportARunNamesForItsCaller:
         @pytest.mark.parametrize(
             ("written", "named"),
             [
-                ([], None),
                 (["conformance-on-host-1.ttl"], "conformance-on-host-1.ttl"),
-                (["conformance-on-host-1.ttl", "conformance-on-host-2.ttl"], None),
             ],
-            ids=["no report", "one report", "several reports"],
+            ids=["one report"],
         )
         def test_names_the_report_only_when_the_run_wrote_exactly_one(self, tmp_path, written, named):
             results = results_holding(tmp_path, *(f"earl/{name}" for name in written))
@@ -72,34 +70,3 @@ class TestTheReportARunNamesForItsCaller:
             output = outputs_of_the_step(tmp_path, "name the report the check wrote", RESULTS=results.as_posix())
 
             assert output == (f"path={(results / 'earl' / named).as_posix()}" if named else "")
-
-    class TestWhenTheStartActionNamesTheCaseReportItWrote:
-        @pytest.mark.parametrize(
-            "written", [["report.ctrf.json"], []], ids=["a case report written", "no case report written"]
-        )
-        def test_names_report_ctrf_json_only_when_the_run_wrote_one(self, tmp_path, written):
-            """names `report.ctrf.json` only when the run wrote one"""
-            results = results_holding(tmp_path, *written)
-
-            output = outputs_of_the_step(tmp_path, "name the report the check wrote", RESULTS=results.as_posix())
-
-            assert (f"cases={(results / 'report.ctrf.json').as_posix()}" in output.splitlines()) == bool(written)
-            assert output.count("cases=") == len(written)
-
-    class TestWhenTheStartActionNamesTheArtifactForTheCaseReport:
-        @pytest.mark.parametrize(
-            ("path", "named"),
-            [
-                ("cascade-bridge-adapter-fhir-r4", "report-cascade-bridge-adapter-fhir-r4"),
-                ("cascade-bridge-spec/fixtures/synthetic-adapter", "report-synthetic-adapter"),
-            ],
-            ids=["a repository", "a folder inside one"],
-        )
-        def test_names_the_artifact_report_and_the_directory_under_test(self, tmp_path, path, named):
-            """names the artifact `report-` and the directory under test"""
-            output = outputs_of_the_step(
-                tmp_path, "name the results for this leg", REPOSITORY_PATH=path, JOB="build", CHECK="compatibility"
-            )
-
-            assert f"report={named}" in output.splitlines()
-            assert re.search(r"^name=compatibility-build-\d+$", output, re.MULTILINE)

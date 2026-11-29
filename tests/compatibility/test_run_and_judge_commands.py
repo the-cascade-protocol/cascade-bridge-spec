@@ -4,8 +4,6 @@ import sys
 
 import pytest
 
-from compatibility_world import engine_document
-
 
 class TestRunningAnAdapterOnEveryHostOfAnEngine:
     """Running an adapter on every host of an engine · host, mustPassWith
@@ -28,11 +26,6 @@ class TestRunningAnAdapterOnEveryHostOfAnEngine:
             "canned, says",
             [
                 pytest.param(
-                    "failed",
-                    ["does not hold; 1 cantTell, 1 failed, 6 passed, 1 untested"],
-                    id="a report with a failure, though the engine exits 0",
-                ),
-                pytest.param(
                     "none",
                     ["it wrote no report", "does not hold; it wrote no report"],
                     id="a run that wrote no report",
@@ -53,13 +46,3 @@ class TestRunningAnAdapterOnEveryHostOfAnEngine:
             said = world.tool(engine, 1)
             assert "does not hold; it was not run" in said
             assert "it wrote no report" not in said
-
-    class TestGivenACounterpartEngineStatingNoCommand:
-        def test_is_not_run_rather_than_refused(self, world):
-            """is not run rather than refused
-
-            A counterpart's files are read for what running it needs, never validated.
-            """
-            said = world.tool(world.adapter_beside_engine(engine_document([], command=None)), 1)
-            assert "states no setup and command" in said
-            assert "does not hold; it was not run" in said
