@@ -20,18 +20,6 @@ ALGORITHMS = {
 }
 LOCAL_DIGEST = SCHEMA.sha256
 
-LOCAL_ADVICE = (
-    "This is the local claim, and it is wrong about the file beside it: the "
-    "file was changed without the crate, or the crate without the file. "
-    "Replace the file from its source or correct the digest, in the same commit."
-)
-
-PUBLISHER_ADVICE = (
-    "A different finding from a wrong sha256: this copy has drifted from the "
-    "source it claims to be byte for byte. Re-fetch from the source, or record "
-    "why the two differ."
-)
-
 
 def digest_of(path, algorithm):
     hasher = ALGORITHMS[algorithm]()
@@ -57,21 +45,8 @@ def mismatches(crate):
         if not path.is_file():
             yield (f"{path.name}: the crate records a {whose} {algorithm} for a file that is not there")
             continue
-        actual = digest_of(path, algorithm)
-        if actual == declared:
-            continue
-        if is_local:
-            yield (
-                f"{path.name}: the crate's {algorithm} is not this file's\n"
-                f"crate      {declared}\n"
-                f"recomputed {actual}\n" + LOCAL_ADVICE
-            )
-        else:
-            yield (
-                f"{path.name}: the publisher's {algorithm} is not this copy's\n"
-                f"publisher  {declared}\n"
-                f"this copy  {actual}\n" + PUBLISHER_ADVICE
-            )
+        if digest_of(path, algorithm) != declared:
+            yield f"{path.name}: the {whose} {algorithm} is not this {'file' if is_local else 'copy'}'s"
 
 
 @requirement(name="Digests")

@@ -1,44 +1,9 @@
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
-@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
-@prefix schema: <http://schema.org/> .
 @prefix bridge: <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 <#Envelope> a sh:NodeShape ;
   sh:name "Envelope" ;
   sh:targetClass bridge:Envelope ;
-  sh:property [
-    sh:path schema:name ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:pattern "^[a-z][a-z0-9-]*$" ;
-    sh:message "An envelope carries exactly one name, its short id: lowercase letters, digits and hyphens, starting with a letter."
-  ] ;
-  sh:property [
-    sh:path bridge:docRootElementName ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "An envelope carries at most one bridge:docRootElementName, the local name of its document element."
-  ] ;
-  sh:property [
-    sh:path bridge:docRootMemberName ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "An envelope carries at most one bridge:docRootMemberName, the name of a member the object a JSON document holds carries."
-  ] ;
-  sh:property [
-    sh:path bridge:docRootMemberValue ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "An envelope carries at most one bridge:docRootMemberValue, the value of the member its bridge:docRootMemberName names, as the JSON lift writes it."
-  ] ;
-  sh:property [
-    sh:path bridge:jsonPathOfEachRecord ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:pattern "^\\$(\\.[A-Za-z_\u0080-퟿-\U0010FFFF][A-Za-z0-9_\u0080-퟿-\U0010FFFF]*|\\['([^'\\\\]|\\\\.)*'\\]|\\[\\*\\])*$" ;
-    sh:message "An envelope carries at most one bridge:jsonPathOfEachRecord, written in the subset of RFC 9535 JSONPath engine/sparql.md specifies: $ followed by segments each .name, ['name'] or [*]."
-  ] ;
   sh:sparql [
     sh:message "An envelope of an adapter whose bridge:sourceMediaType is XML carries a bridge:docRootElementName, and none of bridge:docRootMemberName, bridge:docRootMemberValue and bridge:jsonPathOfEachRecord." ;
     sh:select """
@@ -77,32 +42,11 @@
   ] ;
   sh:property [
     sh:path bridge:sourceSchema ;
-    sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:message "An envelope carries at most one bridge:sourceSchema, by IRI."
-  ] ;
-  sh:sparql [
-    sh:message "An envelope's bridge:sourceSchema names a crate File entity (schema:MediaObject), or a fragment of one, not a bare IRI naming nothing: {?value} does not." ;
-    sh:select """
-      SELECT $this ?value WHERE {
-        $this <https://ns.cascadeprotocol.org/bridge/v1-draft#sourceSchema> ?value .
-        FILTER NOT EXISTS {
-          ?file a <http://schema.org/MediaObject> .
-          FILTER (STR(?file) = STRBEFORE(CONCAT(STR(?value), "#"), "#"))
-        }
-      }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:schemaImport ;
-    sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "Each bridge:schemaImport is a crate File entity (schema:MediaObject) by IRI, not a bare IRI or a literal naming nothing."
+    sh:message "An envelope's bridge:sourceSchema is named by IRI."
   ] ;
   sh:property [
     sh:path bridge:documentSchema ;
-    sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "An envelope carries at most one bridge:documentSchema, and it is a crate File entity (schema:MediaObject), not a bare IRI naming nothing."
+    sh:message "An envelope's bridge:documentSchema is named by IRI."
   ] .

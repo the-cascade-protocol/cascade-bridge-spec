@@ -12,8 +12,7 @@ rocrate-validator validate <adapter> \
   --profile-identifier cascade-bridge-adapter --no-paging --verbose
 ```
 
-Nothing an adapter names is fetched. A media type the profile does not allow is
-a pull request here, not one invented in an adapter.
+Nothing an adapter names is fetched.
 
 In CI this runs from the workflow in
 [`../compatibility.md`](../compatibility.md).

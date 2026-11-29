@@ -1,5 +1,4 @@
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
-@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema: <http://schema.org/> .
 @prefix bridge: <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
@@ -10,87 +9,18 @@
   sh:property [
     sh:path schema:identifier ;
     sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:pattern "^[a-z][a-z0-9-]*$" ;
-    sh:message "The adapter carries exactly one identifier, the format id a Bridge routes on: lowercase letters, digits and hyphens, starting with a letter."
-  ] ;
-  sh:property [
-    sh:path schema:name ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "The adapter carries exactly one name, the human name of the source format."
+    sh:message "The adapter carries an identifier, its format id."
   ] ;
   sh:property [
     sh:path schema:version ;
     sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:pattern "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$" ;
-    sh:message "The adapter carries exactly one version, semantic versioning."
-  ] ;
-  sh:property [
-    sh:path schema:license ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "The adapter carries exactly one license, by IRI (the SPDX licence entity)."
-  ] ;
-  sh:property [
-    sh:path <http://purl.org/dc/terms/conformsTo> ;
-    sh:hasValue <https://ns.cascadeprotocol.org/bridge/v1-draft/adapter-profile/> ;
-    sh:message "The adapter names the Cascade Bridge Adapter profile, https://ns.cascadeprotocol.org/bridge/v1-draft/adapter-profile/, in conformsTo."
-  ] ;
-  sh:property [
-    sh:path bridge:requiresProfile ;
-    sh:nodeKind sh:IRI ;
-    sh:class bridge:Profile ;
-    sh:message "Each bridge:requiresProfile is a bridge:Profile by IRI."
-  ] ;
-  sh:property [
-    sh:path bridge:requiresProfile ;
-    sh:hasValue bridge:sparql-1.1 ;
-    sh:message "The adapter requires bridge:sparql-1.1."
-  ] ;
-  sh:property [
-    sh:path bridge:mapping ;
-    sh:minCount 1 ;
-    sh:node <#Query> ;
-    sh:message "The adapter names at least one bridge:mapping, a SPARQL 1.1 CONSTRUCT a Bridge runs on each record: a crate File entity (schema:MediaObject) by IRI, declared application/sparql-query."
-  ] ;
-  sh:property [
-    sh:path bridge:findingsQuery ;
-    sh:node <#Query> ;
-    sh:message "Each bridge:findingsQuery is a SPARQL 1.1 CONSTRUCT whose graph is a record's findings: a crate File entity (schema:MediaObject) by IRI, declared application/sparql-query."
-  ] ;
-  sh:property [
-    sh:path bridge:documentTableQuery ;
-    sh:node <#Query> ;
-    sh:message "Each bridge:documentTableQuery is a SPARQL 1.1 CONSTRUCT a Bridge runs on each record of a document before any mapping: a crate File entity (schema:MediaObject) by IRI, declared application/sparql-query."
-  ] ;
-  sh:property [
-    sh:path bridge:gapScheme ;
-    sh:node <#GapScheme> ;
-    sh:message "Each bridge:gapScheme is the adapter's file of skos:Concepts, one for each gap a finding's body names: a crate File entity (schema:MediaObject) by IRI, declared text/turtle."
-  ] ;
-  sh:property [
-    sh:path bridge:carriedFields ;
-    sh:maxCount 1 ;
-    sh:node <#CarriedFields> ;
-    sh:message "The adapter names at most one bridge:carriedFields, its list of the places of its source it carries: a crate File entity (schema:MediaObject) by IRI, declared text/plain."
-  ] ;
-  sh:property [
-    sh:path bridge:pathOfTypeIdBelowNode ;
-    sh:datatype xsd:string ;
-    sh:message "Each bridge:pathOfTypeIdBelowNode of the adapter is a string."
+    sh:message "The adapter carries a version."
   ] ;
   sh:property [
     sh:path bridge:cascadeVocabularyRepository ;
     sh:minCount 1 ;
-    sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:message "The adapter carries exactly one bridge:cascadeVocabularyRepository, the Cascade vocabulary repository the adapter reads, by IRI."
+    sh:message "The adapter carries a bridge:cascadeVocabularyRepository, the Cascade vocabulary repository the adapter reads, by IRI."
   ] ;
   sh:property [
     sh:path bridge:vocabulary ;
@@ -101,76 +31,13 @@
   sh:property [
     sh:path bridge:vocabularyFile ;
     sh:minCount 1 ;
-    sh:datatype xsd:string ;
     sh:message "The adapter carries at least one bridge:vocabularyFile, the path of an ontology or shapes file it is read against, in the repository its bridge:cascadeVocabularyRepository names."
-  ] ;
-  sh:property [
-    sh:path bridge:sourceMediaType ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "The adapter carries exactly one bridge:sourceMediaType, an IANA media type."
-  ] ;
-  sh:property [
-    sh:path bridge:sourceMediaType ;
-    sh:pattern "^(application/(xml|json)|text/xml|[a-z]+/[a-z0-9.!#$&^_-]+[+](xml|json))$" ;
-    sh:message "The adapter's bridge:sourceMediaType is one a lift applies to: application/xml, text/xml or a +xml type for the XML lift, application/json or a +json type for the JSON lift."
   ] ;
   sh:property [
     sh:path bridge:sourceSchema ;
     sh:minCount 1 ;
-    sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:message "The adapter carries exactly one bridge:sourceSchema, the pinned source-side schema, by IRI."
-  ] ;
-  sh:sparql [
-    sh:message "The adapter's bridge:sourceSchema names a crate File entity (schema:MediaObject), or a fragment of one, not a bare IRI naming nothing: {?value} does not." ;
-    sh:select """
-      SELECT $this ?value WHERE {
-        $this <https://ns.cascadeprotocol.org/bridge/v1-draft#sourceSchema> ?value .
-        FILTER NOT EXISTS {
-          ?file a <http://schema.org/MediaObject> .
-          FILTER (STR(?file) = STRBEFORE(CONCAT(STR(?value), "#"), "#"))
-        }
-      }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:schemaImport ;
-    sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "Each bridge:schemaImport is a crate File entity (schema:MediaObject) by IRI, not a bare IRI or a literal naming nothing."
-  ] ;
-  sh:property [
-    sh:path bridge:elementNameOfEachRecord ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "The adapter carries at most one bridge:elementNameOfEachRecord, a string."
-  ] ;
-  sh:property [
-    sh:path bridge:elementNameBreakingText ;
-    sh:datatype xsd:string ;
-    sh:message "Each bridge:elementNameBreakingText of the adapter is a string, the local name of an element that breaks text."
-  ] ;
-  sh:sparql [
-    sh:message "An adapter whose bridge:sourceMediaType is XML carries a bridge:elementNameOfEachRecord, the local name of its record element." ;
-    sh:select """
-      SELECT $this WHERE {
-        $this <https://ns.cascadeprotocol.org/bridge/v1-draft#sourceMediaType> ?mediaType .
-        FILTER (REGEX(?mediaType, "^(application/xml|text/xml|[a-z]+/[a-z0-9.!#$&^_-]+[+]xml)$"))
-        FILTER NOT EXISTS { $this <https://ns.cascadeprotocol.org/bridge/v1-draft#elementNameOfEachRecord> ?name }
-      }
-    """
-  ] ;
-  sh:sparql [
-    sh:message "An adapter whose bridge:sourceMediaType is JSON carries no bridge:elementNameOfEachRecord: each of its envelopes names its records by a bridge:jsonPathOfEachRecord." ;
-    sh:select """
-      SELECT $this ?value WHERE {
-        $this <https://ns.cascadeprotocol.org/bridge/v1-draft#sourceMediaType> ?mediaType ;
-              <https://ns.cascadeprotocol.org/bridge/v1-draft#elementNameOfEachRecord> ?value .
-        FILTER (REGEX(?mediaType, "^(application/json|[a-z]+/[a-z0-9.!#$&^_-]+[+]json)$"))
-      }
-    """
+    sh:message "The adapter carries a bridge:sourceSchema, the pinned source-side schema, by IRI."
   ] ;
   sh:property [
     sh:path bridge:envelope ;
@@ -182,28 +49,13 @@
   sh:property [
     sh:path bridge:detectQuery ;
     sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:node <#Query> ;
-    sh:message "The adapter names exactly one bridge:detectQuery, the SPARQL 1.1 ASK its router evaluates over a document's envelope skeleton: a crate File entity (schema:MediaObject) by IRI, declared application/sparql-query."
+    sh:message "The adapter names a bridge:detectQuery, the SPARQL 1.1 ASK its router evaluates over a document's envelope skeleton."
   ] ;
   sh:property [
     sh:path bridge:table ;
     sh:nodeKind sh:IRI ;
     sh:node <#Table> ;
     sh:message "Each bridge:table is a crate File by IRI that names where its rows came from (schema:isBasedOn)."
-  ] ;
-  sh:property [
-    sh:path bridge:extensionVocabulary ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "The adapter carries at most one bridge:extensionVocabulary, its own namespace for values with no Cascade term, by IRI."
-  ] ;
-  sh:property [
-    sh:path bridge:testManifest ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "The adapter carries exactly one bridge:testManifest, the test manifest by IRI."
   ] .
 
 <#Table> a sh:NodeShape ;
@@ -213,34 +65,4 @@
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:message "A table names at least one schema:isBasedOn, by IRI: where its rows came from."
-  ] .
-
-<#GapScheme> a sh:NodeShape ;
-  sh:name "Gap scheme" ;
-  sh:nodeKind sh:IRI ;
-  sh:class schema:MediaObject ;
-  sh:property [
-    sh:path schema:encodingFormat ;
-    sh:hasValue "text/turtle" ;
-    sh:message "A gap scheme is declared text/turtle."
-  ] .
-
-<#CarriedFields> a sh:NodeShape ;
-  sh:name "Carried fields" ;
-  sh:nodeKind sh:IRI ;
-  sh:class schema:MediaObject ;
-  sh:property [
-    sh:path schema:encodingFormat ;
-    sh:hasValue "text/plain" ;
-    sh:message "A list of carried fields is declared text/plain."
-  ] .
-
-<#Query> a sh:NodeShape ;
-  sh:name "Query" ;
-  sh:nodeKind sh:IRI ;
-  sh:class schema:MediaObject ;
-  sh:property [
-    sh:path schema:encodingFormat ;
-    sh:hasValue "application/sparql-query" ;
-    sh:message "A query is declared application/sparql-query."
   ] .

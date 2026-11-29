@@ -23,7 +23,7 @@ elsewhere, or a dataset the adapter references. Nothing else is listed.
 - **A role** is a property of the root entity or an envelope that names the file: `bridge:mapping`, `bridge:findingsQuery`,
   `bridge:documentTableQuery`, `bridge:detectQuery`, `bridge:gapScheme`, `bridge:carriedFields`,
   `bridge:table`, `bridge:sourceSchema`, `bridge:schemaImport`, `bridge:documentSchema`, `bridge:testManifest`. The entry is the file's
-  `@id`, `@type` and `encodingFormat`, and where a table's rows came from; no name, size, digest or licence of an own file.
+  `@id` and, for a table, where its rows came from and `text/turtle`; no name, size, digest or licence of an own file.
 - **A file copied from elsewhere** says where from (`isBasedOn`), its `license`, its `sha256` and the publisher's digest
   where the publisher gave one.
 - **A dataset the adapter references** (`bridge:dataset`) is a `Dataset` with a `contentUrl`, where a Bridge fetches it.
@@ -38,15 +38,12 @@ is in no entry: the manifest's test `example-0001` names it.
 ## Saying which issue tracks a gap
 
 Link the issue or pull request that tracks a gap from the gap with `rdfs:seeAlso`. It is optional, and a gap may carry
-more than one. Each value is an IRI of the form `https://github.com/<owner>/<repo>/issues/<n>` or
-`https://github.com/<owner>/<repo>/pull/<n>`, with nothing after the number, no trailing slash, query or fragment; the shape
-in [`../shapes/gap-scheme.shapes.ttl`](../shapes/gap-scheme.shapes.ttl) refuses any other value. It is not
-`bridge:closedBy`, which names the Cascade term that would let the adapter carry the gap.
+more than one. It is not `bridge:closedBy`, which names the Cascade term that would let the adapter carry the gap.
 
 ## Saying what the adapter carries
 
 An adapter never carries everything in a document. One plain file says what it does carry, named in the crate by
-`bridge:carriedFields`, a `File` declared `text/plain`; FHIR's would be `vocab/fhir-carried.txt`.
+`bridge:carriedFields`, a `File`; FHIR's would be `vocab/fhir-carried.txt`.
 
 **The list.** One line per place, the type first, then the path, as the standard names them:
 
