@@ -40,7 +40,8 @@ caller asks, Turtle or N-Triples, carrying the crate's own:
   that lacks one fails with `bridge:fileMissingFailure`, naming it.
 
 Each is a path as a map keys it, without a fragment. Only the Bridge reads an
-adapter's metadata: describe is how a host learns what to fetch.
+adapter's metadata: describe is how a host learns what a load needs to fetch. A host learns a
+test's files from the test manifest, or from the `bridge:fileMissingFailure` that names a missing one.
 
 ## load
 

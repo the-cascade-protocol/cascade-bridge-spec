@@ -206,68 +206,32 @@
     {
       "@id": "in/example-record.rq",
       "@type": "File",
-      "name": "Mapping",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "2685",
-      "sha256": "ef598a62d52fe1b74524d0c48b32215c3554bdacc48b018817912f64f0cca6c5",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-findings.rq",
       "@type": "File",
-      "name": "Findings query",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "744",
-      "sha256": "64f1982e4fb198f1d427bfa5cb684f09cc744118b1907b495f0fc20842bef1a2",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-severities.rq",
       "@type": "File",
-      "name": "Findings query for a gap's severity",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "1175",
-      "sha256": "da16c1833f2e9fc42a39d55c36882e6f236b76dfaad0fb586fcecffb844588a5",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-detect.rq",
       "@type": "File",
-      "name": "Detect query",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "244",
-      "sha256": "e7d3326c86f790d0fee2d42d692ccab1dc613e56b40598590c5723aeb06f1812",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-table.rq",
       "@type": "File",
-      "name": "Document table query",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "297",
-      "sha256": "3e2d81aeed2d6e00d7689367f64ddc7a7f9d41ccbb1ab70524cea484797bdda2",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-repeated-accession.rq",
       "@type": "File",
-      "name": "Findings query for a repeated accession",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "685",
-      "sha256": "ad1a2ed4935c2f95f68e4397c8a819b893548459fba81900b2d0359db06e772f",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "schema/example-record.xsd",
@@ -287,33 +251,17 @@
     {
       "@id": "schema/example-set.xsd",
       "@type": "File",
-      "name": "Example set XSD, this package's wrapper",
-      "encodingFormat": "application/xml",
-      "contentSize": "397",
-      "sha256": "3c693d6d32386c6f6617e74421307217048be830e9d5aae39c5500817002bae3",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/xml"
     },
     {
       "@id": "vocab/example-gaps.ttl",
       "@type": "File",
-      "name": "Gap scheme",
-      "encodingFormat": "text/turtle",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/turtle"
     },
     {
       "@id": "vocab/example-accounting.ttl",
       "@type": "File",
-      "name": "Source accounting",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2053",
-      "sha256": "2b5d254cb5b25e04ae085995cdf9383fa49434844a43bb87567688fd41bfcbf5",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/turtle"
     },
     {
       "@id": "vocab/example-statuses.ttl",
@@ -332,11 +280,7 @@
     {
       "@id": "fixtures/manifest.ttl",
       "@type": "File",
-      "name": "Test manifest",
-      "encodingFormat": "text/turtle",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/turtle"
     },
     {
       "@id": "fixtures/in/example-0002.xml",

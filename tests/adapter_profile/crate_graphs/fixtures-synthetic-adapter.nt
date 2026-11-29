@@ -62,44 +62,18 @@
 <https://crate.example/fixtures/in/example-0002.xml> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/fixtures/in/example-0002.xml> <https://w3id.org/ro/terms/workflow-run#md5> "a8788709287838a1c7c689737307cdde" .
 <https://crate.example/fixtures/manifest.ttl> <http://schema.org/encodingFormat> "text/turtle" .
-<https://crate.example/fixtures/manifest.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/fixtures/manifest.ttl> <http://schema.org/name> "Test manifest" .
 <https://crate.example/fixtures/manifest.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/in/example-detect.rq> <http://schema.org/contentSize> "244" .
 <https://crate.example/in/example-detect.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
-<https://crate.example/in/example-detect.rq> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/in/example-detect.rq> <http://schema.org/name> "Detect query" .
-<https://crate.example/in/example-detect.rq> <http://schema.org/sha256> "e7d3326c86f790d0fee2d42d692ccab1dc613e56b40598590c5723aeb06f1812" .
 <https://crate.example/in/example-detect.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/in/example-findings.rq> <http://schema.org/contentSize> "744" .
 <https://crate.example/in/example-findings.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
-<https://crate.example/in/example-findings.rq> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/in/example-findings.rq> <http://schema.org/name> "Findings query" .
-<https://crate.example/in/example-findings.rq> <http://schema.org/sha256> "64f1982e4fb198f1d427bfa5cb684f09cc744118b1907b495f0fc20842bef1a2" .
 <https://crate.example/in/example-findings.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/in/example-record.rq> <http://schema.org/contentSize> "2685" .
 <https://crate.example/in/example-record.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
-<https://crate.example/in/example-record.rq> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/in/example-record.rq> <http://schema.org/name> "Mapping" .
-<https://crate.example/in/example-record.rq> <http://schema.org/sha256> "ef598a62d52fe1b74524d0c48b32215c3554bdacc48b018817912f64f0cca6c5" .
 <https://crate.example/in/example-record.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/in/example-repeated-accession.rq> <http://schema.org/contentSize> "685" .
 <https://crate.example/in/example-repeated-accession.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
-<https://crate.example/in/example-repeated-accession.rq> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/in/example-repeated-accession.rq> <http://schema.org/name> "Findings query for a repeated accession" .
-<https://crate.example/in/example-repeated-accession.rq> <http://schema.org/sha256> "ad1a2ed4935c2f95f68e4397c8a819b893548459fba81900b2d0359db06e772f" .
 <https://crate.example/in/example-repeated-accession.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/in/example-severities.rq> <http://schema.org/contentSize> "1175" .
 <https://crate.example/in/example-severities.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
-<https://crate.example/in/example-severities.rq> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/in/example-severities.rq> <http://schema.org/name> "Findings query for a gap's severity" .
-<https://crate.example/in/example-severities.rq> <http://schema.org/sha256> "da16c1833f2e9fc42a39d55c36882e6f236b76dfaad0fb586fcecffb844588a5" .
 <https://crate.example/in/example-severities.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/in/example-table.rq> <http://schema.org/contentSize> "297" .
 <https://crate.example/in/example-table.rq> <http://schema.org/encodingFormat> "application/sparql-query" .
-<https://crate.example/in/example-table.rq> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/in/example-table.rq> <http://schema.org/name> "Document table query" .
-<https://crate.example/in/example-table.rq> <http://schema.org/sha256> "3e2d81aeed2d6e00d7689367f64ddc7a7f9d41ccbb1ab70524cea484797bdda2" .
 <https://crate.example/in/example-table.rq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/ro-crate-metadata.json> <http://purl.org/dc/terms/conformsTo> <https://w3id.org/ro/crate/1.2> .
 <https://crate.example/ro-crate-metadata.json> <http://schema.org/about> <https://crate.example/> .
@@ -112,21 +86,11 @@
 <https://crate.example/schema/example-record.xsd> <http://schema.org/sha256> "36727dcea2e46c67080434f07ff6991265aa3f1210e733f9acb6478f9d1f0a04" .
 <https://crate.example/schema/example-record.xsd> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/schema/example-record.xsd> <https://w3id.org/ro/terms/workflow-run#md5> "0141d49fb6a3fecad34ff942206b4487" .
-<https://crate.example/schema/example-set.xsd> <http://schema.org/contentSize> "397" .
 <https://crate.example/schema/example-set.xsd> <http://schema.org/encodingFormat> "application/xml" .
-<https://crate.example/schema/example-set.xsd> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/schema/example-set.xsd> <http://schema.org/name> "Example set XSD, this package's wrapper" .
-<https://crate.example/schema/example-set.xsd> <http://schema.org/sha256> "3c693d6d32386c6f6617e74421307217048be830e9d5aae39c5500817002bae3" .
 <https://crate.example/schema/example-set.xsd> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://crate.example/vocab/example-accounting.ttl> <http://schema.org/contentSize> "2053" .
 <https://crate.example/vocab/example-accounting.ttl> <http://schema.org/encodingFormat> "text/turtle" .
-<https://crate.example/vocab/example-accounting.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/vocab/example-accounting.ttl> <http://schema.org/name> "Source accounting" .
-<https://crate.example/vocab/example-accounting.ttl> <http://schema.org/sha256> "2b5d254cb5b25e04ae085995cdf9383fa49434844a43bb87567688fd41bfcbf5" .
 <https://crate.example/vocab/example-accounting.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/vocab/example-gaps.ttl> <http://schema.org/encodingFormat> "text/turtle" .
-<https://crate.example/vocab/example-gaps.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/vocab/example-gaps.ttl> <http://schema.org/name> "Gap scheme" .
 <https://crate.example/vocab/example-gaps.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://crate.example/vocab/example-statuses.ttl> <http://schema.org/contentSize> "541" .
 <https://crate.example/vocab/example-statuses.ttl> <http://schema.org/encodingFormat> "text/turtle" .
