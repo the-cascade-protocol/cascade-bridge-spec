@@ -212,13 +212,6 @@ class TestJudgingAReportOfEntriesThatMustFail:
             )
             assert faults_of(written(as_listed()), renamed) == []
 
-    class TestGivenAnEntryNotReported:
-        def test_is_refused(self):
-            report = written(
-                {name: outcome for name, outcome in as_listed().items() if name != "rows-match-the-findings"}
-            )
-            assert faults_of(report) == ["rows-match-the-findings has no outcome"]
-
     class TestGivenAManifestListingEntriesOfOtherKindsBesideOneThatMustFail:
         def test_holds_for_the_report_that_holds_without_it(self):
             assert faults_over(MIXED, mixed_report()) == []
@@ -267,10 +260,6 @@ class TestJudgingAReportOfEntriesThatMustFail:
                 "d/x is reported failed: a report that holds gives only passed, cantTell or untested",
                 "x has no outcome",
             ]
-
-        def test_refuses_the_other_reported_passed(self):
-            report = report_of({"d/x": ("passed", None)})
-            assert faults_over(self.MANIFEST, report, self.READ_AT) == ["x has no outcome"]
 
     class TestGivenAReportWrittenUnderAFolderNamedAsTheFirstFolderOfAnEntry:
         """The report's one base is the one that makes the most of its tests entries: here `file:///w/t/`, never

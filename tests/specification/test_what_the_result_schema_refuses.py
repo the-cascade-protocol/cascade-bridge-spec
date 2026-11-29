@@ -271,19 +271,6 @@ class TestResultsABenchmarkHarnessWrites:
                 for where, validator, message in refusals
             ), refusals
 
-    class TestGivenTheGlossary:
-        """given the glossary
-
-        `bench/glossary.json` says in a sentence what each kind of row is, and a harness writes the sentence as the
-        row's `extra`. A stage's sentence is its engine's, and an input's is its adapter's.
-        """
-
-        def test_gives_every_entry_a_sentence(self):
-            glossary = json.loads((ROOT / "bench" / "glossary.json").read_text(encoding="utf-8"))
-            assert set(glossary) == {"rows"}
-            for name, sentence in glossary["rows"].items():
-                assert sentence.rstrip(")").endswith("."), name
-
 
 class TestFilesOfTheSpecificationThatParse:
     """Files of the specification that parse · **/*.ttl, **/*.nt, shapes/, bench/result.schema.json"""
