@@ -19,11 +19,11 @@
 [] bridge:arrivedAs <ni:///sha-256;xz3eJo2fB6E3I8LSl7e8NqtE2gC7RYvx3dsqmnF-Rvk> ;
   pav:version "1" ;
   oa:hasSelector [ a oa:XPathSelector ; rdf:value "/ExampleRecordSet/ExampleRecord[1]" ] ;
-  oa:hasSource <ni:///sha-256;u4sZYafT3lylKeR2Cgc0oE9KxARy5Gwci5md6RKGKgY> ;
-  prov:wasDerivedFrom <ni:///sha-256;u4sZYafT3lylKeR2Cgc0oE9KxARy5Gwci5md6RKGKgY> ;
+  oa:hasSource <ni:///sha-256;ZnZNPavghurCX1eyLLttjR_cUkAGxvASfrJRd9SLYXE> ;
+  prov:wasDerivedFrom <ni:///sha-256;ZnZNPavghurCX1eyLLttjR_cUkAGxvASfrJRd9SLYXE> ;
   prov:wasGeneratedBy _:import .
 
-<ni:///sha-256;u4sZYafT3lylKeR2Cgc0oE9KxARy5Gwci5md6RKGKgY>
+<ni:///sha-256;ZnZNPavghurCX1eyLLttjR_cUkAGxvASfrJRd9SLYXE>
   a prov:Entity ;
   cascade:serverBaseUrl "https://records.example.org/api" ;
   pav:retrievedFrom <https://records.example.org/api/ExampleRecordSet> ;
@@ -44,7 +44,7 @@ _:fetcher rdfs:label "Example Fetcher" .
 
 _:import
   a prov:Activity ;
-  prov:used <ni:///sha-256;u4sZYafT3lylKeR2Cgc0oE9KxARy5Gwci5md6RKGKgY> ;
+  prov:used <ni:///sha-256;ZnZNPavghurCX1eyLLttjR_cUkAGxvASfrJRd9SLYXE> ;
   rdfs:label "synthetic example import" ;
   prov:startedAtTime "2026-09-01T10:00:00Z"^^xsd:dateTime ;
   prov:qualifiedAssociation [

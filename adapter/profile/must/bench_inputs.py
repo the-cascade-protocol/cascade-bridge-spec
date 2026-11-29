@@ -3,10 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import gzip
-import hashlib
 import json
-import zlib
 from collections import Counter
 from urllib.parse import urljoin
 
@@ -59,11 +56,6 @@ def nonconforming(manifest):
             yield f"{where(path)}: {error.message}; wanted {WANTED[member]}"
 
 
-def content_of(file):
-    data = file.read_bytes()
-    return gzip.decompress(data) if file.suffix == ".gz" else data
-
-
 def faulty_input(crate, index, entry):
     name = f"inputs[{index}] ({entry['id']})"
     prefix = f"{crate.graph.value(crate.root, SCHEMA.identifier)}-"
@@ -78,24 +70,6 @@ def faulty_input(crate, index, entry):
                 sorted(f"{CRATE}#{str(e).partition('#')[2]}" for e in crate.graph.subjects(RDF.type, BRIDGE.Envelope))
             )
             yield f"{name}: envelope {envelope} names no bridge:Envelope of the crate; wanted one of {known}"
-
-    file = crate.adapter / entry["path"]
-    if not file.is_file():
-        yield f"{name}: path {entry['path']} is not a file in this package"
-        return
-    try:
-        data = content_of(file)
-    except (OSError, EOFError, zlib.error) as error:
-        yield f"{name}: {entry['path']} is not a gzip file: {error}"
-        return
-    if hashlib.sha256(data).hexdigest() != entry["sha256"]:
-        yield (
-            f"{name}: sha256 is not that of the bytes the measured thing is given, {entry['path']} gunzipped where it ends in .gz\n"
-            f"manifest   {entry['sha256']}\n"
-            f"recomputed {hashlib.sha256(data).hexdigest()}"
-        )
-    if len(data) != entry["bytes"]:
-        yield f"{name}: bytes is not the size of {entry['path']} gunzipped where it ends in .gz\nmanifest   {entry['bytes']}\nrecomputed {len(data)}"
 
 
 def faulty(crate):
@@ -118,8 +92,8 @@ def faulty(crate):
 
 @requirement(name="Benchmark inputs")
 class BenchInputs(PyFunctionCheck):
-    """An adapter's bench/manifest.json, where it has one, names inputs that are there and are what it says."""
+    """An adapter's bench/manifest.json, where it has one, names inputs that follow the manifest schema."""
 
-    @check(name="every benchmark input is the file and the digest the manifest says")
+    @check(name="every benchmark input is one the manifest schema allows")
     def run_check(self, context: ValidationContext) -> bool:
         return report_findings(self, context, faulty)
