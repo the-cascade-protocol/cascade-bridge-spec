@@ -117,7 +117,7 @@ result does not hold.
 ## `survey`
 
 ```
-survey <adapter directory> <folder> [--envelope <iri>]
+survey <adapter directory> <folder>
 ```
 
 An engine may offer `survey`; the tooling never calls it. It is for an adapter's author, to read which places of a
@@ -126,9 +126,8 @@ folder of real documents the adapter does not carry, most common first.
 It converts nothing: it lifts each file directly in `<folder>`, a subfolder being skipped, and walks each document as
 the count does ([`carried.md`](carried.md#the-count)), then sums the rows over the folder. It runs no mapping, query,
 schema or shapes and needs no vocabulary, so a document that breaks the source schema is read like any other.
-`--envelope` is resolved as `convert`'s is and applies to every file. A file it cannot read is listed with its reason
-and the run goes on: it is empty, it does not parse in the adapter's syntax, no envelope accepts it, it holds no record
-(with `--envelope`, the envelope finds none), or it is a symbolic link. It has no memory or time budget of its own.
+A file it cannot read is listed with its reason and the run goes on: it is empty, it does not parse in the adapter's
+syntax, or it is a symbolic link. It has no memory or time budget of its own.
 
 It prints one row for each place of a node not carried, `?place ?documents ?count ?firstDocument`, to standard output as
 tab-separated values with a header row: `?documents` is how many documents hold the place, `?count` the nodes at that place over all of
@@ -136,6 +135,5 @@ them, and `?firstDocument` the first document that holds it. The rows are ranked
 `?count`, then place; the documents not read follow.
 
 **The exit code is 0 once the adapter was read, whatever was found**, a folder with no document included, and 2, never
-1, where the adapter cannot be read, it names no list of carried fields, or `--envelope` names an envelope it does not
-declare, each refused before any document is read, so an empty folder is refused too; and where the folder cannot be
+1, where the adapter cannot be read or it names no list of carried fields, each refused before any document is read, so an empty folder is refused too; and where the folder cannot be
 read or the arguments are wrong. Standard output carries nothing then.
