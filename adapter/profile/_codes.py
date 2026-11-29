@@ -2,7 +2,7 @@ from rdflib import Graph, URIRef
 from rdflib.namespace import RDF, SH, SKOS
 
 from _json_source import syntax_of
-from _terms import BRIDGE, CASCADE
+from _terms import BRIDGE
 
 KINDS_A_GAP_MAY_NAME = (
     BRIDGE.carriedWithLoss,
@@ -143,14 +143,8 @@ THE_CONSTRAINT_COMPONENTS = ", ".join(f"sh:{name}ConstraintComponent" for name i
 BODIES_OF_AN_OUTPUT_VALIDATION_FINDING = SHACL_CONSTRAINT_COMPONENTS | {BRIDGE.predicateNotDeclared}
 
 
-def accounts_for_its_source(crate):
-    return (crate.root, BRIDGE.sourceAccounting, None) in crate.graph
-
-
 def no_gap_of_the_scheme(crate):
-    admitted = "bridge:schemaRuleUnnamed, bridge:versionNotKept, or cascade:SourcePathNotAccounted"
-    if not accounts_for_its_source(crate):
-        admitted = "bridge:schemaRuleUnnamed, or bridge:versionNotKept, the adapter naming no bridge:sourceAccounting"
+    admitted = "bridge:schemaRuleUnnamed, or bridge:versionNotKept"
     if syntax_of(crate) == "json":
         rule, anchors = (
             "the anchor of a JSON Schema draft-06 validation keyword",
@@ -185,6 +179,5 @@ def gaps_of(crate):
 
 
 def bodies_a_finding_may_carry(crate):
-    census = {CASCADE.SourcePathNotAccounted} if accounts_for_its_source(crate) else set()
     schema = schema_rule_anchors_of(crate) | {BRIDGE.schemaRuleUnnamed, BRIDGE.versionNotKept}
-    return gaps_of(crate) | schema | BODIES_OF_AN_OUTPUT_VALIDATION_FINDING | census
+    return gaps_of(crate) | schema | BODIES_OF_AN_OUTPUT_VALIDATION_FINDING

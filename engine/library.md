@@ -61,13 +61,12 @@ an optional envelope IRI, without converting it: `true` or `false`, the
 
 From a loaded adapter, one whole document as its bytes and its IRI, the facts
 supplied with it as Turtle and their IRI where the caller gives them, an
-optional envelope IRI, and whether the caller asks for the findings and for the
-census, the graph and the findings asked for, each as bytes in the format the
-caller asks, Turtle or N-Triples.
+optional envelope IRI, and whether the caller asks for the findings, the graph and
+the findings asked for, each as bytes in the format the caller asks, Turtle or
+N-Triples.
 
 The graph is every record of the document, emitted as one. The findings are
-the union of every record's, the ones a `bridge:expectedFindings` file is
-compared against, and never change the graph.
+the union of every record's, and never change the graph.
 
 **The result also says whether the adapter accepts the document, as `detected`:
 the answer [**ask**](#ask) gives for it, in the same envelope.** A document the
@@ -76,11 +75,9 @@ adapter does not accept is converted all the same, with `detected` false
 by the document's media type reads `detected` and skips **ask**; **ask** stays
 for choosing among adapters.
 
-**The caller asks for the findings, the census, both or neither, and neither is
-the default.** The census is the findings of each path no accounting entry
-carries ([`sparql.md`](sparql.md#running-an-adapter)); the findings are every
-other finding, those of the schemas and of the vocabulary's files among them.
-A convert asked for neither returns no findings, and does none of the work only
+**The caller asks for the findings, and not asking is the default.** The findings are those of the adapter's queries,
+of the schemas and of the vocabulary's files ([`sparql.md`](sparql.md#running-an-adapter)).
+A convert not asked for them returns no findings, and does none of the work only
 they need.
 
 The document is read in the envelope the caller names, whether or not it
@@ -100,7 +97,7 @@ findings whatever it was asked for, and says so.
 
 From the same maps as load, the EARL report in Turtle that
 [`executing.md`](executing.md) describes, each entry converted asking for the
-findings and the census. It is for conformance only. Its
+findings. It is for conformance only. Its
 `bridge:DatasetCompletionTest` entries are `earl:untested`. On an adapter
 naming a `bridge:vocabularyFile`, given no vocabulary, it fails with
 `bridge:vocabularyFailure`.

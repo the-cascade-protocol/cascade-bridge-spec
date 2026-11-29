@@ -75,11 +75,6 @@
     sh:message "Each bridge:gapScheme is the adapter's file of skos:Concepts, one for each gap a finding's body names: a crate File entity (schema:MediaObject) by IRI, declared text/turtle."
   ] ;
   sh:property [
-    sh:path bridge:sourceAccounting ;
-    sh:node <#SourceAccounting> ;
-    sh:message "Each bridge:sourceAccounting is the adapter's file of bridge:PathEntry, one for every path of its source: a crate File entity (schema:MediaObject) by IRI, declared text/turtle."
-  ] ;
-  sh:property [
     sh:path bridge:carriedFields ;
     sh:maxCount 1 ;
     sh:node <#CarriedFields> ;
@@ -89,12 +84,6 @@
     sh:path bridge:pathOfTypeIdBelowNode ;
     sh:datatype xsd:string ;
     sh:message "Each bridge:pathOfTypeIdBelowNode of the adapter is a string."
-  ] ;
-  sh:property [
-    sh:path bridge:sourceRecordTypesAreIdentifiers ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:boolean ;
-    sh:message "An adapter carries at most one bridge:sourceRecordTypesAreIdentifiers, true where its bridge:inSourceRecordType values are identifiers that need names in words: an xsd:boolean."
   ] ;
   sh:property [
     sh:path bridge:cascadeVocabularyRepository ;
@@ -234,16 +223,6 @@
     sh:path schema:encodingFormat ;
     sh:hasValue "text/turtle" ;
     sh:message "A gap scheme is declared text/turtle."
-  ] .
-
-<#SourceAccounting> a sh:NodeShape ;
-  sh:name "Source accounting" ;
-  sh:nodeKind sh:IRI ;
-  sh:class schema:MediaObject ;
-  sh:property [
-    sh:path schema:encodingFormat ;
-    sh:hasValue "text/turtle" ;
-    sh:message "A source accounting is declared text/turtle."
   ] .
 
 <#CarriedFields> a sh:NodeShape ;

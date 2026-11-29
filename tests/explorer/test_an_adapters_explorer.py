@@ -67,10 +67,7 @@ def the_synthetic_adapter_without_its_accounting(folder, carried=None, tests=Non
     shutil.copytree(SYNTHETIC_JSON_ADAPTER, folder)
     crate_file = folder / "ro-crate-metadata.json"
     crate = json.loads(crate_file.read_text(encoding="utf-8"))
-    for node in crate["@graph"]:
-        node.pop("bridge:sourceAccounting", None)
     write(crate_file, json.dumps(crate, indent=2))
-    (folder / "vocab" / "example-accounting.ttl").unlink()
     with (folder / "vocab" / "example-gaps.ttl").open("a", encoding="utf-8") as gaps:
         gaps.write(f"\n{THE_GAP} {SEE_ALSO} <{THE_ISSUE}> .\n")
     if carried is not None:

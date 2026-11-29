@@ -75,8 +75,7 @@
               "properties": {
                 "document": { "$ref": "#/$defs/document" },
                 "format": { "$ref": "#/$defs/format" },
-                "findings": { "const": true },
-                "census": { "const": true }
+                "findings": { "const": true }
               }
             }
           }

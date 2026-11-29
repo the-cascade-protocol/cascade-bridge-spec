@@ -13,45 +13,9 @@ JUDGE = ROOT / "engine" / "faults-of-a-report.rq"
 MANIFEST = ADAPTER / "fixtures" / "manifest.ttl"
 
 CHECK = URIRef("https://ns.cascadeprotocol.org/bridge/v1-draft#expectedFailedCheck")
-THE_CHECK = "https://ns.cascadeprotocol.org/bridge/v1-draft#conversionWritesWhatTheAccountingCarries"
 THE_FINDINGS_CHECK = "https://ns.cascadeprotocol.org/bridge/v1-draft#findingsAreWhatTheTestNames"
-MUST_FAIL = [
-    "caption-repeat-empty-beside-full",
-    "contained-label-not-written",
-    "contained-label-reported-other-gap",
-    "contained-label-sibling-reported",
-    "contained-record-held-back-whole",
-    "empty-label-beside-last-update",
-    "finding-of-the-other-unit",
-    "held-back-note-beside-label",
-    "label-false-not-written",
-    "label-finding-at-the-unit",
-    "label-finding-by-value-only",
-    "label-not-written",
-    "label-written-as-a-node-of-nothing",
-    "label-written-on-a-pointed-record",
-    "label-written-only-as-empty",
-    "label-zero-not-written",
-    "last-update-not-written",
-    "last-update-of-a-record-no-mapping-reads-reported-as-its-loss",
-    "last-update-reported-at-the-unit-as-the-adapters-gap",
-    "nearer-label-not-written",
-    "null-and-array-no-empty-child",
-    "phone-reported-only-at-the-record",
-    "phone-the-adapter-does-not-report",
-    "record-below-an-element-held-back",
-    "record-holding-it-is-nearer",
-    "related-label-unmapped-value-gap",
-    "remark-of-two-classes-one-held",
-    "respelled-selector-label-unwritten",
-    "selector-outside-the-unit",
-    "selector-selects-no-node",
-    "unmapped-contained-label-unreported",
-]
+MUST_FAIL = []
 MUST_FAIL_BY_THE_FINDINGS = [
-    "a-census-path-the-test-names-and-nothing-draws",
-    "a-census-the-rows-list-without-its-count",
-    "a-census-the-test-does-not-name",
     "rows-lack-the-message-of-a-finding",
     "a-language-tagged-value-the-rows-write-as-a-string",
     "a-language-tagged-value-the-rows-write-with-another-tag",
@@ -79,7 +43,7 @@ MUST_PASS = sorted(ENTRIES - set(MUST_FAIL) - set(MUST_FAIL_BY_THE_FINDINGS))
 
 def as_listed():
     return (
-        {name: ("failed", THE_CHECK) for name in MUST_FAIL}
+        {name: ("failed", THE_FINDINGS_CHECK) for name in MUST_FAIL_BY_THE_FINDINGS}
         | {name: ("failed", THE_FINDINGS_CHECK) for name in MUST_FAIL_BY_THE_FINDINGS}
         | {name: ("passed", None) for name in MUST_PASS}
     )
@@ -125,10 +89,6 @@ SYNTHETIC_ENTRIES = [
     "example-0008",
     "example-0008-names-two-records",
     "example-release-2026-01",
-    "example-0001-with-its-notes-as-rows",
-    "example-0003-with-its-notes-as-rows",
-    "example-0004-with-its-notes-as-rows",
-    "example-0005-with-its-notes-as-rows",
     "example-0001-with-no-notes-file",
 ]
 
@@ -239,29 +199,31 @@ class TestJudgingAReportOfEntriesThatMustFail:
             ids=["no check", "another check"],
         )
         def test_anything_but_the_check_the_manifest_lists_is_refused(self, check):
-            report = written(as_listed() | {"label-not-written": ("failed", check)})
+            report = written(as_listed() | {"rows-say-another-value": ("failed", check)})
             assert faults_of(report) == [
-                "label-not-written is reported failed, but not by conversionWritesWhatTheAccountingCarries"
+                "rows-say-another-value is reported failed, but not by findingsAreWhatTheTestNames"
             ]
 
     class TestGivenAnEntryThatMustPassReportedFailed:
         def test_is_refused(self):
-            report = written(as_listed() | {"label-empty": ("failed", THE_CHECK)})
+            report = written(as_listed() | {"rows-match-the-findings": ("failed", THE_FINDINGS_CHECK)})
             assert faults_of(report) == [
-                "label-empty is reported failed: a report that holds gives only passed, cantTell or untested"
+                "rows-match-the-findings is reported failed: a report that holds gives only passed, cantTell or untested"
             ]
 
     class TestGivenAManifestWhoseEntriesAreNamedAnyWay:
         def test_matches_each_report_to_the_fragment_of_its_entry_never_to_its_name(self):
             renamed = MANIFEST.read_text(encoding="utf-8").replace(
-                'mf:name "label-empty"', 'mf:name "The label is empty"'
+                'mf:name "rows-match-the-findings"', 'mf:name "The label is empty"'
             )
             assert faults_of(written(as_listed()), renamed) == []
 
     class TestGivenAnEntryNotReported:
         def test_is_refused(self):
-            report = written({name: outcome for name, outcome in as_listed().items() if name != "label-empty"})
-            assert faults_of(report) == ["label-empty has no outcome"]
+            report = written(
+                {name: outcome for name, outcome in as_listed().items() if name != "rows-match-the-findings"}
+            )
+            assert faults_of(report) == ["rows-match-the-findings has no outcome"]
 
     class TestGivenAManifestListingEntriesOfOtherKindsBesideOneThatMustFail:
         def test_holds_for_the_report_that_holds_without_it(self):
@@ -284,9 +246,9 @@ class TestJudgingAReportOfEntriesThatMustFail:
             assert faults_over(MANIFEST.read_text(encoding="utf-8"), report, base=self.MANIFEST_READ_AT) == []
 
         def test_refuses_an_entry_that_must_fail_reported_passed(self):
-            report = written_at(self.REPORTED_AT, as_listed() | {"label-not-written": ("passed", None)})
+            report = written_at(self.REPORTED_AT, as_listed() | {"rows-say-another-value": ("passed", None)})
             assert faults_over(MANIFEST.read_text(encoding="utf-8"), report, base=self.MANIFEST_READ_AT) == [
-                "label-not-written is reported passed, not failed"
+                "rows-say-another-value is reported passed, not failed"
             ]
 
     class TestGivenEntriesOneOfWhosePathsUnderTheAdapterEndsTheOther:

@@ -3,7 +3,7 @@ import re
 
 import pytest
 from rocrate_validator import services
-from rocrate_validator.models import Severity, ValidationSettings
+from rocrate_validator.models import ValidationSettings
 
 from adapter_profile_world import FIXTURE, JSON_FIXTURE, ROOT
 
@@ -14,7 +14,6 @@ SYNTHETIC_ADAPTER = FIXTURE
 
 CRATE = "ro-crate-metadata.json"
 MANIFEST = "fixtures/manifest.ttl"
-ACCOUNTING = "vocab/example-accounting.ttl"
 VALIDATED_ONCE = pytest.mark.xdist_group("the committed synthetic adapter, validated once")
 
 
@@ -91,21 +90,6 @@ class TestCheckingAnAdapterPackageAgainstTheProfile:
             )
 
     class TestGivenAPackageAtFault:
-        def test_fails_one_whose_carried_entry_names_no_term_as_a_required_issue(self, package):
-            """fails one whose carried entry names no term, as a required issue"""
-            package.edit(
-                ACCOUNTING,
-                " ;\n  bridge:carriedAs [ bridge:asProperty ex:accession ; bridge:inRecordClass ex:Record ] .",
-                " .",
-            )
-            restate_digest(package, ACCOUNTING)
-
-            result = validated(package.path)
-
-            failed = [issue for issue in result.get_issues() if "names at least one bridge:carriedAs" in issue.message]
-            assert not result.passed()
-            assert {issue.severity for issue in failed} == {Severity.REQUIRED}
-
         def test_fails_one_whose_check_could_not_run_naming_why_and_the_file(self, package):
             """fails one whose check could not run, naming why and the file"""
             package.edit(MANIFEST, "@prefix mf:", "@prefixx mf:")

@@ -210,21 +210,6 @@ For each source record of a document, in document order, a Bridge:
    of its own, and an annotation whose query constructed none is about the
    record itself: its target carries the record's selector and no
    `oa:refinedBy`.
-7. adds, where the caller asks for the census and the adapter names a
-   `bridge:sourceAccounting`, one finding for each distinct path of the record
-   that no `bridge:PathEntry` of that file stands for ([the forms](../adapter/README.md#saying-where-a-place-stands-in-each-form-of-a-path)):
-   the census;
-8. adds, where the caller asks for the findings and the adapter names a
-   `bridge:sourceAccounting`, one finding for
-   each distinct path of the record whose entry (the `bridge:PathEntry` that stands for it) carries a verdict a
-   Bridge reports from and names a gap of a kind that reports;
-9. adds, where the caller asks for the findings, for each `bridge:PathEntry`
-   declaring a `bridge:lookupIn`, one finding
-   for each distinct value the record holds at a path that entry stands for whose key no
-   concept of that file's scheme carries as its `skos:notation`.
-
-A record's findings are the union of what its queries construct and what its
-entries emit. Where both report a gap at one node, both findings stand.
 
 A finding a `bridge:findingsQuery` constructs carries as its `sh:resultSeverity`
 the one the query constructed for it, the `sh:resultSeverity` the gap concept its
@@ -232,53 +217,12 @@ body names declares where the query constructed none, and `sh:Info` where that
 concept declares none, where its body is no concept of the adapter's
 `bridge:gapScheme`, or where it carries no body.
 
-A Bridge reports from an entry whose verdict is `bridge:carriedInPart` or
-`bridge:noHome`, and from no other. A gap of kind `bridge:noPredicate` or
-`bridge:sourceLacksRequired` is true of the path, and the entry naming it
-reports it. A gap of kind `bridge:carriedWithLoss`, `bridge:valueNotMapped`,
-`bridge:schemaRuleUnnamed` or `bridge:idRepeated` is true of what a record holds
-at the path, which a verdict cannot name, and reports nothing. A gap of kind
-`bridge:elementNotCarried` is true of a whole element, not of a path, and reports
-nothing; an entry whose verdict is `bridge:carriedInPart` may not name one. A gap
-an entry names by `bridge:adapterReportsGap` is reported by the adapter's own
-findings queries at each value, and a Bridge reports nothing from it
-([`executing.md`](executing.md)).
-
-A finding an entry reports is addressed as a census finding is, and carries the
-gap as its body, `oa:classifying` as its `oa:motivatedBy`, the path as its
-`sh:value`, and as its `sh:resultSeverity` the `sh:resultSeverity` the gap
-concept declares, `sh:Info` where it declares none.
-
-An entry's `bridge:lookupIn` and `bridge:lookupNamesGap` are read whatever its
-verdict is, and an entry naming a `bridge:namesGap` as well reports from both.
-
-A path's value is the value of an attribute, and the text of an element that has
-no element child. An element with an element child has no value, and a lookup at
-its path reports nothing. In a JSON record, a path's value is what the lift
-writes for a string, a number, `true` or `false`, and an object or an array has
-none.
-
-A value's key is the value under SPARQL's `LCASE`, stripped of leading and
-trailing XML whitespace, and a `skos:notation` is written in that form. Values are
-distinct by spelling, not by key: a key spelled two ways is two findings, each
-carrying its own spelling and counting only the nodes that hold it. A path the
-record does not hold, and a value whose key is empty, report nothing.
-
-A lookup finding is addressed at its value's first occurrence in the record, as a
-census finding is addressed at its path's, and carries the entry's
-`bridge:lookupNamesGap` as its body, `oa:classifying` as its `oa:motivatedBy`,
-the value as the record wrote it as its `sh:value` — never the key, and never the
-path — and as its `sh:resultSeverity` the `sh:resultSeverity` the gap concept
-declares, `sh:Info` where it declares none.
-
 A path is the element and attribute names from the record element down to the
 node, the record element first, separated by `/`, an attribute's last step
 written `@name`, no step carrying a position. A step names a node in no
 namespace by that name, and one in a namespace by `*[local-name()='…' and
 namespace-uri()='…']`, an attribute's after its `@`. The record element itself
-is no path. A path is as the record writes it, the form of the envelope it was read in; which paths are one place an adapter
-says in [its envelopes](../adapter/README.md#saying-where-a-place-stands-in-each-form-of-a-path), which also says which
-entry stands for a path, and a finding's path is never rewritten to its place.
+is no path. A path is as the record writes it, the form of the envelope it was read in.
 
 In a JSON record, a path is the names of the members from the record down to the
 node, each written as a JSON Pointer reference token after a `/`, `~` as `~0`
@@ -287,26 +231,9 @@ no step carries a position. `null` stands at no path, and the record itself is
 no path. The nodes of a JSON record are in document order, an object before
 what it holds.
 
-A census finding is addressed at the path's first occurrence in the record and
-carries `cascade:SourcePathNotAccounted` as its body, the path as its `sh:value`, and
-`sh:Info` as its `sh:resultSeverity`. It is refined under the record's selector
-as any other finding is, onto the element at that occurrence or, for an
-attribute, onto the element the attribute stands on. An attribute of the record
-element is refined no further. In a JSON record, it is refined onto the node at
-that occurrence.
-
-A finding addressed at a path carries `cascade:occurrenceCount`, how many nodes of the
-record stand at that path, an `xsd:integer` of 2 or more, omitted where it is 1.
-A lookup finding carries it in the same form, how many nodes of the record hold
-that value at that path.
-
-A `bridge:sourceAccounting` or `bridge:lookupIn` a crate names and a Bridge
-cannot read is an error, as one that does not parse is. Naming none is the
-silent case.
-
 A gap's kind is the `skos:broader` its concept declares in the adapter's
 `bridge:gapScheme`. One a crate names and a Bridge cannot read or parse is an
-error, as a `bridge:sourceAccounting` is.
+error.
 
 Each annotation a findings query constructs targets a blank node written for
 that one annotation, `[ oa:hasSource bridge:thisRecord ]`; a query says the

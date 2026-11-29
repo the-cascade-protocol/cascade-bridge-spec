@@ -356,31 +356,13 @@ def convert_document(given, loaded, mode):
             if urlsplit(str(base)).username is not None:
                 raise Failure("factsFailure")
     written = {"graph": turtle(*committed(document, "expected"))}
-    if loaded["vocabulary"] and (given.get("findings") or given.get("census")):
-        findings = asked_for(turtle(*committed(document, "findings")), given)
+    if loaded["vocabulary"] and given.get("findings"):
+        findings = turtle(*committed(document, "findings"))
         if mode == "file-iri-in-findings":
             for target in list(findings.subjects(rdflib.URIRef(OA_HAS_SOURCE), None)):
                 findings.set((target, rdflib.URIRef(OA_HAS_SOURCE), rdflib.URIRef(Path(document["path"]).as_uri())))
         written["findings"] = findings
     return {name: graph.serialize(format=FORMATS[given["format"]]) for name, graph in written.items()}
-
-
-def asked_for(findings, given):
-    """The committed findings, less the census or every other finding where the call does not ask for it."""
-    import rdflib
-
-    census = rdflib.URIRef(CASCADE + "SourcePathNotAccounted")
-    for annotation in list(findings.subjects(rdflib.RDF.type, rdflib.URIRef(OA + "Annotation"))):
-        if given.get("census" if (annotation, rdflib.URIRef(OA + "hasBody"), census) in findings else "findings"):
-            continue
-        nodes = [annotation]
-        while nodes:
-            node = nodes.pop()
-            for _, _, held in list(findings.triples((node, None, None))):
-                if isinstance(held, rdflib.BNode):
-                    nodes.append(held)
-            findings.remove((node, None, None))
-    return findings
 
 
 def files_a_manifest_names(manifest, iri):

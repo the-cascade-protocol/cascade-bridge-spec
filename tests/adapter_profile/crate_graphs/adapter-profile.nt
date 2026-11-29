@@ -5,7 +5,6 @@
 <https://crate.example/> <http://schema.org/hasPart> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/adapter/profile/w3c/xml.xsd> .
 <https://crate.example/> <http://schema.org/hasPart> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/bench/manifest.schema.json> .
 <https://crate.example/> <http://schema.org/hasPart> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/bridge.shapes.ttl> .
-<https://crate.example/> <http://schema.org/hasPart> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/concept-map.shapes.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/gap-scheme.shapes.ttl> .
 <https://crate.example/> <http://schema.org/hasPart> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/vocab/bridge.ttl> .
 <https://crate.example/> <http://schema.org/identifier> "https://ns.cascadeprotocol.org/bridge/v1-draft/adapter-profile/" .
@@ -16,7 +15,6 @@
 <https://crate.example/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/dx/prof/Profile> .
 <https://crate.example/> <https://w3id.org/ro/terms/profile#hasResource> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/bench/manifest.schema.json> .
 <https://crate.example/> <https://w3id.org/ro/terms/profile#hasResource> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/bridge.shapes.ttl> .
-<https://crate.example/> <https://w3id.org/ro/terms/profile#hasResource> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/concept-map.shapes.ttl> .
 <https://crate.example/> <https://w3id.org/ro/terms/profile#hasResource> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/gap-scheme.shapes.ttl> .
 <https://crate.example/> <https://w3id.org/ro/terms/profile#hasResource> <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/vocab/bridge.ttl> .
 <https://crate.example/ro-crate-metadata.json> <http://purl.org/dc/terms/conformsTo> <https://w3id.org/ro/crate/1.2> .
@@ -48,12 +46,6 @@
 <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/bridge.shapes.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
 <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/bridge.shapes.ttl> <http://schema.org/name> "Cascade Bridge shapes" .
 <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/bridge.shapes.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
-<https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/concept-map.shapes.ttl> <http://purl.org/dc/terms/conformsTo> <http://www.w3.org/ns/shacl#> .
-<https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/concept-map.shapes.ttl> <http://schema.org/description> "The SHACL shapes a file a bridge:lookupIn names is validated against on its own." .
-<https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/concept-map.shapes.ttl> <http://schema.org/encodingFormat> "text/turtle" .
-<https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/concept-map.shapes.ttl> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/concept-map.shapes.ttl> <http://schema.org/name> "Cascade Bridge concept map shapes" .
-<https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/concept-map.shapes.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
 <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/gap-scheme.shapes.ttl> <http://purl.org/dc/terms/conformsTo> <http://www.w3.org/ns/shacl#> .
 <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/gap-scheme.shapes.ttl> <http://schema.org/description> "The SHACL shapes the file a bridge:gapScheme names is validated against on its own." .
 <https://github.com/the-cascade-protocol/cascade-bridge-spec/blob/main/shapes/gap-scheme.shapes.ttl> <http://schema.org/encodingFormat> "text/turtle" .

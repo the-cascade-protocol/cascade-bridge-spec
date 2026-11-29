@@ -25,7 +25,7 @@ package laid out this way.
 ## Notes, and the file that lists them
 
 Beside its graph, a conversion writes a note, a finding, for each place the source says something the graph cannot: a
-gap of the adapter's scheme, a rule of the source schema the input broke, a path no entry of the accounting names. A
+gap of the adapter's scheme that depends on a value, a rule of the source schema the input broke. A
 test compares notes only when it is about one, and then it names a rows file with one line for each note. A test that
 names none compares none, so a mapping that gains a note changes the rows files of the tests about that note and no
 other ([`manifest.md`](manifest.md) says which tests those are).
@@ -47,7 +47,7 @@ whole document, as a JSON Pointer writes it), at `/label` inside the record (`?a
   cells as the header, so a row whose last cells are empty keeps its tabs.
 - **`?body`** is the IRI in angle brackets, written in full (no prefix, no relative IRI), of the note's body: a gap of the
   adapter's scheme, or one a Bridge writes itself (a rule of the source schema, a `sh:` constraint component,
-  `bridge:predicateNotDeclared`, `cascade:SourcePathNotAccounted`).
+  `bridge:predicateNotDeclared`).
 - **`?record`** is required, in double quotes: the address of the record as the finding writes it, an XPath for an XML
   source and a JSON Pointer for a JSON one. `""` is the pointer of the whole document, and a finding about an XML
   document selects its document element.

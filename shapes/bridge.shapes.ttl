@@ -123,14 +123,9 @@
     sh:message "A test carries exactly one mf:action."
   ] ;
   sh:property [
-    sh:path bridge:testsUnaccountedSourcePath ;
-    sh:datatype xsd:string ;
-    sh:message "A test names each path it tests by bridge:testsUnaccountedSourcePath, an xsd:string."
-  ] ;
-  sh:property [
     sh:path bridge:expectedFailedCheck ;
     sh:maxCount 1 ;
-    sh:in ( bridge:conversionWritesWhatTheAccountingCarries bridge:findingsAreWhatTheTestNames ) ;
+    sh:in ( bridge:findingsAreWhatTheTestNames ) ;
     sh:message "A test carries at most one bridge:expectedFailedCheck, a check a Bridge fails an entry by."
   ] .
 
@@ -525,23 +520,10 @@
     sh:message "The result names at most one bridge:expectedGraph, the expected Turtle, by IRI."
   ] ;
   sh:property [
-    sh:path bridge:expectedFindings ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "The result names at most one bridge:expectedFindings, the Turtle graph of the findings the entry must produce, by IRI."
-  ] ;
-  sh:property [
     sh:path bridge:expectedFindingRows ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:message "The result names at most one bridge:expectedFindingRows, the tab-separated file of the findings the entry must produce, by IRI."
-  ] ;
-  sh:sparql [
-    sh:prefixes <> ;
-    sh:message "The result names at most one of bridge:expectedFindings and bridge:expectedFindingRows: two files of the same findings can disagree." ;
-    sh:select """
-      SELECT $this WHERE { $this bridge:expectedFindings ?turtle ; bridge:expectedFindingRows ?rows . }
-    """
   ] .
 
 <#SourceFinding> a sh:NodeShape ;
@@ -717,322 +699,6 @@
     sh:path oa:refinedBy ;
     sh:maxCount 0 ;
     sh:message "A selector refining a record's selector is refined no further."
-  ] .
-
-<#SubjectOfASourcePath> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE { ?this bridge:sourcePath ?path }
-    """
-  ] ;
-  sh:class bridge:PathEntry ;
-  sh:message "A subject of a bridge:sourcePath is a bridge:PathEntry." .
-
-<#PathEntry> a sh:NodeShape ;
-  sh:targetClass bridge:PathEntry ;
-  sh:property [
-    sh:path bridge:sourcePath ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "An entry carries exactly one bridge:sourcePath, the path it accounts for, a string."
-  ] ;
-  sh:property [
-    sh:path bridge:verdict ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:in ( bridge:carried bridge:carriedInPart bridge:redundantWith bridge:consumed bridge:noHome bridge:ignored ) ;
-    sh:message "An entry carries exactly one bridge:verdict, one of bridge:carried, bridge:carriedInPart, bridge:redundantWith, bridge:consumed, bridge:noHome, bridge:ignored."
-  ] ;
-  sh:property [
-    sh:path bridge:lookupIn ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "An entry carries at most one bridge:lookupIn, the concept map the values at its path are looked up in: a bridge:table of the crate, by IRI."
-  ] ;
-  sh:property [
-    sh:path bridge:lookupNamesGap ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "An entry carries at most one bridge:lookupNamesGap, the gap a value outside its bridge:lookupIn opens: a gap of the adapter's bridge:gapScheme, by IRI."
-  ] .
-
-<#Concern> a sh:NodeShape ;
-  sh:targetSubjectsOf bridge:concern ;
-  sh:property [
-    sh:path bridge:concern ;
-    sh:maxCount 1 ;
-    sh:in ( bridge:concernCodes bridge:concernDates bridge:concernReferences bridge:concernIdentity bridge:concernText ) ;
-    sh:message "A bridge:concern is at most one, one of bridge:concernCodes, bridge:concernDates, bridge:concernReferences, bridge:concernIdentity, bridge:concernText."
-  ] .
-
-<#EntryLookingItsValuesUp> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE {
-        ?this a bridge:PathEntry .
-        { ?this bridge:lookupIn ?map } UNION { ?this bridge:lookupNamesGap ?gap }
-      }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:lookupIn ;
-    sh:minCount 1 ;
-    sh:message "An entry naming a bridge:lookupNamesGap names the bridge:lookupIn that gap is a value outside: a lookup is a concept map and the gap a value the map lacks opens, and neither half stands without the other."
-  ] ;
-  sh:property [
-    sh:path bridge:lookupNamesGap ;
-    sh:minCount 1 ;
-    sh:message "An entry naming a bridge:lookupIn names the bridge:lookupNamesGap a value outside that map opens: a lookup is a concept map and the gap a value the map lacks opens, and neither half stands without the other."
-  ] .
-
-<#EntryReachingNoGraph> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE {
-        ?this a bridge:PathEntry ; bridge:verdict ?verdict .
-        FILTER (?verdict NOT IN (bridge:carried, bridge:carriedInPart))
-      }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:carriedAs ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is not bridge:carried or bridge:carriedInPart names no bridge:carriedAs: its path's value reaches no graph."
-  ] .
-
-<#CarriedAs> a sh:NodeShape ;
-  sh:targetObjectsOf bridge:carriedAs ;
-  sh:property [
-    sh:path bridge:asProperty ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "A bridge:carriedAs names exactly one bridge:asProperty, the Cascade property the path's value becomes, by IRI."
-  ] ;
-  sh:property [
-    sh:path bridge:inRecordClass ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "A bridge:carriedAs names exactly one bridge:inRecordClass, the Cascade class of the record the value is written on, by IRI."
-  ] ;
-  sh:property [
-    sh:path bridge:inSourceRecordType ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "A bridge:carriedAs names at most one bridge:inSourceRecordType, a string: the source's own name for the kind of record the path is read in, a FHIR resource type or a C-CDA templateId's root."
-  ] .
-
-<#CarriedEntry> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE { ?this a bridge:PathEntry ; bridge:verdict bridge:carried }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:namesGap ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:carried names no bridge:namesGap."
-  ] ;
-  sh:property [
-    sh:path bridge:sameFactAs ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:carried names no bridge:sameFactAs."
-  ] ;
-  sh:property [
-    sh:path bridge:because ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:carried gives no bridge:because."
-  ] .
-
-<#CarriedInPartEntry> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE { ?this a bridge:PathEntry ; bridge:verdict bridge:carriedInPart }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:namesGap ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:message "An entry whose verdict is bridge:carriedInPart names exactly one bridge:namesGap, the gap the loss opens."
-  ] ;
-  sh:property [
-    sh:path bridge:sameFactAs ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:carriedInPart names no bridge:sameFactAs."
-  ] ;
-  sh:property [
-    sh:path bridge:because ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:carriedInPart gives no bridge:because."
-  ] .
-
-<#RedundantWithEntry> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE { ?this a bridge:PathEntry ; bridge:verdict bridge:redundantWith }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:sameFactAs ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:message "An entry whose verdict is bridge:redundantWith names exactly one bridge:sameFactAs, the place that carries the fact instead."
-  ] ;
-  sh:property [
-    sh:path bridge:namesGap ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:redundantWith names no bridge:namesGap."
-  ] ;
-  sh:property [
-    sh:path bridge:because ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:redundantWith gives no bridge:because."
-  ] .
-
-<#ConsumedEntry> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE { ?this a bridge:PathEntry ; bridge:verdict bridge:consumed }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:namesGap ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:consumed names no bridge:namesGap."
-  ] ;
-  sh:property [
-    sh:path bridge:sameFactAs ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:consumed names no bridge:sameFactAs."
-  ] ;
-  sh:property [
-    sh:path bridge:because ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:consumed gives no bridge:because."
-  ] .
-
-<#NoHomeEntry> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE { ?this a bridge:PathEntry ; bridge:verdict bridge:noHome }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:namesGap ;
-    sh:maxCount 1 ;
-    sh:message "An entry whose verdict is bridge:noHome names at most one bridge:namesGap, the gap the missing predicate opens."
-  ] ;
-  sh:property [
-    sh:path bridge:sameFactAs ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:noHome names no bridge:sameFactAs."
-  ] ;
-  sh:property [
-    sh:path bridge:because ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:noHome gives no bridge:because."
-  ] .
-
-<#NoHomeEntryABridgeReports> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE {
-        ?this a bridge:PathEntry ; bridge:verdict bridge:noHome .
-        FILTER NOT EXISTS { ?this bridge:adapterReportsGap ?gap }
-      }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:namesGap ;
-    sh:minCount 1 ;
-    sh:message "An entry whose verdict is bridge:noHome names the bridge:namesGap the missing predicate opens, which a Bridge reports, or else each bridge:adapterReportsGap its adapter's findings queries report."
-  ] .
-
-<#NoHomeEntryItsAdapterReports> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE {
-        ?this a bridge:PathEntry ; bridge:verdict bridge:noHome ; bridge:adapterReportsGap ?gap .
-      }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:namesGap ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:noHome and that names a bridge:adapterReportsGap names no bridge:namesGap: a Bridge reports a bridge:namesGap wherever the path occurs, and the adapter reports this path's gap itself."
-  ] .
-
-<#EntryNamingAGapItsAdapterReports> a sh:NodeShape ;
-  sh:targetSubjectsOf bridge:adapterReportsGap ;
-  sh:property [
-    sh:path bridge:adapterReportsGap ;
-    sh:nodeKind sh:IRI ;
-    sh:message "A bridge:adapterReportsGap is a gap of the adapter's bridge:gapScheme, by IRI."
-  ] .
-
-<#EntryWhoseVerdictOpensNoGap> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE {
-        ?this a bridge:PathEntry ; bridge:verdict ?verdict .
-        FILTER (?verdict NOT IN (bridge:noHome, bridge:carriedInPart))
-      }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:adapterReportsGap ;
-    sh:maxCount 0 ;
-    sh:message "An entry naming a bridge:adapterReportsGap is bridge:noHome or bridge:carriedInPart: only a path that some record does not carry has a gap to report."
-  ] .
-
-<#IgnoredEntry> a sh:NodeShape ;
-  sh:target [
-    a sh:SPARQLTarget ;
-    sh:prefixes <> ;
-    sh:select """
-      SELECT ?this WHERE { ?this a bridge:PathEntry ; bridge:verdict bridge:ignored }
-    """
-  ] ;
-  sh:property [
-    sh:path bridge:because ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:message "An entry whose verdict is bridge:ignored gives exactly one bridge:because, why the path is deliberately not carried."
-  ] ;
-  sh:property [
-    sh:path bridge:namesGap ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:ignored names no bridge:namesGap."
-  ] ;
-  sh:property [
-    sh:path bridge:sameFactAs ;
-    sh:maxCount 0 ;
-    sh:message "An entry whose verdict is bridge:ignored names no bridge:sameFactAs."
   ] .
 
 <#DatasetResult> a sh:NodeShape ;
@@ -1258,12 +924,6 @@
     sh:datatype xsd:boolean ;
     sh:message "A convert call asks for the findings at most once, by an xsd:boolean."
   ] ;
-  sh:property [
-    sh:path bridge:asksForCensus ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:boolean ;
-    sh:message "A convert call asks for the census at most once, by an xsd:boolean."
-  ] ;
   sh:xone (
     [ sh:path bridge:expectedGraph ; sh:minCount 1 ]
     [ sh:path bridge:failure ; sh:minCount 1 ]
@@ -1278,12 +938,11 @@
   ] ;
   sh:sparql [
     sh:prefixes <> ;
-    sh:message "A convert call naming a bridge:expectedFindings asks for the findings, the census or both: asked for neither, it returns none." ;
+    sh:message "A convert call naming a bridge:expectedFindings asks for the findings: asked not to, it returns none." ;
     sh:select """
       SELECT $this ?value WHERE {
         $this bridge:expectedFindings ?value .
         FILTER NOT EXISTS { $this bridge:asksForFindings true }
-        FILTER NOT EXISTS { $this bridge:asksForCensus true }
       }
     """
   ] .

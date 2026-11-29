@@ -180,12 +180,6 @@ bridge:gapScheme a owl:ObjectProperty ;
   rdfs:domain bridge:Adapter ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:sourceAccounting a owl:ObjectProperty ;
-  rdfs:label "source accounting"@en ;
-  rdfs:comment "The adapter's file of bridge:PathEntry, one for every path of its source."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
 bridge:carriedFields a owl:ObjectProperty ;
   rdfs:label "carried fields"@en ;
   rdfs:comment "The adapter's plain-text list of the places of its source it carries, one per line; a place it does not list it does not carry."@en ;
@@ -197,134 +191,6 @@ bridge:pathOfTypeIdBelowNode a owl:DatatypeProperty ;
   rdfs:comment "Where a node states what it is, written as a line of the list of carried fields: a type, or * for any, then the path to the member stating it (*/resourceType, Extension/url, */templateId/@root). An adapter may give more than one. The list may then name an id on a Name = id line."@en ;
   rdfs:domain bridge:Adapter ;
   rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:sourceRecordTypesAreIdentifiers a owl:DatatypeProperty ;
-  rdfs:label "source record types are identifiers"@en ;
-  rdfs:comment "True where the adapter's values of bridge:inSourceRecordType are identifiers that need names in words, as a C-CDA templateId root does; absent or false where they are already names."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:range xsd:boolean ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:PathEntry a owl:Class ;
-  rdfs:label "Path entry"@en ;
-  rdfs:comment "One path of the source, and what the adapter does with it."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:sourcePath a owl:DatatypeProperty ;
-  rdfs:label "source path"@en ;
-  rdfs:domain bridge:PathEntry ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:verdict a owl:ObjectProperty ;
-  rdfs:label "verdict"@en ;
-  rdfs:domain bridge:PathEntry ;
-  rdfs:range skos:Concept ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:namesGap a owl:ObjectProperty ;
-  rdfs:label "names gap"@en ;
-  rdfs:comment "The gap of the adapter's bridge:gapScheme the entry opens."@en ;
-  rdfs:domain bridge:PathEntry ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:lookupIn a owl:ObjectProperty ;
-  rdfs:label "lookup in"@en ;
-  rdfs:comment "The bridge:table the values at the entry's path are looked up in, by the key each value folds to."@en ;
-  rdfs:domain bridge:PathEntry ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:lookupNamesGap a owl:ObjectProperty ;
-  rdfs:label "lookup names gap"@en ;
-  rdfs:comment "The gap of the adapter's bridge:gapScheme a value outside the entry's bridge:lookupIn opens."@en ;
-  rdfs:domain bridge:PathEntry ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:adapterReportsGap a owl:ObjectProperty ;
-  rdfs:label "adapter reports gap"@en ;
-  rdfs:comment "A gap of the adapter's bridge:gapScheme that its own findings queries report at each occurrence of the entry's path no record carries: a Bridge reports nothing from it, and fails a test entry whose input holds the path where no finding of it is."@en ;
-  rdfs:domain bridge:PathEntry ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:sameFactAs a owl:DatatypeProperty ;
-  rdfs:label "same fact as"@en ;
-  rdfs:comment "The place that carries the fact instead, read in the form of the entry's path."@en ;
-  rdfs:domain bridge:PathEntry ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:because a owl:DatatypeProperty ;
-  rdfs:label "because"@en ;
-  rdfs:comment "Why a path is deliberately not carried."@en ;
-  rdfs:domain bridge:PathEntry ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:carriedAs a owl:ObjectProperty ;
-  rdfs:label "carried as"@en ;
-  rdfs:comment "A Cascade property the value at the entry's path becomes, on one class of record; a path that becomes several, by its record or by its code system, names one for each."@en ;
-  rdfs:domain bridge:PathEntry ;
-  rdfs:range bridge:CarriedAs ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:CarriedAs a owl:Class ;
-  rdfs:label "Carried as"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:asProperty a owl:ObjectProperty ;
-  rdfs:label "as property"@en ;
-  rdfs:comment "The property the value is written as: of the record, or of the node of it the value lands on."@en ;
-  rdfs:domain bridge:CarriedAs ;
-  rdfs:range rdf:Property ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:inRecordClass a owl:ObjectProperty ;
-  rdfs:label "in record class"@en ;
-  rdfs:comment "The class of the record the value is written on, also where bridge:asProperty is a property of a node the record reaches."@en ;
-  rdfs:domain bridge:CarriedAs ;
-  rdfs:range owl:Class ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:inSourceRecordType a owl:DatatypeProperty ;
-  rdfs:label "in source record type"@en ;
-  rdfs:comment "The source's own name for the kind of record the path is read in: a FHIR resource type, or the root of a C-CDA templateId."@en ;
-  rdfs:domain bridge:CarriedAs ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:verdicts a skos:ConceptScheme ;
-  skos:prefLabel "What an adapter does with a path"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:carried a skos:Concept ;
-  skos:prefLabel "the path reaches the graph whole"@en ;
-  skos:inScheme bridge:verdicts ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:carriedInPart a skos:Concept ;
-  skos:prefLabel "the path reaches the graph, but not wholly"@en ;
-  skos:inScheme bridge:verdicts ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:redundantWith a skos:Concept ;
-  skos:prefLabel "another path already carries the same fact"@en ;
-  skos:inScheme bridge:verdicts ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:consumed a skos:Concept ;
-  skos:prefLabel "read while the graph is built, and not carried"@en ;
-  skos:inScheme bridge:verdicts ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:noHome a skos:Concept ;
-  skos:prefLabel "no Cascade predicate carries it"@en ;
-  skos:inScheme bridge:verdicts ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:ignored a skos:Concept ;
-  skos:prefLabel "deliberately not carried"@en ;
-  skos:inScheme bridge:verdicts ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:closedBy a owl:ObjectProperty ;
@@ -385,40 +251,6 @@ bridge:addressNotOneNode a skos:Concept ;
 bridge:versionNotKept a skos:Concept ;
   skos:prefLabel "a version of a record the Bridge dropped, its source record's graph holding another version of that record it kept"@en ;
   skos:inScheme bridge:gapKinds ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:concern a owl:ObjectProperty ;
-  rdfs:label "concern"@en ;
-  rdfs:range skos:Concept ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:concerns a skos:ConceptScheme ;
-  skos:prefLabel "What an entry, a gap or a test case is about"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:concernCodes a skos:Concept ;
-  skos:prefLabel "codes and the code systems they come from"@en ;
-  skos:inScheme bridge:concerns ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:concernDates a skos:Concept ;
-  skos:prefLabel "dates and times"@en ;
-  skos:inScheme bridge:concerns ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:concernReferences a skos:Concept ;
-  skos:prefLabel "references from one record to another"@en ;
-  skos:inScheme bridge:concerns ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:concernIdentity a skos:Concept ;
-  skos:prefLabel "who the patient is"@en ;
-  skos:inScheme bridge:concerns ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:concernText a skos:Concept ;
-  skos:prefLabel "free text"@en ;
-  skos:inScheme bridge:concerns ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:testManifest a owl:ObjectProperty ;
@@ -568,7 +400,7 @@ dct:conformsTo a rdf:Property ;
 bridge:IsomorphicConversionTest a owl:Class ;
   rdfs:subClassOf mf:ManifestEntry ;
   rdfs:label "Isomorphic conversion test"@en ;
-  rdfs:comment "Convert bridge:input, supplied with the facts bridge:facts names where the action names them. Naming bridge:expectedGraph, the produced graph must be isomorphic to it (blank nodes relabelled, IRIs and literals exact) after every triple whose subject is the prov:agent of a prov:qualifiedAssociation that has a prov:hadPlan, the Bridge's release, is removed from both sides; naming none, none is compared. The produced findings are held to what the result names. Naming bridge:expectedFindingRows, they must be, as a multiset, the rows of that file: a row is a finding's body, its record's address, the address inside the record where it has one, its sh:value as the term it is, and its cascade:occurrenceCount where it is not 1. Naming bridge:expectedFindings, they must be isomorphic to it in the same way as the graph. Naming neither, none is compared. Two addresses of one kind, oa:XPathSelector or an oa:FragmentSelector conforming to JSON Pointer, are equal when they select the same one node: a record's address evaluated against bridge:input, the address inside it against the record the first selects, read as a document of its own. An address selecting no node, or more than one, fails the entry. A finding produced twice counts twice. A finding a row cannot say fails an entry naming rows: one with a predicate other than rdf:type, oa:hasTarget, oa:hasBody, oa:motivatedBy, sh:resultSeverity, sh:value, cascade:occurrenceCount, sh:resultPath and sh:focusNode, one at a severity other than the one its body declares, one with more than one body, address, value or count. Whatever the result names, the entry fails when the conversion writes cascade:SourcePathNotAccounted at a path the test does not name by bridge:testsUnaccountedSourcePath, and when the test names a path at which it writes none. Naming no findings file, it also fails when the conversion writes a finding of a broken source schema rule, a finding of the produced graph at sh:Violation, bridge:predicateNotDeclared or bridge:addressNotOneNode: a test whose input breaks one of these on purpose names the findings that say so."@en ;
+  rdfs:comment "Convert bridge:input, supplied with the facts bridge:facts names where the action names them. Naming bridge:expectedGraph, the produced graph must be isomorphic to it (blank nodes relabelled, IRIs and literals exact) after every triple whose subject is the prov:agent of a prov:qualifiedAssociation that has a prov:hadPlan, the Bridge's release, is removed from both sides; naming none, none is compared. The produced findings are held to what the result names. Naming bridge:expectedFindingRows, they must be, as a multiset, the rows of that file: a row is a finding's body, its record's address, the address inside the record where it has one, its sh:value as the term it is, and its cascade:occurrenceCount where it is not 1. Naming no rows file, none is compared. Two addresses of one kind, oa:XPathSelector or an oa:FragmentSelector conforming to JSON Pointer, are equal when they select the same one node: a record's address evaluated against bridge:input, the address inside it against the record the first selects, read as a document of its own. An address selecting no node, or more than one, fails the entry. A finding produced twice counts twice. A finding a row cannot say fails an entry naming a rows file: one with a predicate other than rdf:type, oa:hasTarget, oa:hasBody, oa:motivatedBy, sh:resultSeverity, sh:value, cascade:occurrenceCount, sh:resultPath and sh:focusNode, one at a severity other than the one its body declares, one with more than one body, address, value or count. Naming no rows file, the entry also fails when the conversion writes a finding of a broken source schema rule, a finding of the produced graph at sh:Violation, bridge:predicateNotDeclared or bridge:addressNotOneNode: a test whose input breaks one of these on purpose names the findings that say so."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:InputOnlyTest a owl:Class ;
@@ -623,10 +455,6 @@ bridge:IdentityRelationTest a owl:Class ;
   rdfs:subClassOf mf:ManifestEntry ;
   rdfs:label "Identity relation test"@en ;
   rdfs:comment "Convert each bridge:conversion of the action on its own: its bridge:input, in its bridge:envelope, supplied with the facts its bridge:facts names. Each conversion names one record: the record of the version whose arrival's oa:hasSelector has the conversion's bridge:selector as its rdf:value or, where the conversion carries none, the one record of its graph a version arrived for. Where the result's bridge:sameRecord is true the two records' names must be equal, and where it is false they must differ. A conversion naming no record, or more than one, fails the entry."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:conversionWritesWhatTheAccountingCarries a earl:TestRequirement ;
-  rdfs:label "the conversion writes what the accounting carries"@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:findingsAreWhatTheTestNames a earl:TestRequirement ;
@@ -701,17 +529,12 @@ bridge:expectedGraph a owl:ObjectProperty ;
 
 bridge:expectedFindings a owl:ObjectProperty ;
   rdfs:label "expected findings"@en ;
+  rdfs:comment "The Turtle graph of the findings a convert call of a library test must return."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:expectedFindingRows a owl:ObjectProperty ;
   rdfs:label "expected finding rows"@en ;
   rdfs:comment "A tab-separated file of the findings a conversion of the test's input must write, one line each; adapter/fixtures/README.md says how it is written."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:testsUnaccountedSourcePath a owl:DatatypeProperty ;
-  rdfs:label "tests unaccounted source path"@en ;
-  rdfs:comment "Written as the record writes it, as the finding's sh:value does."@en ;
-  rdfs:range xsd:string ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:recordsProcessedCount a owl:DatatypeProperty ;
@@ -850,11 +673,6 @@ bridge:graphFormat a owl:DatatypeProperty ;
 
 bridge:asksForFindings a owl:DatatypeProperty ;
   rdfs:label "asks for findings"@en ;
-  rdfs:range xsd:boolean ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:asksForCensus a owl:DatatypeProperty ;
-  rdfs:label "asks for census"@en ;
   rdfs:range xsd:boolean ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 

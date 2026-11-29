@@ -14,9 +14,8 @@ DISCOVERED = (
 )
 
 CHECKS = {
-    "profile/must/adapter.ttl": 40,
+    "profile/must/adapter.ttl": 36,
     "profile/must/bench_inputs.py": 1,
-    "profile/must/carried_as.py": 1,
     "profile/must/declared_terms.py": 1,
     "profile/must/digests.py": 1,
     "profile/must/envelope.ttl": 12,
@@ -25,14 +24,10 @@ CHECKS = {
     "profile/must/facts.py": 1,
     "profile/must/gap_scheme.py": 1,
     "profile/must/inputs.py": 1,
-    "profile/must/lookups.py": 1,
     "profile/must/media_types.ttl": 2,
     "profile/must/queries.py": 1,
-    "profile/must/record_type_names.py": 1,
     "profile/must/schema_imports.py": 1,
     "profile/must/shapes.py": 1,
-    "profile/must/source_accounting.py": 1,
-    "profile/must/unaccounted_paths.py": 1,
 }
 
 A_CONCEPT_MAPS_SHAPES = """@prefix sh:   <http://www.w3.org/ns/shacl#> .

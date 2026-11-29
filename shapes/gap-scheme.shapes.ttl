@@ -15,12 +15,6 @@
     sh:message "A gap declares at most one sh:resultSeverity, one of sh:Info, sh:Warning, sh:Violation."
   ] ;
   sh:property [
-    sh:path bridge:concern ;
-    sh:maxCount 1 ;
-    sh:in ( bridge:concernCodes bridge:concernDates bridge:concernReferences bridge:concernIdentity bridge:concernText ) ;
-    sh:message "A bridge:concern is at most one, one of bridge:concernCodes, bridge:concernDates, bridge:concernReferences, bridge:concernIdentity, bridge:concernText."
-  ] ;
-  sh:property [
     sh:path rdfs:seeAlso ;
     sh:nodeKind sh:IRI ;
     sh:pattern "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(issues|pull)/[1-9][0-9]*$" ;

@@ -24,7 +24,7 @@
 
 <#json-0001> a bridge:IsomorphicConversionTest ;
   mf:name "json-0001" ;
-  rdfs:comment "Each item of a set's records member is a record, selected by a JSON Pointer from the document's value. A note is reported by the findings query and by its entry, each refined to the note by a pointer relative to the record." ;
+  rdfs:comment "Each item of a set's records member is a record, selected by a JSON Pointer from the document's value. A note is reported by the findings query, refined to the note by a pointer relative to the record." ;
   mf:action [
     bridge:input <in/json-0001.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
@@ -32,7 +32,7 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0001.ttl> ;
-    bridge:expectedFindings <findings/json-0001.ttl>
+    bridge:expectedFindingRows <findings/json-0001.tsv>
   ] .
 
 <#json-0002> a bridge:IsomorphicConversionTest ;
@@ -45,7 +45,7 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0002.ttl> ;
-    bridge:expectedFindings <findings/json-0002.ttl>
+    bridge:expectedFindingRows <findings/json-0002.tsv>
   ] .
 
 <#json-0003> a bridge:IsomorphicConversionTest ;
@@ -58,13 +58,12 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0003.ttl> ;
-    bridge:expectedFindings <findings/json-0003.ttl>
+    bridge:expectedFindingRows <findings/json-0003.tsv>
   ] .
 
 <#json-0004> a bridge:IsomorphicConversionTest ;
   mf:name "json-0004" ;
-  rdfs:comment "A record carrying members the accounting names nowhere, one of them an array of objects: an array's items stand at its path, so the census finding for it and for a member of its items is addressed at the first item and counts the items. A status the concept map lacks, written twice in an array, is one lookup finding at its first occurrence." ;
-  bridge:testsUnaccountedSourcePath "/novelty" , "/extension" , "/extension/url" ;
+  rdfs:comment "A record carrying members the mapping writes nothing from, one of them an array of objects: no note is written for them, and the test names none." ;
   mf:action [
     bridge:input <in/json-0004.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
@@ -72,13 +71,12 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0004.ttl> ;
-    bridge:expectedFindings <findings/json-0004.ttl>
+    bridge:expectedFindingRows <findings/json-0004.tsv>
   ] .
 
 <#json-0005> a bridge:IsomorphicConversionTest ;
   mf:name "json-0005" ;
-  rdfs:comment "The input of json-0001 read in the record envelope, which admits it too: the whole document is then one record, the mapping finds no accession on it, the source schema reports the missing member, and the census reports every path below records. convert given --envelope naming each envelope in turn writes the findings of json-0001 and of this entry." ;
-  bridge:testsUnaccountedSourcePath "/records" , "/records/accession" , "/records/version" , "/records/label" , "/records/note" ;
+  rdfs:comment "The input of json-0001 read in the record envelope, which admits it too: the whole document is then one record, the mapping finds no accession on it, and the source schema reports the missing member. convert given --envelope naming each envelope in turn writes the findings of json-0001 and of this entry." ;
   mf:action [
     bridge:input <in/json-0001.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
@@ -86,7 +84,7 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0005.ttl> ;
-    bridge:expectedFindings <findings/json-0005.ttl>
+    bridge:expectedFindingRows <findings/json-0005.tsv>
   ] .
 
 <#json-0006> a bridge:IsomorphicConversionTest ;
@@ -99,7 +97,7 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0006.ttl> ;
-    bridge:expectedFindings <findings/json-0006.ttl>
+    bridge:expectedFindingRows <findings/json-0006.tsv>
   ] .
 
 <#json-0007> a bridge:IsomorphicConversionTest ;
@@ -112,7 +110,7 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0007.ttl> ;
-    bridge:expectedFindings <findings/json-0007.ttl>
+    bridge:expectedFindingRows <findings/json-0007.tsv>
   ] .
 
 <#json-0008> a bridge:IsomorphicConversionTest ;
@@ -125,7 +123,7 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0008.ttl> ;
-    bridge:expectedFindings <findings/json-0008.ttl>
+    bridge:expectedFindingRows <findings/json-0008.tsv>
   ] .
 
 <#json-0009> a bridge:IsomorphicConversionTest ;
@@ -138,13 +136,12 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0009.ttl> ;
-    bridge:expectedFindings <findings/json-0009.ttl>
+    bridge:expectedFindingRows <findings/json-0009.tsv>
   ] .
 
 <#json-0010> a bridge:IsomorphicConversionTest ;
   mf:name "json-0010" ;
-  rdfs:comment "A bundle's entries each hold a record in their resource member, the bundle envelope's content, and a record held inside it. The nearest entry stands for a path. The entry for the place stands under /resource and /resource/contained: a source is accounted and a status the concept map lacks is found at /resource/status. The entry for the contained form of no content prefix, /contained/note, stands for /resource/contained/note over the entry for the place, so that note is reported with the gap of the held record's. An entry written at a path stands over both: /resource/note and /resource/contained/status are not reported and not looked up. A member no entry names is a census finding at each." ;
-  bridge:testsUnaccountedSourcePath "/resource/novelty" , "/resource/contained/novelty" ;
+  rdfs:comment "A bundle whose entries each hold a record in their resource member, the bundle envelope's content, and a record held inside it." ;
   mf:action [
     bridge:input <in/json-0010.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-bundle> ;
@@ -152,13 +149,12 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0010.ttl> ;
-    bridge:expectedFindings <findings/json-0010.ttl>
+    bridge:expectedFindingRows <findings/json-0010.tsv>
   ] .
 
 <#json-0011> a bridge:IsomorphicConversionTest ;
   mf:name "json-0011" ;
-  rdfs:comment "The record envelope's two forms, read as json-0010 reads the bundle's: the entry for a place stands at /, the entries written at /contained/note and /contained/status stand at /contained over it, a note is reported with the held record's gap and a status looked up there, and a member no entry names is a census finding in both." ;
-  bridge:testsUnaccountedSourcePath "/novelty" , "/contained/novelty" ;
+  rdfs:comment "The record envelope reading a record that holds another record in its contained member." ;
   mf:action [
     bridge:input <in/json-0011.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
@@ -166,7 +162,7 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/json-0011.ttl> ;
-    bridge:expectedFindings <findings/json-0011.ttl>
+    bridge:expectedFindingRows <findings/json-0011.tsv>
   ] .
 
 <#json-0002-and-json-0006-name-one-record> a bridge:IdentityRelationTest ;

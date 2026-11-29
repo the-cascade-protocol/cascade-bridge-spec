@@ -17,10 +17,6 @@
     <#example-0002-and-example-0007-name-one-record>
     <#example-0008-names-two-records>
     <#example-release-2026-01>
-    <#example-0001-with-its-notes-as-rows>
-    <#example-0003-with-its-notes-as-rows>
-    <#example-0004-with-its-notes-as-rows>
-    <#example-0005-with-its-notes-as-rows>
     <#example-0001-with-no-notes-file>
   ) .
 
@@ -33,7 +29,7 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/example-0001.ttl> ;
-    bridge:expectedFindings <findings/example-0001.ttl>
+    bridge:expectedFindingRows <findings/example-0001.tsv>
   ] .
 
 <#example-0002> a bridge:InputOnlyTest ;
@@ -54,32 +50,24 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/example-0003.ttl> ;
-    bridge:expectedFindings <findings/example-0003.ttl>
+    bridge:expectedFindingRows <findings/example-0003.tsv>
   ] .
 
 <#example-0004> a bridge:IsomorphicConversionTest ;
   mf:name "example-0004" ;
-  rdfs:comment "A record carrying nodes the adapter's bridge:sourceAccounting names nowhere — an element, an attribute of a child element, an attribute of the record element, and an attribute in a namespace: its findings are the census finding for each path, addressed at its first occurrence in the record." ;
-  bridge:testsUnaccountedSourcePath
-    "/ExampleRecord/Novelty" ,
-    "/ExampleRecord/Label/@lang" ,
-    "/ExampleRecord/@Curated" ,
-    "/ExampleRecord/@*[local-name()='origin' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1']" ;
+  rdfs:comment "A record carrying an element, an attribute of a child element, an attribute of the record element and an attribute in a namespace that the mapping writes nothing from: no note is written for any of them, and the test names none." ;
   mf:action [
     bridge:input <in/example-0004.xml> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/example-0004.ttl> ;
-    bridge:expectedFindings <findings/example-0004.ttl>
+    bridge:expectedGraph <expected/example-0004.ttl>
   ] .
 
 <#example-0005> a bridge:IsomorphicConversionTest ;
   mf:name "example-0005" ;
-  rdfs:comment "A record standing at a path its entry names a gap for more than once, at another exactly once, at a path in a namespace whose gap declares sh:Warning, at a path whose entry names no gap and looks its values up in a concept map, and at a path the accounting names nowhere more than once: each is one finding at the path's first occurrence, carrying cascade:occurrenceCount where the path repeats. The gap at /ExampleRecord/Note is reported by its entry and constructed by the findings query, and both findings stand. The status the concept map lacks is one finding at that value's first occurrence, carrying the value as the record wrote it." ;
-  bridge:testsUnaccountedSourcePath
-    "/ExampleRecord/*[local-name()='Extension' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1']" ;
+  rdfs:comment "A record whose Note the findings query reports once for each note it holds, and whose Extension elements in a namespace the mapping reads nothing from draw no note." ;
   mf:action [
     bridge:input <in/example-0005.xml> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
@@ -87,20 +75,19 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/example-0005.ttl> ;
-    bridge:expectedFindings <findings/example-0005.ttl>
+    bridge:expectedFindingRows <findings/example-0005.tsv>
   ] .
 
 <#example-0006> a bridge:IsomorphicConversionTest ;
   mf:name "example-0006" ;
-  rdfs:comment "A record whose findings query writes a severity for one gap whose concept declares another, leaves the second to the sh:resultSeverity its gap concept declares, and leaves the third to neither: the three findings carry sh:Violation, sh:Warning and sh:Info." ;
+  rdfs:comment "A record whose findings query writes a severity for one gap whose concept declares another, leaves the second to the sh:Warning its gap concept declares, and leaves the third to neither: the three findings carry sh:Violation, sh:Warning and sh:Info. A row holds no severity, so the test names no rows." ;
   mf:action [
     bridge:input <in/example-0006.xml> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/example-0006.ttl> ;
-    bridge:expectedFindings <findings/example-0006.ttl>
+    bridge:expectedGraph <expected/example-0006.ttl>
   ] .
 
 <#example-0008> a bridge:IsomorphicConversionTest ;
@@ -113,7 +100,7 @@
   ] ;
   mf:result [
     bridge:expectedGraph <expected/example-0008.ttl> ;
-    bridge:expectedFindings <findings/example-0008.ttl>
+    bridge:expectedFindingRows <findings/example-0008.tsv>
   ] .
 
 <#example-0002-and-example-0007-name-one-record> a bridge:IdentityRelationTest ;
@@ -155,65 +142,6 @@
   mf:action [
     bridge:dataset <https://example.org/synthetic-adapter/releases/example-release-2026-01.xml.gz> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set>
-  ] .
-
-<#example-0001-with-its-notes-as-rows> a bridge:IsomorphicConversionTest ;
-  mf:name "example-0001-with-its-notes-as-rows" ;
-  rdfs:comment "The notes of example-0001, written as rows." ;
-  mf:action [
-    bridge:input <in/example-0001.xml> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/example-0001.ttl> ;
-    bridge:expectedFindingRows <findings/example-0001-with-its-notes-as-rows.tsv>
-  ] .
-
-<#example-0003-with-its-notes-as-rows> a bridge:IsomorphicConversionTest ;
-  mf:name "example-0003-with-its-notes-as-rows" ;
-  rdfs:comment "The schema failures of example-0003, written as rows: a row has no severity, so a row of a broken rule is the violation a Bridge writes it as." ;
-  mf:action [
-    bridge:input <in/example-0003.xml> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/example-0003.ttl> ;
-    bridge:expectedFindingRows <findings/example-0003-with-its-notes-as-rows.tsv>
-  ] .
-
-<#example-0004-with-its-notes-as-rows> a bridge:IsomorphicConversionTest ;
-  mf:name "example-0004-with-its-notes-as-rows" ;
-  rdfs:comment "The census of example-0004, written as rows, each path the test names." ;
-  bridge:testsUnaccountedSourcePath
-    "/ExampleRecord/Novelty" ,
-    "/ExampleRecord/Label/@lang" ,
-    "/ExampleRecord/@Curated" ,
-    "/ExampleRecord/@*[local-name()='origin' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1']" ;
-  mf:action [
-    bridge:input <in/example-0004.xml> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/example-0004.ttl> ;
-    bridge:expectedFindingRows <findings/example-0004-with-its-notes-as-rows.tsv>
-  ] .
-
-<#example-0005-with-its-notes-as-rows> a bridge:IsomorphicConversionTest ;
-  mf:name "example-0005-with-its-notes-as-rows" ;
-  rdfs:comment "The notes of example-0005 that stand more than once, written as rows with the column that counts them." ;
-  bridge:testsUnaccountedSourcePath
-    "/ExampleRecord/*[local-name()='Extension' and namespace-uri()='https://example.org/synthetic-adapter/ext/v1']" ;
-  mf:action [
-    bridge:input <in/example-0005.xml> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/example-0005.ttl> ;
-    bridge:expectedFindingRows <findings/example-0005-with-its-notes-as-rows.tsv>
   ] .
 
 <#example-0001-with-no-notes-file> a bridge:IsomorphicConversionTest ;

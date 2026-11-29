@@ -23,8 +23,7 @@
     "schema/example-record.xsd" ,
     "schema/example-set.xsd" ,
     "vocab/example-gaps.ttl" ,
-    "vocab/example-statuses.ttl" ,
-    "vocab/example-accounting.ttl" ;
+    "vocab/example-statuses.ttl" ;
   bridge:crateFile
     "ro-crate-metadata.json" ,
     "in/example-record.rq" ,
@@ -37,6 +36,5 @@
     "schema/example-set.xsd" ,
     "vocab/example-gaps.ttl" ,
     "vocab/example-statuses.ttl" ,
-    "vocab/example-accounting.ttl" ,
     "fixtures/manifest.ttl" ,
     "fixtures/in/example-0002.xml" .

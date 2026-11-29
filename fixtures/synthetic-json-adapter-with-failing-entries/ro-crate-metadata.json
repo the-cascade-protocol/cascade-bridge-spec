@@ -15,7 +15,6 @@
       "bridge:documentTableQuery": "bridge:documentTableQuery",
       "bridge:gapScheme": "bridge:gapScheme",
       "bridge:table": "bridge:table",
-      "bridge:sourceAccounting": "bridge:sourceAccounting",
       "bridge:detectQuery": "bridge:detectQuery",
       "bridge:testManifest": "bridge:testManifest",
       "bridge:docRootMemberName": "bridge:docRootMemberName",
@@ -45,7 +44,7 @@
         "bridge:Adapter"
       ],
       "identifier": "synthetic-json-example-with-failing-entries",
-      "name": "Synthetic Example JSON Records, whose mapping writes only some of what its accounting carries",
+      "name": "Synthetic Example JSON Records, whose mapping writes only some of what it carries",
       "version": "0.1.0",
       "description": "An invented adapter package whose test entries an engine must report as the manifest lists them, some of them failed.",
       "datePublished": "2026-09-27",
@@ -118,9 +117,6 @@
       "bridge:gapScheme": {
         "@id": "vocab/example-gaps.ttl"
       },
-      "bridge:sourceAccounting": {
-        "@id": "vocab/example-accounting.ttl"
-      },
       "bridge:detectQuery": {
         "@id": "in/example-detect.rq"
       },
@@ -160,9 +156,6 @@
         },
         {
           "@id": "vocab/example-gaps.ttl"
-        },
-        {
-          "@id": "vocab/example-accounting.ttl"
         },
         {
           "@id": "vocab/example-statuses.ttl"
@@ -277,11 +270,6 @@
     },
     {
       "@id": "vocab/example-gaps.ttl",
-      "@type": "File",
-      "encodingFormat": "text/turtle"
-    },
-    {
-      "@id": "vocab/example-accounting.ttl",
       "@type": "File",
       "encodingFormat": "text/turtle"
     },
