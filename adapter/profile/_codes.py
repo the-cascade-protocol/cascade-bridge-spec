@@ -17,7 +17,7 @@ THE_KINDS_A_GAP_MAY_NAME = ", ".join(str(kind).replace(str(BRIDGE), "bridge:") f
 
 
 def scheme_named_by(crate):
-    """The graph of the one gap scheme the adapter names, empty where gap_scheme.py has a fault to report."""
+    """The graph of the one gap scheme the adapter names, empty where it names none a Bridge could read."""
     named = list(crate.graph.objects(crate.root, BRIDGE.gapScheme))
     path = crate.file_at(named[0]) if len(named) == 1 else None
     graph = Graph()
