@@ -34,8 +34,10 @@ caller asks, Turtle or N-Triples, carrying the crate's own:
 - a `bridge:loadFile` for each file a load needs: the metadata file, and each
   file inside the adapter the root entity or one of its envelopes names by a
   `bridge:` term other than `bridge:testManifest`;
-- a `bridge:crateFile` for each file a test needs: the metadata file, and each
-  `File` entity of the crate inside the adapter.
+- a `bridge:crateFile` for each file the crate describes: the metadata file, and each
+  `File` entity of the crate inside the adapter. A test's own files (inputs,
+  expected results) are the test manifest's to name, not the crate's: a `test`
+  that lacks one fails with `bridge:fileMissingFailure`, naming it.
 
 Each is a path as a map keys it, without a fragment. Only the Bridge reads an
 adapter's metadata: describe is how a host learns what to fetch.

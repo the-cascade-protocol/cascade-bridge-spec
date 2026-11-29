@@ -1,7 +1,8 @@
 # Fixtures
 
-Every file an adapter ships and every dataset it references is an entity in the
-crate; [`../profile/must/`](../profile/must/) checks what each carries.
+A file copied from elsewhere, and every dataset an adapter references, is an entity in the
+crate ([what the crate lists](../README.md#what-the-crate-lists));
+[`../profile/must/`](../profile/must/) checks what each carries.
 
 - **`sha256`** is recomputed over the committed bytes. A publisher's own digest
   is recorded beside it under its own term, never merged into it.
