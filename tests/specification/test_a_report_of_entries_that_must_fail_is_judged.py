@@ -14,7 +14,6 @@ MANIFEST = ADAPTER / "fixtures" / "manifest.ttl"
 
 CHECK = URIRef("https://ns.cascadeprotocol.org/bridge/v1-draft#expectedFailedCheck")
 THE_FINDINGS_CHECK = "https://ns.cascadeprotocol.org/bridge/v1-draft#findingsAreWhatTheTestNames"
-MUST_FAIL = []
 MUST_FAIL_BY_THE_FINDINGS = [
     "rows-lack-the-message-of-a-finding",
     "a-language-tagged-value-the-rows-write-as-a-string",
@@ -38,13 +37,12 @@ ENTRIES = {
     .parse(MANIFEST, format="turtle", publicID=MANIFEST.resolve().as_uri())
     .subjects(RDF.type, URIRef("https://ns.cascadeprotocol.org/bridge/v1-draft#IsomorphicConversionTest"))
 }
-MUST_PASS = sorted(ENTRIES - set(MUST_FAIL) - set(MUST_FAIL_BY_THE_FINDINGS))
+MUST_PASS = sorted(ENTRIES - set(MUST_FAIL_BY_THE_FINDINGS))
 
 
 def as_listed():
     return (
         {name: ("failed", THE_FINDINGS_CHECK) for name in MUST_FAIL_BY_THE_FINDINGS}
-        | {name: ("failed", THE_FINDINGS_CHECK) for name in MUST_FAIL_BY_THE_FINDINGS}
         | {name: ("passed", None) for name in MUST_PASS}
     )
 
@@ -181,7 +179,7 @@ class TestJudgingAReportOfEntriesThatMustFail:
         def test_lists_a_check_for_the_entries_that_must_fail_and_none_for_the_rest(self):
             manifest = Graph().parse(MANIFEST, format="turtle", publicID=MANIFEST.resolve().as_uri())
             listed = {str(entry).rpartition("#")[2] for entry in manifest.subjects(CHECK, None)}
-            assert listed == set(MUST_FAIL) | set(MUST_FAIL_BY_THE_FINDINGS)
+            assert listed == set(MUST_FAIL_BY_THE_FINDINGS)
 
         def test_holds(self, tmp_path):
             assert faults_of(reported_by_the_fake_engine("listed", tmp_path)) == []
@@ -189,7 +187,7 @@ class TestJudgingAReportOfEntriesThatMustFail:
     class TestGivenEveryEntryReportedPassed:
         def test_is_refused_naming_each_entry_that_must_fail(self, tmp_path):
             assert faults_of(reported_by_the_fake_engine("everything-passed", tmp_path)) == [
-                f"{name} is reported passed, not failed" for name in sorted([*MUST_FAIL, *MUST_FAIL_BY_THE_FINDINGS])
+                f"{name} is reported passed, not failed" for name in sorted(MUST_FAIL_BY_THE_FINDINGS)
             ]
 
     class TestGivenAnEntryFailedBy:

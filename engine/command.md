@@ -134,6 +134,7 @@ tab-separated values with a header row: `?documents` is how many documents hold 
 them, and `?firstDocument` the first document that holds it. The rows are ranked by `?documents`, most first, then
 `?count`, then place; the documents not read follow.
 
-**The exit code is 0 once the adapter was read, whatever was found**, a folder with no document included, and 2, never
-1, where the adapter cannot be read or it names no list of carried fields, each refused before any document is read, so an empty folder is refused too; and where the folder cannot be
+**The exit code is 0 once the adapter was read, whatever was found**, a folder with no document included (it prints the
+header row alone), and 2, never 1, where the adapter cannot be read or it names no list of carried fields, each refused
+before any document is read; and where the folder cannot be
 read or the arguments are wrong. Standard output carries nothing then.

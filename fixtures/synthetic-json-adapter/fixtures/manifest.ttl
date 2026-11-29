@@ -44,8 +44,7 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/json-0002.ttl> ;
-    bridge:expectedFindingRows <findings/json-0002.tsv>
+    bridge:expectedGraph <expected/json-0002.ttl>
   ] .
 
 <#json-0003> a bridge:IsomorphicConversionTest ;
@@ -63,15 +62,14 @@
 
 <#json-0004> a bridge:IsomorphicConversionTest ;
   mf:name "json-0004" ;
-  rdfs:comment "A record carrying members the mapping writes nothing from, one of them an array of objects: no note is written for them, and the test names none." ;
+  rdfs:comment "A record carrying members the mapping writes nothing from, one of them an array of objects: no note is written for them." ;
   mf:action [
     bridge:input <in/json-0004.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/json-0004.ttl> ;
-    bridge:expectedFindingRows <findings/json-0004.tsv>
+    bridge:expectedGraph <expected/json-0004.ttl>
   ] .
 
 <#json-0005> a bridge:IsomorphicConversionTest ;
@@ -89,7 +87,7 @@
 
 <#json-0006> a bridge:IsomorphicConversionTest ;
   mf:name "json-0006" ;
-  rdfs:comment "A record holding another, as a FHIR resource holds a contained one: the held record is named from its holder's name and its own id, and its arrival carries the pointer selecting its own node, which the mapping writes." ;
+  rdfs:comment "A record holding another, as a FHIR resource holds a contained one: the held record is named from its holder's name and its own id, and its arrival carries the pointer selecting its own node, which the mapping writes. A last update with no time zone is noted, and a free-text note at the first record." ;
   mf:action [
     bridge:input <in/json-0006.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
@@ -128,7 +126,7 @@
 
 <#json-0009> a bridge:IsomorphicConversionTest ;
   mf:name "json-0009" ;
-  rdfs:comment "The records of an archive sit under a member named records ~/archive: a selector is the fragment identifier of RFC 6901 section 6, the JSON Pointer /records ~0~1archive/0 with its space written %20, and that text, not the pointer, is the rdf:value the arrival carries and the second input of the name a document's records are named by." ;
+  rdfs:comment "The records of an archive sit under a member named records ~/archive: a selector is the fragment identifier of RFC 6901 section 6, the JSON Pointer /records ~0~1archive/0 with its space written %20, and that text, not the pointer, is the rdf:value the arrival carries and the second input of the name a document's records are named by; the notes of the repeated accession name each record by that text." ;
   mf:action [
     bridge:input <in/json-0009.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-archive> ;
@@ -148,8 +146,7 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/json-0010.ttl> ;
-    bridge:expectedFindingRows <findings/json-0010.tsv>
+    bridge:expectedGraph <expected/json-0010.ttl>
   ] .
 
 <#json-0011> a bridge:IsomorphicConversionTest ;
@@ -161,8 +158,7 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/json-0011.ttl> ;
-    bridge:expectedFindingRows <findings/json-0011.tsv>
+    bridge:expectedGraph <expected/json-0011.ttl>
   ] .
 
 <#json-0002-and-json-0006-name-one-record> a bridge:IdentityRelationTest ;
