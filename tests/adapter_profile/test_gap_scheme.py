@@ -6,7 +6,7 @@ class TestAnAdaptersGapScheme:
     """An adapter's gap scheme · adapter/profile/must/gap_scheme.py
 
     A gap is a named reason that something in the source is not carried into the Cascade vocabulary. An adapter that
-    reports findings keeps its gaps in one SKOS concept scheme.
+    reports findings names a gap scheme.
     """
 
     class TestGivenAGapSchemeAtFaultInOneWay:

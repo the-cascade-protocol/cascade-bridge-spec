@@ -23,7 +23,7 @@ elsewhere, or a dataset the adapter references. Nothing else is listed.
 - **A role** is a property of the root entity or an envelope that names the file: `bridge:mapping`, `bridge:findingsQuery`,
   `bridge:documentTableQuery`, `bridge:detectQuery`, `bridge:gapScheme`, `bridge:carriedFields`,
   `bridge:table`, `bridge:sourceSchema`, `bridge:schemaImport`, `bridge:documentSchema`, `bridge:testManifest`. The entry is the file's
-  `@id`, `@type` and `encodingFormat`, and where a table's rows came from; no name, size, digest or licence of an own file.
+  `@id` and, for a table, where its rows came from and `text/turtle`; no name, size, digest or licence of an own file.
 - **A file copied from elsewhere** says where from (`isBasedOn`), its `license`, its `sha256` and the publisher's digest
   where the publisher gave one.
 - **A dataset the adapter references** (`bridge:dataset`) is a `Dataset` with a `contentUrl`, where a Bridge fetches it.
