@@ -25,7 +25,6 @@ CHECKS = {
     "profile/must/facts.py": 1,
     "profile/must/gap_scheme.py": 1,
     "profile/must/inputs.py": 1,
-    "profile/must/inventory.py": 1,
     "profile/must/lookups.py": 1,
     "profile/must/media_types.ttl": 2,
     "profile/must/queries.py": 1,
