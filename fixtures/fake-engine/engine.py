@@ -383,6 +383,15 @@ def asked_for(findings, given):
     return findings
 
 
+def files_a_manifest_names(manifest, iri):
+    import rdflib
+
+    for term in ("input", "facts", "expectedGraph", "expectedFindings", "expectedFindingRows"):
+        for named in manifest.objects(None, rdflib.URIRef(BRIDGE + term)):
+            if str(named).startswith(iri):
+                yield str(named)[len(iri) :]
+
+
 def test_adapter(given, mode):
     import rdflib
 
@@ -393,6 +402,9 @@ def test_adapter(given, mode):
     needed(adapter, vocabulary, iri, "crateFile")
     named = crate_of(adapter[CRATE])[2]["bridge:testManifest"]["@id"]
     manifest = turtle(adapter[named], iri + named)
+    for path in sorted(set(files_a_manifest_names(manifest, iri))):
+        if path not in adapter:
+            raise Failure("fileMissingFailure", "adapter", path)
     listing = next(manifest.subjects(rdflib.URIRef(BRIDGE + "adapter"), None))
     entries = manifest.items(manifest.value(listing, rdflib.URIRef(MF + "entries")))
     report = EARL
