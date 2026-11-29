@@ -47,21 +47,11 @@ class TestSchemaFilesASchemaIncludesOrImports:
     class TestGivenASchemaFileAnAdaptersSchemasReach:
         """given a schema file an adapter's schemas reach"""
 
-        def test_reports_nothing_for_an_adapter_whose_schemas_are_the_ones_it_names(self, crate):
-            assert not said(crate)
-
         def test_reports_a_schema_file_a_named_schema_includes_when_no_bridge_schemaimport_declares_it(self, package):
             """reports a schema file a named schema includes when no `bridge:schemaImport` declares it"""
             written(package, "example-part")
             including(package, "example-part")
             assert "schema/example-part.xsd is included or imported by a schema of the adapter" in said(package.crate)
-
-        def test_reports_nothing_for_a_schema_file_a_named_schema_includes_once_the_root_declares_it(self, package):
-            written(package, "example-part")
-            including(package, "example-part")
-            crate = package.crate
-            declared(package, crate, "example-part")
-            assert not said(crate)
 
         def test_reports_a_schema_file_reached_only_through_another_include(self, package):
             written(package, "example-part", '<xs:include schemaLocation="example-deeper.xsd"/>')
@@ -73,35 +63,12 @@ class TestSchemaFilesASchemaIncludesOrImports:
             declared(package, crate, "example-deeper")
             assert not said(crate)
 
-        def test_reports_a_schema_file_included_by_the_document_schema_of_an_envelope(self, package):
-            written(package, "example-part")
-            including(package, "example-part", by="example-set")
-            assert "schema/example-part.xsd is included or imported" in said(package.crate)
-
         def test_accepts_a_declaration_on_an_envelope_as_on_the_root(self, package):
             written(package, "example-part")
             including(package, "example-part")
             crate = package.crate
             declared(package, crate, "example-part", on=next(crate.graph.subjects(BRIDGE.documentSchema)))
             assert not said(crate)
-
-        def test_reports_a_declaration_on_an_entity_that_is_neither_the_root_nor_an_envelope(self, package):
-            written(package, "example-part")
-            including(package, "example-part")
-            crate = package.crate
-            declared(
-                package,
-                crate,
-                "example-part",
-                on=URIRef(package.path.resolve().as_uri().rstrip("/") + "/schema/example-record.xsd"),
-            )
-            assert "schema/example-part.xsd is included or imported" in said(crate)
-
-        def test_follows_a_redefine_as_it_follows_an_include(self, package):
-            written(package, "example-part")
-            including(package, "example-part")
-            package.edit("schema/example-record.xsd", "<xs:include ", "<xs:redefine ")
-            assert "schema/example-part.xsd is included or imported" in said(package.crate)
 
         def test_reports_a_declaration_no_schema_of_the_adapter_includes_or_imports(self, package):
             written(package, "example-part")

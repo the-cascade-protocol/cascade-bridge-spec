@@ -1,4 +1,4 @@
-from adapter_profile_world import an_output_validation_finding, said_about_findings
+from findings_world import an_output_validation_finding, said_about_findings
 
 
 class TestTheFormOfAFinding:

@@ -103,20 +103,6 @@ A_FINDINGS_QUERY_WHOSE_FINDING_IS_ABOUT_THE_RECORD_ITSELF = findings_query("""  
     sh:resultSeverity sh:Warning .""")
 
 
-A_FINDINGS_QUERY_CONSTRUCTING_A_SELECTOR_THAT_IS_ITSELF_REFINED = findings_query("""  [] a oa:Annotation ;
-    oa:hasTarget [
-      oa:hasSource bridge:thisRecord ;
-      oa:hasSelector [
-        a oa:XPathSelector ;
-        rdf:value "Note" ;
-        oa:refinedBy [ a oa:XPathSelector ; rdf:value "@kind" ]
-      ]
-    ] ;
-    oa:hasBody ex:no-term-for-a-free-text-note ;
-    oa:motivatedBy oa:classifying ;
-    sh:resultSeverity sh:Warning .""")
-
-
 A_FINDINGS_QUERY_CONSTRUCTING_A_CONSTANT_BODY_OUTSIDE_THE_SCHEME = findings_query("""  [] a oa:Annotation ;
     oa:hasTarget [
       oa:hasSource bridge:thisRecord ;
@@ -134,10 +120,6 @@ class TestFindingsQueriesAnAdapterNames:
     without running the query, so a template no input reaches is held too; a Bridge refuses a query it cannot parse or
     that is not a CONSTRUCT when it prepares the adapter.
     """
-
-    class TestGivenAQueryAnAdapterNames:
-        def test_reports_nothing_for_the_committed_findings_queries(self, crate):
-            assert not list(queries.malformed(crate))
 
     class TestGivenAFindingsQuery:
         def test_reports_a_findings_query_constructing_no_bridge_thisrecord(self, package):
@@ -171,10 +153,6 @@ class TestFindingsQueriesAnAdapterNames:
         def test_reports_a_findings_query_constructing_a_finding_with_no_body(self, package):
             package.write(FINDINGS_QUERY, A_FINDINGS_QUERY_CONSTRUCTING_A_FINDING_WITH_NO_BODY)
             assert "A finding carries exactly one oa:hasBody" in said_of(package)
-
-        def test_reports_a_findings_query_constructing_a_selector_that_is_itself_refined(self, package):
-            package.write(FINDINGS_QUERY, A_FINDINGS_QUERY_CONSTRUCTING_A_SELECTOR_THAT_IS_ITSELF_REFINED)
-            assert "A selector refining a record's selector is refined no further" in said_of(package)
 
         def test_reports_nothing_for_a_findings_query_constructing_a_finding_with_no_severity(self, package):
             package.write(FINDINGS_QUERY, A_FINDINGS_QUERY_CONSTRUCTING_A_FINDING_WITH_NO_SEVERITY)

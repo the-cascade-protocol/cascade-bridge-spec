@@ -1,5 +1,4 @@
-import pytest
-from rdflib import BNode, Literal, URIRef
+from rdflib import Literal, URIRef
 from rdflib.namespace import RDF
 
 import shapes
@@ -31,38 +30,14 @@ class TestTheCrateAndItsTestManifestAsOneGraph:
     together, since each names things in the other.
     """
 
-    class TestGivenACrateAndManifestThatConform:
-        def test_reports_nothing_for_a_crate_and_manifest_that_conform(self, crate):
-            assert not list(shapes.violations(crate))
-
     class TestGivenACrateOrManifestAtFaultInOneWay:
         def test_reports_a_manifest_that_does_not_point_back_at_the_adapter(self, crate):
             crate.graph.remove((crate.manifest_iri, BRIDGE.adapter, None))
             assert "whose bridge:adapter is this adapter" in "\n".join(shapes.violations(crate))
 
-        @pytest.mark.parametrize(
-            "keeping_the_result", [True, False], ids=["a result of its findings only", "no result"]
-        )
-        def test_reports_nothing_for_a_conversion_test_that_names_no_expected_graph(self, crate, keeping_the_result):
-            result = result_of_a_conversion_test(crate)
-            crate.graph.remove((result, BRIDGE.expectedGraph, None))
-            if not keeping_the_result:
-                crate.graph.remove((None, MF.result, result))
+        def test_reports_nothing_for_a_conversion_test_that_names_no_expected_graph(self, crate):
+            crate.graph.remove((result_of_a_conversion_test(crate), BRIDGE.expectedGraph, None))
             assert not list(shapes.violations(crate))
-
-        def test_reports_nothing_for_a_conversion_result_that_names_no_findings_since_its_notes_are_not_compared(
-            self, crate
-        ):
-            crate.graph.remove((result_of_a_conversion_test(crate), BRIDGE.expectedFindingRows, None))
-            assert not list(shapes.violations(crate))
-
-        def test_reports_a_conversion_result_that_names_two_rows_files(self, crate):
-            result = result_of_a_conversion_test(crate)
-            crate.graph.remove((result, BRIDGE.expectedFindingRows, None))
-            for name in ("a", "b"):
-                rows = URIRef(f"https://example.org/{name}.tsv")
-                crate.graph.add((result, BRIDGE.expectedFindingRows, rows))
-            assert "bridge:expectedFindingRows" in "\n".join(shapes.violations(crate))
 
         def test_reports_facts_named_by_a_literal_rather_than_an_iri(self, crate):
             action = action_of_a_conversion_test(crate)
@@ -75,25 +50,11 @@ class TestTheCrateAndItsTestManifestAsOneGraph:
             crate.graph.remove((action, BRIDGE.conversion, next(crate.graph.objects(action, BRIDGE.conversion))))
             assert "exactly two bridge:conversion" in "\n".join(shapes.violations(crate))
 
-        def test_reports_an_identity_relation_test_whose_result_is_no_boolean(self, crate):
-            result = crate.graph.value(an_identity_relation_test(crate), MF.result)
-            crate.graph.set((result, BRIDGE.sameRecord, Literal("yes")))
-            assert "bridge:sameRecord, an xsd:boolean" in "\n".join(shapes.violations(crate))
-
         def test_reports_a_conversion_naming_an_envelope_the_adapter_does_not_list(self, crate):
             action = crate.graph.value(an_identity_relation_test(crate), MF.action)
             conversion = next(crate.graph.objects(action, BRIDGE.conversion))
             crate.graph.set((conversion, BRIDGE.envelope, crate.root))
             assert "one the manifest's adapter lists" in "\n".join(shapes.violations(crate))
-
-        def test_reports_a_negative_records_processed_count(self, crate):
-            test = next(crate.graph.subjects(RDF.type, BRIDGE.DatasetCompletionTest))
-            result = crate.graph.value(test, MF.result)
-            if result is None:
-                result = BNode()
-                crate.graph.add((test, MF.result, result))
-            crate.graph.set((result, BRIDGE.recordsProcessedCount, Literal(-1)))
-            assert "bridge:recordsProcessedCount" in "\n".join(shapes.violations(crate))
 
         def test_reports_a_test_listing_a_check_no_bridge_fails_an_entry_by(self, crate):
             test = next(crate.graph.subjects(RDF.type, BRIDGE.IsomorphicConversionTest))

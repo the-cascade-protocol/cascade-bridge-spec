@@ -67,11 +67,6 @@ def package(tmp_path):
     return Package(tmp_path / "package")
 
 
-@pytest.fixture
-def another_package(tmp_path):
-    return Package(tmp_path / "another" / "package")
-
-
 @pytest.fixture(scope="session")
 def conforming(tmp_path_factory):
     return Package(tmp_path_factory.mktemp("conforming") / "package").crate

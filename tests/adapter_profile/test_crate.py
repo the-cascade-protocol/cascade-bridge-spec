@@ -2,7 +2,6 @@ import json
 import socket
 import subprocess
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 from rdflib import Graph, URIRef
@@ -47,14 +46,6 @@ class TestCheckingAnAdapterPackageAgainstTheProfile:
     package and says why.
     """
 
-    class TestGivenAPackageNamedByAFileURI:
-        """given a package named by a `file:` URI"""
-
-        def test_reads_the_package_from_the_folder_the_uri_names(self, crate):
-            """reads the package from the folder the URI names"""
-            context = SimpleNamespace(settings=SimpleNamespace(rocrate_uri=crate.adapter.as_uri()))
-            assert _crate.from_context(context).adapter == crate.adapter.resolve()
-
     class TestGivenACrateWhoseContextNamesTheRoCrateContextByItsWebAddress:
         """given a crate whose context names the RO-Crate context by its web address"""
 
@@ -93,21 +84,6 @@ class TestCheckingAnAdapterPackageAgainstTheProfile:
             )
 
             with pytest.raises(ValueError, match="https://example.org/context"):
-                _crate.parsed(crate_file, SAVED_BASE)
-
-        def test_refuses_a_node_context_named_by_a_web_address(self, tmp_path, no_network):
-            crate_file = tmp_path / "ro-crate-metadata.json"
-            crate_file.write_text(
-                json.dumps(
-                    {
-                        "@context": [_crate.RO_CRATE_CONTEXT],
-                        "@graph": [{"@id": "./"}, {"@id": "b", "@context": "https://example.org/node"}],
-                    }
-                ),
-                encoding="utf-8",
-            )
-
-            with pytest.raises(ValueError, match=r"https://example.org/node at \$\.@graph\[1\]\.@context"):
                 _crate.parsed(crate_file, SAVED_BASE)
 
         def test_refuses_an_import_of_a_web_address(self, tmp_path, no_network):

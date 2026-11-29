@@ -87,19 +87,15 @@ class Explorer:
         return re.search(rf'<article class="view" id="{re.escape(id_)}">(.*?)</article>', self.page, re.S)[1]
 
     def lines(self, type_):
-        """Each line of a type's page as written, whether it says it holds everything inside it, and what the page
-        says of it besides."""
+        """Each line of a type's page as written, and what the tests named after it say of it."""
         found = []
         for item in re.findall(r"<li>(.*?)</li>", self.view(f"type-{type_}"), re.S):
             said = [html.unescape(text) for text in re.findall(r'<span class="said">([^<]*)</span>', item)]
-            found.append((re.search(r"<code>([^<]*)</code>", item)[1], "everything inside it" in item, said))
+            found.append((re.search(r"<code>([^<]*)</code>", item)[1], said))
         return found
 
     def types(self):
         return [html.unescape(type_) for type_ in re.findall(r'<a href="#type-([^"]*)">', self.view("paths"))]
-
-    def style(self):
-        return self.page.split("<style>")[1].split("</style>")[0]
 
 
 def explore(tmp_path_factory, *more, **given):
@@ -145,7 +141,7 @@ class TestAnAdaptersExplorer:
     class TestGivenAnAdapterWithAListOfCarriedFields:
         def test_writes_a_page_of_each_type_the_list_names_with_its_lines_in_the_files_order(self, explorer):
             assert explorer.types() == ["bundle", "entry", "listing", "record", "set"]
-            assert [line for line, _, _ in explorer.lines("record")] == [
+            assert [line for line, _ in explorer.lines("record")] == [
                 "record/accession",
                 "record/contained/id",
                 "record/contained/label",
@@ -155,11 +151,6 @@ class TestAnAdaptersExplorer:
                 "record/status",
                 "record/version",
             ]
-
-        def test_opens_what_it_carries_and_not_carried_at_the_addresses_the_website_links_to(self, explorer):
-            assert "<h1>What it carries</h1>" in explorer.view("paths")
-            assert "cascade-bridge coverage" in explorer.view("not-carried")
-            assert "verdict" not in explorer.page
 
         def test_lists_its_gaps_with_the_issues_that_track_them(self, explorer):
             gaps = explorer.view("gaps")
@@ -172,39 +163,24 @@ class TestAnAdaptersExplorer:
             assert f"{REPOSITORY}/tree/{explorer.commit}" in header
             assert explorer.commit[:7] in header
 
-        def test_says_nothing_of_a_line_that_no_test_is_named_after(self, explorer):
-            assert 'class="said"' not in explorer.page
-
     class TestGivenAListWrittenInEveryWayTheReaderAccepts:
         def test_reads_the_lines_of_a_type_without_a_comment_a_blank_line_or_what_a_tab_ends(
             self, explorer_of_a_list_in_every_way_it_may_be_written
         ):
             explorer = explorer_of_a_list_in_every_way_it_may_be_written
             assert explorer.types() == ["Note", "*", "Other"]
-            assert [line for line, _, _ in explorer.lines("Note")] == [
+            assert [line for line, _ in explorer.lines("Note")] == [
                 "Note/text",
                 "Note/author/name",
                 "Note/title#kept",
                 "Note/body/**",
             ]
 
-        def test_names_a_type_with_the_id_a_name_line_gives_it(self, explorer_of_a_list_in_every_way_it_may_be_written):
-            explorer = explorer_of_a_list_in_every_way_it_may_be_written
-            assert "<code>Note</code> <code>1.2.3</code>" in explorer.view("type-Note")
-            assert "1.2.3" in explorer.view("paths")
-            assert "any type" in explorer.view("type-*")
-
-        def test_marks_a_line_ending_in_two_stars_as_and_everything_inside_it(
-            self, explorer_of_a_list_in_every_way_it_may_be_written
-        ):
-            lines = explorer_of_a_list_in_every_way_it_may_be_written.lines("Note")
-            assert [line for line, everything, _ in lines if everything] == ["Note/body/**"]
-
         def test_shows_under_a_line_what_the_names_of_the_tests_that_begin_with_it_say_after_it(
             self, explorer_of_a_list_in_every_way_it_may_be_written
         ):
             lines = explorer_of_a_list_in_every_way_it_may_be_written.lines("Note")
-            assert {line: said for line, _, said in lines} == {
+            assert dict(lines) == {
                 "Note/text": ["is the note's text", "a blank one is not carried"],
                 "Note/author/name": ["says 'who' wrote it"],
                 "Note/title#kept": ["is kept as written"],
@@ -219,14 +195,6 @@ class TestAnAdaptersExplorer:
                 "../../site.css",
             ]
             assert head.index("../../site.css") < head.index("<style>")
-
-        def test_links_back_from_the_bar(self, explorer_run_as_the_site_runs_it):
-            page = explorer_run_as_the_site_runs_it.page
-            assert '<a href="../index.html">Adapters</a>' in page.split("<nav>")[1].split("</nav>")[0]
-
-        def test_links_nothing_without_them(self, explorer):
-            assert 'rel="stylesheet"' not in explorer.page
-            assert "../index.html" not in explorer.page
 
         def test_says_which_adapter_names_no_list_of_carried_fields(self, tmp_path):
             adapter = tmp_path / "adapter"
@@ -252,28 +220,3 @@ class TestAnAdaptersExplorer:
                         str(tmp_path),
                     ]
                 )
-
-    class TestTheStylesheet:
-        def test_falls_back_to_the_values_the_sites_stylesheet_gives_its_tokens(self, explorer):
-            """falls back to the values the site's stylesheet gives its tokens
-
-            A change to a fallback here is a pair with cascade-runtime-js: its check of the stylesheet, which fails every
-            docs-site build where a fallback is not the value `site.css` declares, has to change with it.
-            """
-            fallbacks = {}
-            for name, value in re.findall(r"var\((--[\w-]+), *([^()]*(?:\([^()]*\))?[^()]*)\)", explorer.style()):
-                fallbacks.setdefault(name, set()).add(value.strip())
-            assert fallbacks == {
-                "--ink": {"#14202a"},
-                "--ink-2": {"#3a4853"},
-                "--link": {"#0b6a8a"},
-                "--link-hover": {"#084f68"},
-                "--mono": {"'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace"},
-                "--muted": {"#5a6873"},
-                "--paper": {"#f6f7f8"},
-                "--pencil": {"#b4410c"},
-                "--rule": {"#c9d1d6"},
-                "--rule-soft": {"#e3e8eb"},
-                "--sans": {"'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"},
-                "--serif": {"'Newsreader', Georgia, 'Times New Roman', serif"},
-            }

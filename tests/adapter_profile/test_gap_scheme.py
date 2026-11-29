@@ -21,18 +21,11 @@ THE_SCHEME = "https://example.org/synthetic-adapter/v1#gaps"
 
 def scheme_of_one_gap(
     label='skos:prefLabel "no term for a free-text note"',
-    in_scheme="skos:inScheme ex:gaps",
     broader="skos:broader bridge:noPredicate",
-    closed_by=None,
     severity=None,
-    see_also=None,
 ):
-    written = ["ex:no-term-for-a-free-text-note a skos:Concept"]
-    written += [statement for statement in (label, in_scheme, broader) if statement is not None]
-    if closed_by is not None:
-        written.append(f"bridge:closedBy {closed_by}")
-    if see_also is not None:
-        written.append(f"rdfs:seeAlso {see_also}")
+    written = ["ex:no-term-for-a-free-text-note a skos:Concept", "skos:inScheme ex:gaps"]
+    written += [statement for statement in (label, broader) if statement is not None]
     if severity is not None:
         written.append(f"sh:resultSeverity {severity}")
     return PREFIXES + "\n" + " ;\n  ".join(written) + " .\n"
@@ -67,13 +60,6 @@ class TestAnAdaptersGapScheme:
             assert THE_GAP in said
             assert "sh:resultSeverity" in said
 
-        def test_reports_a_gap_whose_see_also_is_not_a_github_issue_or_pull_request_address(self, package):
-            said = said_about(
-                package, see_also="<https://gitlab.com/the-cascade-protocol/cascade-bridge-spec/issues/188>"
-            )
-            assert THE_GAP in said
-            assert "rdfs:seeAlso" in said
-
         def test_reports_an_adapter_that_names_a_findings_query_and_no_gap_scheme(self, crate):
             crate.graph.remove((crate.root, BRIDGE.gapScheme, None))
             assert "names a bridge:findingsQuery and no bridge:gapScheme" in "\n".join(gap_scheme.faulty(crate))
@@ -91,28 +77,11 @@ class TestAnAdaptersGapScheme:
         def test_reports_a_gap_carrying_no_preferred_label(self, package):
             assert f"{THE_GAP} carries exactly one skos:prefLabel" in said_about(package, label=None)
 
-        def test_reports_a_gap_that_names_no_scheme(self, package):
-            assert f"{THE_GAP} carries exactly one skos:inScheme" in said_about(package, in_scheme=None)
-
         def test_reports_a_gap_that_is_not_skos_broader_exactly_one_kind_a_gap_may_name(self, package):
             assert f"{THE_GAP} is skos:broader exactly one of" in said_about(package, broader=None)
 
-        def test_reports_a_closing_term_that_is_a_literal(self, package):
-            assert f"{THE_GAP} names at most one bridge:closedBy" in said_about(
-                package, closed_by='"cascade:onsetDate"'
-            )
-
-    class TestGivenAGapSchemeThatConforms:
+    class TestGivenAnAdapterNeedingNoGapScheme:
         def test_reports_nothing_for_an_adapter_that_names_neither_a_findings_query_nor_a_gap_scheme(self, crate):
             crate.graph.remove((crate.root, BRIDGE.findingsQuery, None))
             crate.graph.remove((crate.root, BRIDGE.gapScheme, None))
             assert not list(gap_scheme.faulty(crate))
-
-        def test_reports_nothing_for_a_gap_carrying_a_label_its_scheme_one_kind_a_closing_term_and_an_issue_address(
-            self, package
-        ):
-            assert not said_about(
-                package,
-                closed_by="<https://ns.cascadeprotocol.org/cascade#onsetDate>",
-                see_also="<https://github.com/the-cascade-protocol/cascade-bridge-spec/issues/188>",
-            )

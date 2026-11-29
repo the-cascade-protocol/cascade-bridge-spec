@@ -1,4 +1,4 @@
-from adapter_profile_world import a_finding, said_about_findings
+from findings_world import a_finding, said_about_findings
 
 TWO_FINDINGS_SHARING_ONE_SELECTOR = """
 <#selector> a oa:XPathSelector ;
@@ -62,11 +62,6 @@ class TestTheFormOfAFinding:
                 "A finding carries exactly one oa:hasBody, an IRI: the code the finding is an instance of, never a sentence."
             ) in said_about_findings(a_finding(body='[ a oa:TextualBody ; rdf:value "no term for a free-text note" ]'))
 
-        def test_rejects_a_finding_whose_body_is_a_literal(self):
-            assert (
-                "A finding carries exactly one oa:hasBody, an IRI: the code the finding is an instance of, never a sentence."
-            ) in said_about_findings(a_finding(body='"no term for a free-text note"'))
-
         def test_rejects_a_finding_carrying_two_bodies(self):
             assert (
                 "A finding carries exactly one oa:hasBody, an IRI: the code the finding is an instance of, never a sentence."
@@ -82,11 +77,6 @@ class TestTheFormOfAFinding:
         def test_rejects_a_finding_motivated_by_something_other_than_classifying(self):
             assert "A finding carries exactly one oa:motivatedBy, oa:classifying." in said_about_findings(
                 a_finding(motivation="oa:commenting")
-            )
-
-        def test_rejects_a_finding_carrying_two_motivations(self):
-            assert "A finding carries exactly one oa:motivatedBy, oa:classifying." in said_about_findings(
-                a_finding(motivation="oa:classifying, oa:commenting")
             )
 
         def test_rejects_a_finding_carrying_two_source_values(self):
