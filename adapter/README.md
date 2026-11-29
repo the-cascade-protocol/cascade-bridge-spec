@@ -84,7 +84,7 @@ template the list does not name is one counted row, named by its id.
 everywhere the other lines read into that type.
 
 **Not listed means not carried.** `AllergyIntolerance/onsetString` is not carried because it is not there. Nobody
-writes a line, a reason or a verdict for it.
+writes anything for it.
 
 **You keep it true.** A change that makes the adapter carry a field adds its line and a test whose expected result
 shows the value arriving: the mapping starts reading `onsetString`, so the change adds `AllergyIntolerance/onsetString`

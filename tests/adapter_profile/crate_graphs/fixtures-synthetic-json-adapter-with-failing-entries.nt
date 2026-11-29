@@ -26,7 +26,7 @@
 <https://crate.example/> <http://schema.org/hasPart> <https://example.org/synthetic-adapter/synthetic-vocabularies> .
 <https://crate.example/> <http://schema.org/identifier> "synthetic-json-example-with-failing-entries" .
 <https://crate.example/> <http://schema.org/license> <https://spdx.org/licenses/Apache-2.0> .
-<https://crate.example/> <http://schema.org/name> "Synthetic Example JSON Records, whose mapping writes only some of what it carries" .
+<https://crate.example/> <http://schema.org/name> "Synthetic Example JSON Records, whose test entries an engine must report as listed" .
 <https://crate.example/> <http://schema.org/version> "0.1.0" .
 <https://crate.example/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Dataset> .
 <https://crate.example/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://ns.cascadeprotocol.org/bridge/v1-draft#Adapter> .

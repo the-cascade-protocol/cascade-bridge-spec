@@ -3,7 +3,7 @@
 @prefix bridge: <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 <> a mf:Manifest ;
-  rdfs:label "synthetic JSON adapter whose mapping writes only a record's accession and version" ;
+  rdfs:label "synthetic JSON adapter whose test entries an engine must report as listed, some of them failed" ;
   bridge:adapter <../> ;
   mf:entries (
     <#rows-match-the-findings>
@@ -208,7 +208,7 @@
 
 <#a-schema-failure-the-rows-list> a bridge:IsomorphicConversionTest ;
   mf:name "a-schema-failure-the-rows-list" ;
-  rdfs:comment "The same input, its failure listed by a row." ;
+  rdfs:comment "A schema failure, listed by a row." ;
   mf:action [
     bridge:input <in/a-version-below-the-minimum.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record>
