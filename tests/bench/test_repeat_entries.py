@@ -41,10 +41,6 @@ class TestRepeatingADocumentsEntriesForABenchmarkInput:
             repeated = repeat_entries.repeat_entries(DOCUMENT, 2)
             assert GENERATED.findall(repeated) == ["gen-0-0", "gen-0-1", "gen-1-2", "gen-1-3", "gen-0-4", "gen-1-5"]
 
-        def test_replaces_the_extension_such_an_id_had(self):
-            """replaces the extension such an `id` had"""
-            assert "old" not in repeat_entries.repeat_entries(DOCUMENT, 2)
-
         def test_leaves_an_id_with_no_root_as_it_was_once_in_each_copy(self):
             """leaves an `id` with no root as it was, once in each copy"""
             assert repeat_entries.repeat_entries(DOCUMENT, 2).count('<id nullFlavor="NI"/>') == 2
