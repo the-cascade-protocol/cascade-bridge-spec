@@ -17,6 +17,11 @@ SYNTHETIC_JSON_ADAPTER = Path(__file__).resolve().parents[2] / "fixtures" / "syn
 SEE_ALSO = "<http://www.w3.org/2000/01/rdf-schema#seeAlso>"
 THE_GAP = "<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>"
 THE_ISSUE = "https://github.com/example/example-adapter/issues/7"
+A_GAP_IN_NO_SCHEME = (
+    "<https://example.org/synthetic-adapter/v1#a-gap-in-no-scheme> "
+    '<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> ; '
+    '<http://www.w3.org/2004/02/skos/core#prefLabel> "a gap no skos:inScheme names a scheme of" .'
+)
 
 A_LIST = """# the types of an invented list
 Note = 1.2.3
@@ -68,7 +73,7 @@ def the_synthetic_adapter_with_an_issue_on_a_gap(folder, carried=None, tests=Non
     crate = json.loads(crate_file.read_text(encoding="utf-8"))
     write(crate_file, json.dumps(crate, indent=2))
     with (folder / "vocab" / "example-gaps.ttl").open("a", encoding="utf-8") as gaps:
-        gaps.write(f"\n{THE_GAP} {SEE_ALSO} <{THE_ISSUE}> .\n")
+        gaps.write(f"\n{THE_GAP} {SEE_ALSO} <{THE_ISSUE}> .\n{A_GAP_IN_NO_SCHEME}\n")
     if carried is not None:
         (folder / "vocab" / "example-carried.txt").write_bytes(carried.replace("\n", "\r\n").encode("utf-8"))
     for name, text in (tests or {}).items():
@@ -149,6 +154,7 @@ class TestAnAdaptersExplorer:
             gaps = explorer.view("gaps")
             assert "no term for a free-text note" in gaps
             assert f'<a href="{THE_ISSUE}">example-adapter#7</a>' in gaps
+            assert "a gap no skos:inScheme names a scheme of" in gaps
 
     class TestGivenAListWrittenInEveryWayTheReaderAccepts:
         def test_reads_the_lines_of_a_type_without_a_comment_a_blank_line_or_what_a_tab_ends(
