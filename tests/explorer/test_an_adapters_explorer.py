@@ -19,7 +19,7 @@ THE_GAP = "<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-not
 THE_ISSUE = "https://github.com/example/example-adapter/issues/7"
 A_GAP_IN_NO_SCHEME = (
     "<https://example.org/synthetic-adapter/v1#a-gap-in-no-scheme> "
-    '<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> ; '
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> ; "
     '<http://www.w3.org/2004/02/skos/core#prefLabel> "a gap no skos:inScheme names a scheme of" .'
 )
 

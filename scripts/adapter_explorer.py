@@ -179,7 +179,7 @@ def page(adapter, arguments):
                 english(adapter.gaps, iri, SKOS.prefLabel) or local_name(iri),
                 sorted(str(issue) for issue in adapter.gaps.objects(iri, RDFS.seeAlso)),
             )
-            for iri in set(adapter.gaps.subjects(SKOS.inScheme, None))
+            for iri in set(adapter.gaps.subjects(RDF.type, SKOS.Concept))
         )
     )
     views = [
