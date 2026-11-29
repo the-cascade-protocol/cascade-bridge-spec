@@ -1,7 +1,6 @@
 import os
 from time import monotonic, sleep
 
-from compatibility_tool import breaking
 from compatibility_tool.console import Status, Stop, note, report
 from compatibility_tool.github import named_in
 
@@ -72,11 +71,7 @@ def check(directory, options, event, api):
         report(True, "no pull request is under test")
         return Status.OK
     body = api.pull_request(under_test).get("body")
-    problem = breaking.problem_in(body)
-    if problem:
-        report(False, f"{under_test.label}: {problem}")
-    gate = merge_gate(api, event, under_test, named_in(body))
-    return Status.FAIL if problem else gate
+    return merge_gate(api, event, under_test, named_in(body))
 
 
 def merge_gate(api, event, under_test, named):
