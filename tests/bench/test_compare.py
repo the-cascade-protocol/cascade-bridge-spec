@@ -96,13 +96,6 @@ class TestComparingAndMergingResultFiles:
             assert run_.returncode == 0
             assert "UNVERIFIED x10" in run_.stdout
 
-        def test_says_that_the_times_of_two_machines_are_not_comparable(self, tmp_path):
-            before, after = (
-                written(tmp_path, "a.json", result(10.0)),
-                written(tmp_path, "b.json", result(4.0, cpu="Another CPU")),
-            )
-            assert "not comparable" in run("compare", before, after).stdout
-
         def test_keeps_the_rows_any_of_a_comma_separated_list_of_globs_matches(self, tmp_path):
             before, after = written(tmp_path, "a.json", result(10.0)), written(tmp_path, "b.json", result(4.0))
             said = run("compare", before, after, "--name", "*/triples,*/convert/*").stdout

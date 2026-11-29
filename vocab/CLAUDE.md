@@ -8,7 +8,7 @@
   uses the IRI the published context gives it, and no term that context does
   not give. A term is added with its published entry in
   `tests/adapter_profile/published_context_entries.json`, and the statements of
-  each committed crate, as the published context gives them, are saved in
-  `tests/adapter_profile/crate_graphs/`.
+  the synthetic adapter's crate, as the published context gives them, are saved
+  in `tests/adapter_profile/crate_graphs/`.
 - `compatibility.context.jsonld` maps every key of a `compatibility.json` to a
   term here or a schema.org term.

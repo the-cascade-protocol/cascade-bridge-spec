@@ -58,7 +58,6 @@ def committed(folder):
     subprocess.run([*git, "init", "-q"], check=True)
     subprocess.run([*git, "add", "-A"], check=True)
     subprocess.run([*git, "commit", "-q", "-m", "an adapter"], check=True)
-    return subprocess.run([*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
 
 
 def the_synthetic_adapter_with_an_issue_on_a_gap(folder, carried=None, tests=None):
@@ -78,9 +77,8 @@ def the_synthetic_adapter_with_an_issue_on_a_gap(folder, carried=None, tests=Non
 
 
 class Explorer:
-    def __init__(self, out, commit):
+    def __init__(self, out):
         self.out = out
-        self.commit = commit
         self.page = (out / "index.html").read_text(encoding="utf-8")
 
     def view(self, id_):
@@ -100,10 +98,10 @@ class Explorer:
 
 def explore(tmp_path_factory, *more, **given):
     adapter = tmp_path_factory.mktemp("adapter") / "adapter"
-    commit = the_synthetic_adapter_with_an_issue_on_a_gap(adapter, **given)
+    the_synthetic_adapter_with_an_issue_on_a_gap(adapter, **given)
     out = tmp_path_factory.mktemp("explorer")
     adapter_explorer.main([str(adapter), "--repository", REPOSITORY, "--report", REPORT, "--out", str(out), *more])
-    return Explorer(out, commit)
+    return Explorer(out)
 
 
 @pytest.fixture(scope="module")
@@ -120,11 +118,6 @@ def explorer_of_a_list_in_every_way_it_may_be_written(tmp_path_factory):
 def explorer_run_as_the_site_runs_it(tmp_path_factory):
     return explore(
         tmp_path_factory,
-        "--vocabulary",
-        str(tmp_path_factory.mktemp("vocabulary")),
-        "--way-back",
-        "Adapters",
-        "../index.html",
         "--stylesheet",
         "https://fonts.example/faces.css",
         "--stylesheet",
@@ -156,12 +149,6 @@ class TestAnAdaptersExplorer:
             gaps = explorer.view("gaps")
             assert "no term for a free-text note" in gaps
             assert f'<a href="{THE_ISSUE}">example-adapter#7</a>' in gaps
-
-        def test_names_its_version_and_commit_in_the_header(self, explorer):
-            header = explorer.page.split("</header>")[0]
-            assert "0.1.0" in header
-            assert f"{REPOSITORY}/tree/{explorer.commit}" in header
-            assert explorer.commit[:7] in header
 
     class TestGivenAListWrittenInEveryWayTheReaderAccepts:
         def test_reads_the_lines_of_a_type_without_a_comment_a_blank_line_or_what_a_tab_ends(

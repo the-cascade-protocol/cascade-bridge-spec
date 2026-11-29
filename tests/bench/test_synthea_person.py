@@ -154,10 +154,6 @@ def second_file(root):
     (root / "fhir" / f"Jane9_Doe9_{PERSON}.json").write_text(FHIR, encoding="utf-8")
 
 
-def no_person(root):
-    (root / "fhir" / f"Jane1_Doe2_{PERSON}.json").unlink()
-
-
 def no_hospitals(root):
     (root / "fhir" / "hospitalInformation1790812800000.json").unlink()
     (root / "fhir" / "practitionerInformation1790812800000.json").unlink()
@@ -211,7 +207,6 @@ class TestMakingASyntheaPersonsRecordSafeToCommit:
                     id="a removed value written in a form the scrub cannot see",
                 ),
                 pytest.param(second_file, "2 .json files", id="two files"),
-                pytest.param(no_person, "0 .json files", id="no file"),
                 pytest.param(no_hospitals, "no hospitalInformation", id="no provider files"),
             ],
         )

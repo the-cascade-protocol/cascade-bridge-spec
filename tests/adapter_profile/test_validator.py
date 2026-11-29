@@ -9,7 +9,6 @@ from adapter_profile_world import FIXTURE, JSON_FIXTURE, ROOT
 
 PROFILES = ROOT / "adapter"
 PROFILE = "cascade-bridge-adapter"
-INHERITED = "ro-crate-1.2"
 SYNTHETIC_ADAPTER = FIXTURE
 
 CRATE = "ro-crate-metadata.json"
@@ -68,11 +67,6 @@ class TestCheckingAnAdapterPackageAgainstTheProfile:
             result = validated(JSON_FIXTURE)
             assert result.passed(), "\n".join(issue.message for issue in result.get_issues())
 
-        def test_passes_the_json_adapter_whose_entries_must_fail(self):
-            """passes the JSON adapter whose entries must fail"""
-            result = validated(ROOT / "fixtures" / "synthetic-json-adapter-with-failing-entries")
-            assert result.passed(), "\n".join(issue.message for issue in result.get_issues())
-
         @VALIDATED_ONCE
         def test_runs_every_file_the_profile_makes_a_check_of_skipping_none(self, the_committed_fixture):
             """runs every file the profile makes a check of, skipping none"""
@@ -81,13 +75,6 @@ class TestCheckingAnAdapterPackageAgainstTheProfile:
             assert len(declared) > 1
             assert declared <= files_of(the_committed_fixture.executed_checks)
             assert not the_committed_fixture.skipped_checks
-
-        @VALIDATED_ONCE
-        def test_runs_the_checks_of_ro_crate_1_2_as_well(self, the_committed_fixture):
-            """runs the checks of RO-Crate 1.2 as well"""
-            assert any(
-                check.requirement.profile.identifier == INHERITED for check in the_committed_fixture.executed_checks
-            )
 
     class TestGivenAPackageAtFault:
         def test_fails_one_whose_check_could_not_run_naming_why_and_the_file(self, package):

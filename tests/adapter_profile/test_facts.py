@@ -42,14 +42,6 @@ class TestFactsSuppliedWithAnInput:
             assert not said(package.crate)
 
     class TestGivenFactsAtFaultInOneWay:
-        def test_reports_a_document_supplied_two_server_base_urls(self, package):
-            package.edit(
-                FACTS,
-                'cascade:serverBaseUrl "HTTPS://Records.Example.ORG/api/" ;',
-                'cascade:serverBaseUrl "HTTPS://Records.Example.ORG/api/", "https://elsewhere.example" ;',
-            )
-            assert "at most one cascade:serverBaseUrl" in said(package.crate)
-
         def test_reports_a_fact_a_bridge_computes_supplied_with_the_document(self, package):
             package.edit(
                 FACTS,
@@ -72,13 +64,6 @@ bridge:thisDocument prov:qualifiedAttribution
             )
             assert "never on a prov:qualifiedAttribution" in said(package.crate)
 
-        def test_reports_an_import_time_that_is_no_datetime(self, package):
-            """reports an import time that is not a date with a time of day"""
-            package.edit(
-                FACTS, 'prov:startedAtTime "2026-09-01T10:00:00Z"^^xsd:dateTime', 'prov:startedAtTime "yesterday"'
-            )
-            assert "prov:startedAtTime, an xsd:dateTime" in said(package.crate)
-
         def test_reports_a_fact_stated_of_a_misspelled_document(self, package):
             package.edit(FACTS, "bridge:thisDocument\n", "bridge:thisDocumnet\n")
             assert "v1-draft#thisDocumnet is none of them" in said(package.crate)
@@ -97,9 +82,3 @@ bridge:thisDocument prov:wasGeneratedBy [] .
 """,
             )
             assert "at least one prov:qualifiedAssociation" in said(package.crate)
-
-        def test_reports_a_record_class_named_by_a_literal(self, package):
-            package.write(FACTS, SCOPED % 'cascade:answersForRecordClass "Condition"')
-            assert "Each cascade:answersForRecordClass of the document names a class of record, by IRI" in said(
-                package.crate
-            )

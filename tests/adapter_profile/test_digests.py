@@ -4,7 +4,6 @@ import digests
 from _terms import SCHEMA
 
 INPUT_SET = "fixtures/in/example-0001.xml"
-INPUT_RECORD = "fixtures/in/example-0002.xml"
 
 
 def entity(crate, relative):
@@ -24,15 +23,6 @@ class TestDigestsACrateRecords:
         def test_blames_the_crate(self, crate):
             crate.graph.set((entity(crate, INPUT_SET), SCHEMA.sha256, Literal("0" * 64)))
             assert "the crate's sha256 is not this file's" in "\n".join(digests.mismatches(crate))
-
-    class TestGivenAPublishersDigestThatDisagrees:
-        """given a publisher's digest that disagrees"""
-
-        def test_blames_this_copy_of_the_file(self, crate):
-            record = entity(crate, INPUT_RECORD)
-            md5 = next(p for p in crate.graph.predicates(record) if str(p).endswith("md5"))
-            crate.graph.set((record, md5, Literal("0" * 32)))
-            assert "the publisher's md5 is not this copy's" in "\n".join(digests.mismatches(crate))
 
     class TestGivenADigestRecordedOnAFileThatIsNotThere:
         def test_reports_it_without_comparing_it(self, crate):

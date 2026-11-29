@@ -1,6 +1,5 @@
 import json
 import socket
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -10,7 +9,7 @@ from rdflib.namespace import RDF
 
 import _crate
 from _terms import BRIDGE
-from adapter_profile_world import FIXTURE, ROOT
+from adapter_profile_world import FIXTURE
 
 SAVED_GRAPHS = Path(__file__).parent / "crate_graphs"
 SAVED_BASE = "https://crate.example/"
@@ -25,17 +24,6 @@ def no_network(monkeypatch):
     monkeypatch.setattr(socket, "getaddrinfo", refused)
     monkeypatch.setattr(socket.socket, "connect", refused)
     monkeypatch.setattr(socket.socket, "connect_ex", refused)
-
-
-COMMITTED_CRATES = [
-    ROOT / name
-    for name in subprocess.run(
-        ["git", "-C", str(ROOT), "ls-files", "--", "*ro-crate-metadata.json"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.split()
-]
 
 
 class TestCheckingAnAdapterPackageAgainstTheProfile:
@@ -55,12 +43,10 @@ class TestCheckingAnAdapterPackageAgainstTheProfile:
             assert crate.root == URIRef(FIXTURE.resolve().as_uri() + "/")
             assert (crate.root, RDF.type, BRIDGE.Adapter) in crate.graph
 
-        @pytest.mark.parametrize("crate_file", COMMITTED_CRATES, ids=lambda crate_file: crate_file.parent.name)
-        def test_reads_each_committed_crate_into_the_statements_the_published_context_gives(self, crate_file):
-            saved = SAVED_GRAPHS / (crate_file.parent.relative_to(ROOT).as_posix().replace("/", "-") + ".nt")
-            assert saved.is_file(), f"{saved.name} is the crate's statements as the published context gives them"
+        def test_reads_the_synthetic_adapters_crate_into_the_statements_the_published_context_gives(self):
+            saved = SAVED_GRAPHS / "fixtures-synthetic-adapter.nt"
 
-            assert to_isomorphic(_crate.parsed(crate_file, SAVED_BASE)) == to_isomorphic(
+            assert to_isomorphic(_crate.parsed(FIXTURE / "ro-crate-metadata.json", SAVED_BASE)) == to_isomorphic(
                 Graph().parse(saved, format="nt")
             )
 

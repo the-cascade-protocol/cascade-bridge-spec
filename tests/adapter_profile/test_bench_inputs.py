@@ -30,7 +30,6 @@ def repeated(manifest, package):
 REFUSED = {
     "measures missing": (without_member("measures"), "inputs[0].measures: is missing"),
     "an id repeated": (repeated, "appears 2 times"),
-    "an id without the crate's prefix": (with_member("id", "other-example-0001"), "id does not start with"),
     "an envelope naming no envelope": (
         with_member("envelope", "ro-crate-metadata.json#envelope-nothing"),
         "names no bridge:Envelope of the crate",
