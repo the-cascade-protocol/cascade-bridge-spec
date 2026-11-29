@@ -57,9 +57,18 @@ class TestTheCrateAndItsTestManifestAsOneGraph:
             crate.graph.remove((crate.manifest_iri, BRIDGE.adapter, None))
             assert "whose bridge:adapter is this adapter" in "\n".join(shapes.violations(crate))
 
-        def test_reports_a_conversion_result_that_names_no_expected_graph(self, crate):
-            crate.graph.remove((result_of_a_conversion_test(crate), BRIDGE.expectedGraph, None))
-            assert "bridge:expectedGraph" in "\n".join(shapes.violations(crate))
+        @pytest.mark.parametrize("keeping_the_result", [True, False], ids=["a result of its findings only", "no result"])
+        def test_reports_nothing_for_a_conversion_test_that_names_no_expected_graph(self, crate, keeping_the_result):
+            result = result_of_a_conversion_test(crate)
+            crate.graph.remove((result, BRIDGE.expectedGraph, None))
+            if not keeping_the_result:
+                crate.graph.remove((None, MF.result, result))
+            assert not list(shapes.violations(crate))
+
+        def test_reports_a_conversion_test_that_names_a_check_it_must_fail_and_an_expected_graph(self, crate):
+            test = crate.graph.value(None, MF.result, result_of_a_conversion_test(crate))
+            crate.graph.add((test, BRIDGE.expectedFailedCheck, BRIDGE.findingsAreWhatTheTestNames))
+            assert "names no bridge:expectedGraph" in "\n".join(shapes.violations(crate))
 
         def test_reports_nothing_for_a_conversion_result_that_names_no_findings_since_its_notes_are_not_compared(
             self, crate
