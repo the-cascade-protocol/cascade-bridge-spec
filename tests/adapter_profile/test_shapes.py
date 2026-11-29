@@ -57,7 +57,9 @@ class TestTheCrateAndItsTestManifestAsOneGraph:
             crate.graph.remove((crate.manifest_iri, BRIDGE.adapter, None))
             assert "whose bridge:adapter is this adapter" in "\n".join(shapes.violations(crate))
 
-        @pytest.mark.parametrize("keeping_the_result", [True, False], ids=["a result of its findings only", "no result"])
+        @pytest.mark.parametrize(
+            "keeping_the_result", [True, False], ids=["a result of its findings only", "no result"]
+        )
         def test_reports_nothing_for_a_conversion_test_that_names_no_expected_graph(self, crate, keeping_the_result):
             result = result_of_a_conversion_test(crate)
             crate.graph.remove((result, BRIDGE.expectedGraph, None))
