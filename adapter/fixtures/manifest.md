@@ -18,8 +18,7 @@ crate's root entity.
 
 ## When a test names its graph
 
-A conversion test names `bridge:expectedGraph` only when it is about the graph the conversion writes. A test about
-the accounting or its notes names none, and one that must fail by a check names none.
+A conversion test names `bridge:expectedGraph` only where it is about the graph.
 
 ## When a test names its notes
 

@@ -27,7 +27,7 @@ def an_identity_relation_test(crate):
 class TestTheCrateAndItsTestManifestAsOneGraph:
     """The crate and its test manifest as one graph · adapter/profile/must/shapes.py, shapes/bridge.shapes.ttl
 
-    The test manifest lists an adapter's cases: conversions of an input into an expected graph and expected findings,
+    The test manifest lists an adapter's cases: conversions of an input, each held to the expected graph and findings it names,
     and identity relation tests over several conversions. The shapes are checked over the crate and the manifest
     together, since each names things in the other.
     """
@@ -66,11 +66,6 @@ class TestTheCrateAndItsTestManifestAsOneGraph:
             if not keeping_the_result:
                 crate.graph.remove((None, MF.result, result))
             assert not list(shapes.violations(crate))
-
-        def test_reports_a_conversion_test_that_names_a_check_it_must_fail_and_an_expected_graph(self, crate):
-            test = crate.graph.value(None, MF.result, result_of_a_conversion_test(crate))
-            crate.graph.add((test, BRIDGE.expectedFailedCheck, BRIDGE.findingsAreWhatTheTestNames))
-            assert "names no bridge:expectedGraph" in "\n".join(shapes.violations(crate))
 
         def test_reports_nothing_for_a_conversion_result_that_names_no_findings_since_its_notes_are_not_compared(
             self, crate

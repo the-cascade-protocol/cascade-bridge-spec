@@ -36,7 +36,8 @@ findings are data there, never failures ([`library.md`](library.md)).
 
 It is one check, not one for each, because an author fixes each in one place: the notes the test names, or what the
 conversion writes. An entry may fail both this check and the accounting check above, and `bridge:failedCheck` then
-names both. A graph that is not the expected graph fails the entry and names no check, so an entry that must fail by a check names no expected graph.
+names both. A graph that is not the expected graph fails the entry and names no check, so an entry that must fail by a
+check names no expected graph.
 
 **Owed.** An occurrence is owed when the accounting marks its path `bridge:carried` or `bridge:carriedInPart`, or its
 path's entry (the entry that stands for the path as the record writes it, [by its form](../adapter/README.md#saying-where-a-place-stands-in-each-form-of-a-path))

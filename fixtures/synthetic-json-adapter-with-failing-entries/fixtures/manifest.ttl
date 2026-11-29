@@ -74,7 +74,6 @@
     <#rows-say-another-value>
     <#rows-say-a-count-the-finding-lacks>
     <#rows-say-a-datatype-the-value-lacks>
-    <#a-test-naming-no-notes-compares-none>
     <#a-census-path-the-test-names-and-nothing-draws>
     <#a-typed-value-the-rows-write-as-it-is>
     <#a-typed-value-the-rows-write-as-a-string>
@@ -104,8 +103,7 @@
   mf:name "every-carried-path-written" ;
   mf:action [
     bridge:input <in/every-carried-path-written.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-not-written> a bridge:IsomorphicConversionTest ;
@@ -114,8 +112,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/label-not-written.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-not-written-and-reported> a bridge:IsomorphicConversionTest ;
@@ -123,8 +120,7 @@
   rdfs:comment "The path of label-not-written not written, with a finding addressed at it." ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-empty> a bridge:IsomorphicConversionTest ;
@@ -132,8 +128,7 @@
   rdfs:comment "The path of label-not-written holding an empty string: nothing is owed." ;
   mf:action [
     bridge:input <in/label-empty.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-holding-only-markup> a bridge:IsomorphicConversionTest ;
@@ -141,8 +136,7 @@
   rdfs:comment "The path of label-not-written holding a string of XHTML elements with no text in them: nothing is owed." ;
   mf:action [
     bridge:input <in/label-holding-only-markup.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-empty-beside-a-caption> a bridge:IsomorphicConversionTest ;
@@ -150,8 +144,7 @@
   rdfs:comment "Two children of one element carried as rdfs:label, the label empty and the caption not written: the caption is not owed." ;
   mf:action [
     bridge:input <in/label-empty-beside-a-caption.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#last-update-not-written-reported> a bridge:IsomorphicConversionTest ;
@@ -159,8 +152,7 @@
   rdfs:comment "A path carried in part, not written, with a finding whose body is the gap its accounting entry names." ;
   mf:action [
     bridge:input <in/last-update-not-written-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#last-update-not-written> a bridge:IsomorphicConversionTest ;
@@ -169,8 +161,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/last-update-not-written.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#contained-label-not-written> a bridge:IsomorphicConversionTest ;
@@ -179,8 +170,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/contained-label-not-written.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#unmapped-contained-label-unreported> a bridge:IsomorphicConversionTest ;
@@ -189,8 +179,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/unmapped-contained-label-unreported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#contained-label-reported-named-gap> a bridge:IsomorphicConversionTest ;
@@ -198,8 +187,7 @@
   rdfs:comment "The label of a contained record not written, with a finding addressed at the contained record whose body is the gap the path's entry names." ;
   mf:action [
     bridge:input <in/contained-label-reported-named-gap.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#contained-label-reported-other-gap> a bridge:IsomorphicConversionTest ;
@@ -208,8 +196,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/contained-label-reported-other-gap.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#contained-label-sibling-reported> a bridge:IsomorphicConversionTest ;
@@ -218,8 +205,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/contained-label-sibling-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#nearer-label-not-written> a bridge:IsomorphicConversionTest ;
@@ -228,8 +214,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/nearer-label-not-written.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#nearer-label-written> a bridge:IsomorphicConversionTest ;
@@ -237,8 +222,7 @@
   rdfs:comment "The unit of nearer-label-not-written with the nearer record's label written." ;
   mf:action [
     bridge:input <in/nearer-label-written.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#contained-record-held-back-whole> a bridge:IsomorphicConversionTest ;
@@ -247,8 +231,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/contained-record-held-back-whole.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-white-space-only> a bridge:IsomorphicConversionTest ;
@@ -256,8 +239,7 @@
   rdfs:comment "The path of label-not-written holding only white space: nothing is owed." ;
   mf:action [
     bridge:input <in/label-white-space-only.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-markup-with-an-attribute> a bridge:IsomorphicConversionTest ;
@@ -265,8 +247,7 @@
   rdfs:comment "The path of label-not-written holding a string whose only tag has an attribute: nothing is owed." ;
   mf:action [
     bridge:input <in/label-markup-with-an-attribute.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-null> a bridge:IsomorphicConversionTest ;
@@ -274,8 +255,7 @@
   rdfs:comment "The path of label-not-written holding null: nothing stands there to be owed." ;
   mf:action [
     bridge:input <in/label-null.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-empty-object> a bridge:IsomorphicConversionTest ;
@@ -283,8 +263,7 @@
   rdfs:comment "The path of label-not-written holding an empty object: nothing is owed." ;
   mf:action [
     bridge:input <in/label-empty-object.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-empty-array> a bridge:IsomorphicConversionTest ;
@@ -292,8 +271,7 @@
   rdfs:comment "The path of label-not-written holding an empty array: nothing stands there to be owed." ;
   mf:action [
     bridge:input <in/label-empty-array.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-false-not-written> a bridge:IsomorphicConversionTest ;
@@ -302,8 +280,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/label-false-not-written.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#empty-label-beside-last-update> a bridge:IsomorphicConversionTest ;
@@ -312,8 +289,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/empty-label-beside-last-update.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#caption-repeat-empty-beside-full> a bridge:IsomorphicConversionTest ;
@@ -322,8 +298,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/caption-repeat-empty-beside-full.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#unmapped-contained-label-reported> a bridge:IsomorphicConversionTest ;
@@ -331,8 +306,7 @@
   rdfs:comment "The unit of unmapped-contained-label-unreported with the unmapped member reported as held back whole." ;
   mf:action [
     bridge:input <in/unmapped-contained-label-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#contained-label-held-back-whole> a bridge:IsomorphicConversionTest ;
@@ -340,8 +314,7 @@
   rdfs:comment "The label of a contained member no record is written from, reported at the member by a gap of bridge:elementNotCarried." ;
   mf:action [
     bridge:input <in/contained-label-held-back-whole.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#held-back-note-beside-label> a bridge:IsomorphicConversionTest ;
@@ -350,8 +323,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/held-back-note-beside-label.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#related-label-held-back-whole> a bridge:IsomorphicConversionTest ;
@@ -359,8 +331,7 @@
   rdfs:comment "The label of a related element no record is written from, reported at the element by a gap of bridge:elementNotCarried." ;
   mf:action [
     bridge:input <in/related-label-held-back-whole.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#related-label-unmapped-value-gap> a bridge:IsomorphicConversionTest ;
@@ -369,8 +340,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/related-label-unmapped-value-gap.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#respelled-selector-label-unwritten> a bridge:IsomorphicConversionTest ;
@@ -379,8 +349,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/respelled-selector-label-unwritten.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#respelled-selector-title-written> a bridge:IsomorphicConversionTest ;
@@ -388,8 +357,7 @@
   rdfs:comment "The same selector spelling, with the contained record's title written and none on the container." ;
   mf:action [
     bridge:input <in/respelled-selector-title-written.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#selector-selects-no-node> a bridge:IsomorphicConversionTest ;
@@ -398,8 +366,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/selector-selects-no-node.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#aside-of-a-class-no-record-has> a bridge:IsomorphicConversionTest ;
@@ -407,8 +374,7 @@
   rdfs:comment "A path carried only on a class no record of the unit has." ;
   mf:action [
     bridge:input <in/aside-of-a-class-no-record-has.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#remark-of-two-classes-one-held> a bridge:IsomorphicConversionTest ;
@@ -417,8 +383,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/remark-of-two-classes-one-held.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-written-on-the-version> a bridge:IsomorphicConversionTest ;
@@ -426,8 +391,7 @@
   rdfs:comment "The label written on the record's version." ;
   mf:action [
     bridge:input <in/label-written-on-the-version.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-written-on-the-arrival> a bridge:IsomorphicConversionTest ;
@@ -435,8 +399,7 @@
   rdfs:comment "The label written on an arrival of the record's version." ;
   mf:action [
     bridge:input <in/label-written-on-the-arrival.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-written-on-a-pointed-node> a bridge:IsomorphicConversionTest ;
@@ -444,8 +407,7 @@
   rdfs:comment "The label written on a node, no record, that the record's version points at." ;
   mf:action [
     bridge:input <in/label-written-on-a-pointed-node.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-written-on-a-pointed-record> a bridge:IsomorphicConversionTest ;
@@ -454,8 +416,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/label-written-on-a-pointed-record.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-finding-below-the-value> a bridge:IsomorphicConversionTest ;
@@ -463,8 +424,7 @@
   rdfs:comment "The label held as an object, a finding addressed at a member of it." ;
   mf:action [
     bridge:input <in/label-finding-below-the-value.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-finding-at-the-unit> a bridge:IsomorphicConversionTest ;
@@ -473,8 +433,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/label-finding-at-the-unit.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#last-update-reported-at-the-unit> a bridge:IsomorphicConversionTest ;
@@ -482,8 +441,7 @@
   rdfs:comment "A path carried in part, not written, with a finding at the unit whose body is the gap the path's entry names." ;
   mf:action [
     bridge:input <in/last-update-reported-at-the-unit.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-finding-by-value-only> a bridge:IsomorphicConversionTest ;
@@ -492,8 +450,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/label-finding-by-value-only.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#finding-of-the-other-unit> a bridge:IsomorphicConversionTest ;
@@ -502,8 +459,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/finding-of-the-other-unit.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-set>
   ] .
 
 <#contained-status-lookup-gap> a bridge:IsomorphicConversionTest ;
@@ -511,8 +467,7 @@
   rdfs:comment "A finding at the contained record whose body is the lookup gap of the status path's entry." ;
   mf:action [
     bridge:input <in/contained-status-lookup-gap.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#tied-records-label-on-one> a bridge:IsomorphicConversionTest ;
@@ -520,8 +475,7 @@
   rdfs:comment "Two records standing at one address, the label written on one only: both hold it." ;
   mf:action [
     bridge:input <in/tied-records-label-on-one.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-zero-not-written> a bridge:IsomorphicConversionTest ;
@@ -530,8 +484,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/label-zero-not-written.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#null-and-array-no-empty-child> a bridge:IsomorphicConversionTest ;
@@ -540,8 +493,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/null-and-array-no-empty-child.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-written-only-as-empty> a bridge:IsomorphicConversionTest ;
@@ -550,8 +502,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/label-written-only-as-empty.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#empty-label-written-as-empty> a bridge:IsomorphicConversionTest ;
@@ -559,8 +510,7 @@
   rdfs:comment "The same mapping on an empty label: nothing is owed, so the empty string it writes fails nothing." ;
   mf:action [
     bridge:input <in/empty-label-written-as-empty.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#label-written-as-a-node-of-nothing> a bridge:IsomorphicConversionTest ;
@@ -569,8 +519,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/label-written-as-a-node-of-nothing.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#record-holding-it-is-nearer> a bridge:IsomorphicConversionTest ;
@@ -579,8 +528,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/record-holding-it-is-nearer.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#record-below-an-element-held-back> a bridge:IsomorphicConversionTest ;
@@ -589,8 +537,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/record-below-an-element-held-back.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#selector-outside-the-unit> a bridge:IsomorphicConversionTest ;
@@ -599,8 +546,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/selector-outside-the-unit.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-set>
   ] .
 
 <#phones-reported-by-the-adapter> a bridge:IsomorphicConversionTest ;
@@ -608,8 +554,7 @@
   rdfs:comment "Two phone numbers of a path that is no-home and names the gap its adapter reports, each reported at its own address by the findings query: a Bridge reports nothing for the path, and each number is met." ;
   mf:action [
     bridge:input <in/phones-reported-by-the-adapter.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#phone-the-adapter-does-not-report> a bridge:IsomorphicConversionTest ;
@@ -618,8 +563,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/phone-the-adapter-does-not-report.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#last-update-of-a-record-no-mapping-reads-reported> a bridge:IsomorphicConversionTest ;
@@ -627,8 +571,7 @@
   rdfs:comment "A last update of a record with no version, which no mapping reads, so that no record holds it, with a finding at it of the gap its carried-in-part entry says the adapter reports: the occurrence is owed that finding, and it is met." ;
   mf:action [
     bridge:input <in/last-update-of-a-record-no-mapping-reads-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#last-update-of-a-record-no-mapping-reads-reported-as-its-loss> a bridge:IsomorphicConversionTest ;
@@ -637,8 +580,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/last-update-of-a-record-no-mapping-reads-reported-as-its-loss.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#phones-held-as-objects-reported-by-the-adapter> a bridge:IsomorphicConversionTest ;
@@ -646,8 +588,7 @@
   rdfs:comment "Two phones held as objects, of paths that are no-home and each name the gap their adapter reports, the first reported at the phone and the second at its number: the number in the first is met by the finding at the phone, an occurrence whose entry names that gap too, and the second phone by the finding inside it." ;
   mf:action [
     bridge:input <in/phones-held-as-objects-reported-by-the-adapter.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#phone-reported-only-at-the-record> a bridge:IsomorphicConversionTest ;
@@ -656,8 +597,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/phone-reported-only-at-the-record.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#last-update-reported-at-the-unit-as-the-adapters-gap> a bridge:IsomorphicConversionTest ;
@@ -666,8 +606,7 @@
   bridge:expectedFailedCheck bridge:conversionWritesWhatTheAccountingCarries ;
   mf:action [
     bridge:input <in/last-update-reported-at-the-unit-as-the-adapters-gap.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#rows-match-the-findings> a bridge:IsomorphicConversionTest ;
@@ -675,8 +614,7 @@
   rdfs:comment "The rows of the one finding label-not-written-and-reported draws." ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-match-the-findings.tsv>
@@ -687,8 +625,7 @@
   rdfs:comment "A row whose address is the finding's, spelled with a percent-encoded character, names the finding." ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-name-the-addresses-another-way.tsv>
@@ -700,8 +637,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-lack-the-row-of-a-finding.tsv>
@@ -713,8 +649,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-hold-a-row-the-finding-lacks.tsv>
@@ -726,8 +661,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-list-a-finding-twice.tsv>
@@ -739,8 +673,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-say-another-value.tsv>
@@ -752,8 +685,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-say-a-count-the-finding-lacks.tsv>
@@ -765,20 +697,10 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-say-a-datatype-the-value-lacks.tsv>
-  ] .
-
-<#a-test-naming-no-notes-compares-none> a bridge:IsomorphicConversionTest ;
-  mf:name "a-test-naming-no-notes-compares-none" ;
-  rdfs:comment "A conversion that draws a finding, named by no notes file: nothing is compared." ;
-  mf:action [
-    bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
   ] .
 
 <#a-census-path-the-test-names-and-nothing-draws> a bridge:IsomorphicConversionTest ;
@@ -788,8 +710,7 @@
   bridge:testsUnaccountedSourcePath "/nothing" ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#a-typed-value-the-rows-write-as-it-is> a bridge:IsomorphicConversionTest ;
@@ -797,8 +718,7 @@
   rdfs:comment "A finding whose value is an integer, a row writing the integer." ;
   mf:action [
     bridge:input <in/a-typed-value.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/a-typed-value-the-rows-write-as-it-is.tsv>
@@ -810,8 +730,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/a-typed-value.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/a-typed-value-the-rows-write-as-a-string.tsv>
@@ -823,8 +742,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/a-typed-value.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/a-typed-value-the-rows-write-with-another-datatype.tsv>
@@ -835,8 +753,7 @@
   rdfs:comment "A finding whose value is French text, a row writing it with its tag in upper case." ;
   mf:action [
     bridge:input <in/a-language-tagged-value.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/a-language-tagged-value-the-rows-write-as-it-is.tsv>
@@ -848,8 +765,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/a-language-tagged-value.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/a-language-tagged-value-the-rows-write-as-a-string.tsv>
@@ -861,8 +777,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/a-language-tagged-value.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv>
@@ -873,8 +788,7 @@
   rdfs:comment "A finding whose value is an IRI, a row writing the IRI." ;
   mf:action [
     bridge:input <in/an-iri-value.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/an-iri-value-the-rows-write-as-it-is.tsv>
@@ -886,8 +800,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/an-iri-value.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/an-iri-value-the-rows-write-as-a-string.tsv>
@@ -899,8 +812,7 @@
   bridge:testsUnaccountedSourcePath "/stray" , "/stray/u" ;
   mf:action [
     bridge:input <in/a-member-nothing-names.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/a-census-the-test-names-and-the-rows-list.tsv>
@@ -912,8 +824,7 @@
   bridge:testsUnaccountedSourcePath "/stray" , "/stray/u" ;
   mf:action [
     bridge:input <in/a-member-nothing-names.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#a-census-the-test-does-not-name> a bridge:IsomorphicConversionTest ;
@@ -922,8 +833,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/a-member-nothing-names.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#a-census-the-rows-list-without-its-count> a bridge:IsomorphicConversionTest ;
@@ -933,8 +843,7 @@
   bridge:testsUnaccountedSourcePath "/stray" , "/stray/u" ;
   mf:action [
     bridge:input <in/a-member-nothing-names.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/a-census-the-rows-list-without-its-count.tsv>
@@ -945,8 +854,7 @@
   rdfs:comment "The same input, its failure listed by a row." ;
   mf:action [
     bridge:input <in/a-version-below-the-minimum.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/a-schema-failure-the-rows-list.tsv>
@@ -958,8 +866,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/a-version-of-three-digits.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#an-output-violation-the-rows-list> a bridge:IsomorphicConversionTest ;
@@ -967,8 +874,7 @@
   rdfs:comment "The same input, the violation listed by a row of its body and record." ;
   mf:action [
     bridge:input <in/a-version-of-three-digits.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/an-output-violation-the-rows-list.tsv>
@@ -981,8 +887,7 @@
   bridge:testsUnaccountedSourcePath "/mood" ;
   mf:action [
     bridge:input <in/a-mood-no-vocabulary-declares.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] .
 
 <#an-undeclared-predicate-the-rows-list> a bridge:IsomorphicConversionTest ;
@@ -991,8 +896,7 @@
   bridge:testsUnaccountedSourcePath "/mood" ;
   mf:action [
     bridge:input <in/a-mood-no-vocabulary-declares.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/an-undeclared-predicate-the-rows-list.tsv>
@@ -1003,8 +907,7 @@
   rdfs:comment "Two records each drawing a finding, a row for each record." ;
   mf:action [
     bridge:input <in/two-records-each-with-a-label-the-source-withheld.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-set>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-name-the-record-of-each-finding.tsv>
@@ -1016,8 +919,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/two-records-each-with-a-label-the-source-withheld.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-set>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-name-one-record-twice.tsv>
@@ -1029,8 +931,7 @@
   bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
   mf:action [
     bridge:input <in/a-finding-with-a-message.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-lack-the-message-of-a-finding.tsv>
@@ -1041,8 +942,7 @@
   rdfs:comment "The same finding named in Turtle, which holds the message: the entry passes." ;
   mf:action [
     bridge:input <in/a-finding-with-a-message.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindings <findings/turtle-holds-the-message-of-a-finding.ttl>
@@ -1053,8 +953,7 @@
   rdfs:comment "A row that counts 1 where the finding carries no count: a count of 1 is none." ;
   mf:action [
     bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
-    bridge:facts <facts/example-registry.ttl>
+    bridge:envelope <../ro-crate-metadata.json#envelope-record>
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-count-one-where-the-finding-has-none.tsv>

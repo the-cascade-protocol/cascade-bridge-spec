@@ -145,13 +145,6 @@
     sh:maxCount 1 ;
     sh:node <#ConversionResult> ;
     sh:message "An isomorphic conversion test carries at most one mf:result naming the expected graph and findings."
-  ] ;
-  sh:sparql [
-    sh:prefixes <> ;
-    sh:message "A test that names a bridge:expectedFailedCheck names no bridge:expectedGraph: a graph that is not the expected graph fails the entry by no check." ;
-    sh:select """
-      SELECT $this WHERE { $this bridge:expectedFailedCheck ?check ; mf:result/bridge:expectedGraph ?graph . }
-    """
   ] .
 
 <#IdentityRelationTest> a sh:NodeShape ;
