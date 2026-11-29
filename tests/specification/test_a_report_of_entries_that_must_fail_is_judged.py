@@ -41,10 +41,9 @@ MUST_PASS = sorted(ENTRIES - set(MUST_FAIL_BY_THE_FINDINGS))
 
 
 def as_listed():
-    return (
-        {name: ("failed", THE_FINDINGS_CHECK) for name in MUST_FAIL_BY_THE_FINDINGS}
-        | {name: ("passed", None) for name in MUST_PASS}
-    )
+    return {name: ("failed", THE_FINDINGS_CHECK) for name in MUST_FAIL_BY_THE_FINDINGS} | {
+        name: ("passed", None) for name in MUST_PASS
+    }
 
 
 def written(outcomes):
