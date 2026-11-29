@@ -5,7 +5,7 @@
 
 <adapter> is a git checkout of an adapter; --repository is the adapter's repository on the web, where the page links
 each file at the checkout's commit; --report is the adapter's conformance report; --way-back names the page the
-explorer was reached from, which the page links in its bar and at its end; each --stylesheet is linked ahead of the
+explorer was reached from, which the page links in its bar; each --stylesheet is linked ahead of the
 page's own, which reads the site's tokens by name and falls back to the site's values. Writes index.html and
 cases/<n>.json (a test case, read when a reader opens it) into <folder>.
 """
@@ -27,6 +27,7 @@ sys.path.insert(0, str(SPEC / "adapter" / "profile"))
 
 from _terms import BRIDGE, MF, SCHEMA
 
+# a line's content: up to a TAB, or a "#" that starts the line or follows a space (as carried.rs reads it)
 CONTENT_OF_A_LINE = re.compile(r"(?:[^\t#]|(?<=\S)#)*")
 TEST_NAME = re.compile(r"""\b(?:test|it)\(\s*(["'`])((?:\\.|(?!\1).)*)\1""")
 NOT_CARRIED = (
@@ -48,17 +49,12 @@ def main(argv=None):
     out = arguments.out
     if out.exists() and any(out.iterdir()):
         sys.exit(f"{out} is not empty; the explorer is written into an empty folder")
-    adapter = Adapter(arguments.adapter)
-    commit = subprocess.run(
-        ["git", "-C", str(adapter.folder), "rev-parse", "HEAD"], check=True, capture_output=True, text=True
-    ).stdout.strip()
-    repository = arguments.repository.rstrip("/")
-    blob = f"{repository}/blob/{commit}/"
-    cases = read_cases(adapter, blob)
+    adapter = Adapter(arguments.adapter, arguments.repository.rstrip("/"))
+    cases = read_cases(adapter)
     (out / "cases").mkdir(parents=True, exist_ok=True)
     for number, case in enumerate(cases, 1):
         (out / "cases" / f"{number}.json").write_text(json.dumps(case, ensure_ascii=False), encoding="utf-8")
-    text = page(adapter, f"{repository}/tree/{commit}", commit, blob, arguments.report, cases, arguments)
+    text = page(adapter, cases, arguments)
     (out / "index.html").write_text(text, encoding="utf-8")
 
 
@@ -79,8 +75,13 @@ def local_name(iri):
 
 
 class Adapter:
-    def __init__(self, folder):
+    def __init__(self, folder, repository):
         self.folder = folder.resolve()
+        self.commit = subprocess.run(
+            ["git", "-C", str(self.folder), "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+        ).stdout.strip()
+        self.tree = f"{repository}/tree/{self.commit}"
+        self.blob = f"{repository}/blob/{self.commit}/"
         crate_file = self.folder / "ro-crate-metadata.json"
         crate = json.loads(crate_file.read_text(encoding="utf-8"))
         context = [part for part in crate["@context"] if isinstance(part, dict)]
@@ -97,7 +98,10 @@ class Adapter:
         return str(self.crate.value(self.root, predicate) or "")
 
     def file(self, predicate):
-        return path_of(self.crate.value(self.root, predicate))
+        iri = self.crate.value(self.root, predicate)
+        if iri is None:
+            sys.exit(f"the crate of {self.folder.name} names no {predicate.n3(self.crate.namespace_manager)}")
+        return path_of(iri)
 
     def relative(self, path):
         return path.resolve().relative_to(self.folder).as_posix()
@@ -123,7 +127,7 @@ class Adapter:
         ]
 
 
-def read_cases(adapter, blob):
+def read_cases(adapter):
     cases = []
     head = adapter.manifest.value(adapter.manifest_iri, MF.entries)
     for test in [] if head is None else adapter.manifest.items(head):
@@ -141,7 +145,11 @@ def read_cases(adapter, blob):
         for role, iri in iris.items():
             if iri is not None and path_of(iri).is_file():
                 file = adapter.relative(path_of(iri))
-                case[role] = {"file": file, "link": blob + file, "text": path_of(iri).read_bytes().decode("utf-8")}
+                case[role] = {
+                    "file": file,
+                    "link": adapter.blob + file,
+                    "text": path_of(iri).read_bytes().decode("utf-8"),
+                }
         cases.append(case)
     return cases
 
@@ -161,8 +169,7 @@ def issue_name(url):
 
 def said_of(line, names):
     """What a test says of a line: the rest of the name of each test that begins with it."""
-    rests = (name[len(line) :] for name in names if name.startswith(line))
-    return [rest.lstrip(": ") for rest in rests if rest[:1] in (" ", ":")]
+    return [name[len(line) + 1 :].lstrip() for name in names if name.startswith((line + " ", line + ":"))]
 
 
 def type_view(name, lines, ids, names):
@@ -182,7 +189,7 @@ def type_view(name, lines, ids, names):
     )
 
 
-def page(adapter, tree, commit, blob, report, cases, arguments):
+def page(adapter, cases, arguments):
     types, ids = adapter.types()
     names = adapter.test_names()
     name, identifier, version = (
@@ -190,7 +197,7 @@ def page(adapter, tree, commit, blob, report, cases, arguments):
         adapter.value(SCHEMA.identifier),
         adapter.value(SCHEMA.version),
     )
-    at = link(tree, f"<code>{e(commit[:7])}</code>")
+    at = link(adapter.tree, f"<code>{e(adapter.commit[:7])}</code>")
     figures = f"{len(types)} types and {sum(map(len, types.values()))} lines"
     rows = "".join(
         f"<tr><td>{link('#type-' + type_, f'<code>{e(type_)}</code>')}"
@@ -217,7 +224,7 @@ def page(adapter, tree, commit, blob, report, cases, arguments):
     views = [
         f'<article class="view" id="overview"><div class="insp"><h1>{e(name)}</h1>'
         f'<p class="sub"><code>{e(identifier)}</code> {e(version)} at {at}</p>'
-        f"<p>It carries {figures}, listed in {link(blob + adapter.relative(adapter.carried), 'its list of carried fields')}. "
+        f"<p>It carries {figures}, listed in {link(adapter.blob + adapter.relative(adapter.carried), 'its list of carried fields')}. "
         f"{len(cases)} test cases of a conversion hold it to what it makes.</p></div></article>",
         f'<article class="view" id="paths"><div class="insp"><h1>What it carries</h1>'
         f'<table class="et"><thead><tr><th>type</th><th class="fig">lines</th></tr></thead><tbody>{rows}</tbody></table>'
@@ -239,19 +246,16 @@ def page(adapter, tree, commit, blob, report, cases, arguments):
         )
     )
     back = link(arguments.way_back[1], e(arguments.way_back[0])) if arguments.way_back else ""
-    steps = ([f"← {back}"] if back else []) + [link(report, "Its conformance report")]
+    steps = ([f"← {back}"] if back else []) + [link(arguments.report, "Its conformance report")]
     linked = "".join(f'<link rel="stylesheet" href="{e(href)}">\n' for href in arguments.stylesheet)
-    here = Path(__file__).with_suffix("")
-    style = here.with_suffix(".css").read_text(encoding="utf-8")
-    script = here.with_suffix(".js").read_text(encoding="utf-8")
-    footer = f"<footer><p>← {back}</p></footer>\n" if back else ""
+    style = Path(__file__).with_suffix(".css").read_text(encoding="utf-8")
+    script = Path(__file__).with_suffix(".js").read_text(encoding="utf-8")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(name)}: an adapter explorer</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2314202a'/%3E%3C/svg%3E">
 {linked}<style>{style}</style>
 </head>
 <body class="adapter-explorer">
@@ -267,7 +271,7 @@ def page(adapter, tree, commit, blob, report, cases, arguments):
 <main id="views">
 {chr(10).join(views)}
 </main>
-{footer}<script>{script}</script>
+<script>{script}</script>
 </body>
 </html>
 """

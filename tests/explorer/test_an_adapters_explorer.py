@@ -233,16 +233,23 @@ class TestAnAdaptersExplorer:
             ]
             assert head.index("../../site.css") < head.index("<style>")
 
-        def test_links_back_from_the_bar_and_from_the_end_of_the_page(self, explorer_run_as_the_site_runs_it):
+        def test_links_back_from_the_bar(self, explorer_run_as_the_site_runs_it):
             page = explorer_run_as_the_site_runs_it.page
-            link = '<a href="../index.html">Adapters</a>'
-            assert link in page.split("<nav>")[1].split("</nav>")[0]
-            assert link in page.split("</main>")[1]
+            assert '<a href="../index.html">Adapters</a>' in page.split("<nav>")[1].split("</nav>")[0]
 
         def test_links_nothing_without_them(self, explorer):
             assert 'rel="stylesheet"' not in explorer.page
             assert "../index.html" not in explorer.page
-            assert "<footer" not in explorer.page
+
+        def test_says_which_adapter_names_no_list_of_carried_fields(self, tmp_path):
+            adapter = tmp_path / "adapter"
+            the_synthetic_adapter_without_its_accounting(adapter)
+            crate_file = adapter / "ro-crate-metadata.json"
+            write(crate_file, crate_file.read_text(encoding="utf-8").replace("bridge:carriedFields", "bridge:other"))
+            with pytest.raises(SystemExit, match="adapter names no bridge:carriedFields"):
+                adapter_explorer.main(
+                    [str(adapter), "--repository", REPOSITORY, "--report", REPORT, "--out", str(tmp_path / "out")]
+                )
 
         def test_writes_into_an_empty_folder_only(self, tmp_path):
             write(tmp_path / "held", "a file")
@@ -283,6 +290,3 @@ class TestAnAdaptersExplorer:
                 "--sans": {"'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"},
                 "--serif": {"'Newsreader', Georgia, 'Times New Roman', serif"},
             }
-
-        def test_declares_an_icon_so_a_browser_asks_for_no_favicon(self, explorer):
-            assert re.search(r'<link rel="icon" href="data:', explorer.page.split("</head>")[0])

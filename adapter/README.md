@@ -227,7 +227,8 @@ entry names that gap. A `bridge:carriedInPart` entry may not name one.
 for each type its list of carried fields names, with the lines of the list that begin with the type, and its gaps and
 test cases. It reads only the files the crate names, so what the page lacks is fixed in the adapter's list.
 
-    python3 scripts/adapter_explorer.py <adapter> --repository https://github.com/<owner>/<adapter>         --report <conformance report URL> --out <empty folder>
+    python3 scripts/adapter_explorer.py <adapter> --repository https://github.com/<owner>/<adapter> \
+        --report <conformance report URL> --out <empty folder>
 
 Under a line, the page shows what the names of the adapter's tests (`tests/**/*.test.*js`) that begin with the line say
 after it. Serve the folder over HTTP: the page reads a test case's files when a reader opens it.
