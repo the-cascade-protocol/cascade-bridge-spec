@@ -53,7 +53,7 @@
 
 <#example-0005> a bridge:IsomorphicConversionTest ;
   mf:name "example-0005" ;
-  rdfs:comment "A record whose Note the findings query reports once for each note it holds, and whose Extension elements in a namespace the mapping reads nothing from draw no note." ;
+  rdfs:comment "A record whose Note the findings query reports once for each note it holds, and whose Extension elements in a namespace the mapping reads nothing from draw no note. A second record holding the status the concept map maps to withdrawn is not lifted." ;
   mf:action [
     bridge:input <in/example-0005.xml> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;

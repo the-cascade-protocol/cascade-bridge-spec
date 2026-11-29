@@ -7,7 +7,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rdflib import BNode, Graph, URIRef, Variable
 from rdflib.namespace import DCTERMS, RDF, SH
 from rdflib.plugins.sparql import prepareQuery
-from rdflib.plugins.sparql.parserutils import CompValue
 from rocrate_validator.models import ValidationContext
 from rocrate_validator.requirements.python import PyFunctionCheck, check, requirement
 
@@ -16,13 +15,6 @@ from _crate import file_name_of
 from _findings import SHAPES, report_findings, unmet
 from _json_source import RFC_6901, syntax_of
 from _terms import BRIDGE, OA
-
-QUERY_FORMS = {
-    BRIDGE.mapping: ("bridge:mapping", "CONSTRUCT"),
-    BRIDGE.findingsQuery: ("bridge:findingsQuery", "CONSTRUCT"),
-    BRIDGE.documentTableQuery: ("bridge:documentTableQuery", "CONSTRUCT"),
-    BRIDGE.detectQuery: ("bridge:detectQuery", "ASK"),
-}
 
 
 def constructed(template, subject, predicate):
@@ -69,15 +61,6 @@ def shapes_less_the_selector_and_the_severity_a_bridge_supplies():
     return shapes
 
 
-def operators(algebra):
-    if isinstance(algebra, CompValue):
-        yield algebra.name
-        yield from operators(list(algebra.values()))
-    elif isinstance(algebra, (list, tuple)):
-        for part in algebra:
-            yield from operators(part)
-
-
 def selectors_of_the_wrong_kind(name, template, json):
     typed = {
         (triple[0], triple[2])
@@ -100,34 +83,18 @@ def selectors_of_the_wrong_kind(name, template, json):
 
 
 def malformed(crate):
-    declared = [(prop, query) for prop in QUERY_FORMS for query in sorted(crate.graph.objects(crate.root, prop))]
     gaps = gaps_of(crate)
     json = syntax_of(crate) == "json"
-    for prop, query in declared:
-        term, form = QUERY_FORMS[prop]
+    for query in sorted(crate.graph.objects(crate.root, BRIDGE.findingsQuery)):
         name = file_name_of(query)
         path = crate.file_at(query)
         if path is None:
-            yield f"{term} names {query}, which is not a file in this package"
             continue
         try:
             parsed = prepareQuery(path.read_text(encoding="utf-8"))
-        except Exception as error:
-            yield f"{name} does not parse as SPARQL 1.1\n{error}"
+        except Exception:
             continue
-        held = set(operators(parsed.algebra))
-        if "ServiceGraphPattern" in held:
-            yield f"{name} holds a SERVICE pattern, which a Bridge refuses to prepare because it fetches"
-        if "DatasetClause" in held:
-            yield (
-                f"{name} holds a FROM or FROM NAMED clause, which a Bridge refuses to prepare because it "
-                "fetches and replaces the dataset a Bridge builds"
-            )
-        found = parsed.algebra.name.removesuffix("Query").upper()
-        if found != form:
-            yield f"{name} is a {found} query, where {term} requires {form}"
-            continue
-        if prop != BRIDGE.findingsQuery:
+        if parsed.algebra.name != "ConstructQuery":
             continue
         template = parsed.algebra.get("template") or ()
         targeted = dict(targets_of(template))
@@ -194,10 +161,10 @@ def malformed(crate):
             )
 
 
-@requirement(name="Queries")
-class Queries(PyFunctionCheck):
-    """Every query parses as SPARQL 1.1, in the form the property naming it declares."""
+@requirement(name="Findings queries")
+class FindingsQueries(PyFunctionCheck):
+    """Every findings query constructs findings of the form a Bridge reads."""
 
-    @check(name="every query parses in its declared form")
+    @check(name="every findings query constructs findings of that form")
     def run_check(self, context: ValidationContext) -> bool:
         return report_findings(self, context, malformed)

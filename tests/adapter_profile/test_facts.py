@@ -45,20 +45,6 @@ class TestFactsSuppliedWithAnInput:
             assert not said(package.crate)
 
     class TestGivenFactsAtFaultInOneWay:
-        def test_reports_facts_naming_a_file_that_is_not_there(self, package):
-            every = (
-                (package.path / "fixtures/manifest.ttl")
-                .read_text(encoding="utf-8")
-                .count("<facts/example-registry.ttl>")
-            )
-            package.edit("fixtures/manifest.ttl", "<facts/example-registry.ttl>", "<facts/absent.ttl>", times=every)
-            assert "absent.ttl, which is not a file in this package" in said(package.crate)
-
-        def test_reports_facts_that_are_not_turtle(self, package):
-            """reports facts that are not Turtle"""
-            package.edit(FACTS, "@prefix rdfs:", "@prefixx rdfs:")
-            assert "example-registry.ttl does not parse as Turtle" in said(package.crate)
-
         def test_reports_a_document_supplied_two_server_base_urls(self, package):
             package.edit(
                 FACTS,

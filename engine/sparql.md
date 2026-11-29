@@ -264,7 +264,7 @@ document element, refined no further, once for each distinct address a
 findings query wrote for one record. An address a Bridge builds from a walk it
 made itself, a record's selector among them, names the node that walk stood on
 and is not followed. The finding whose address it is stands, and a Bridge
-refuses nothing for it. The adapter profile refuses an expected
+refuses nothing for it. A Bridge running an adapter's test refuses an expected
 findings file holding such an address, so no oracle carries
 `bridge:addressNotOneNode`: an adapter whose mapping writes an address its own
 input does not resolve to one node fixes the address, and the body is what a
@@ -279,9 +279,8 @@ anchor of the rule broken, in the XML Schema Recommendation that defines it,
 read from the validator's code up to its first dot: `cvc-complex-type.2.4` is
 `https://www.w3.org/TR/xmlschema-1/#cvc-complex-type`. A code neither Part
 names carries `bridge:schemaRuleUnnamed`. Which Part defines a rule is not a
-choice: the adapter profile refuses a body naming the other, and lists every
-anchor a body may take. Each rule a node breaks is a finding of its own,
-refined to that node.
+choice: a body naming the other Part is wrong. Each rule a node breaks is a
+finding of its own, refined to that node.
 
 A finding about a JSON document breaking its JSON Schema carries as its body the
 anchor of the section defining the keyword it fails, in the validation
