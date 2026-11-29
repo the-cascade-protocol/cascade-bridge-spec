@@ -106,10 +106,6 @@
     bridge:input <in/every-carried-path-written.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/every-carried-path-written.ttl> ;
-    bridge:expectedFindings <findings/every-carried-path-written.ttl>
   ] .
 
 <#label-not-written> a bridge:IsomorphicConversionTest ;
@@ -120,10 +116,6 @@
     bridge:input <in/label-not-written.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-not-written.ttl> ;
-    bridge:expectedFindings <findings/label-not-written.ttl>
   ] .
 
 <#label-not-written-and-reported> a bridge:IsomorphicConversionTest ;
@@ -133,10 +125,6 @@
     bridge:input <in/label-not-written-and-reported.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
-    bridge:expectedFindings <findings/label-not-written-and-reported.ttl>
   ] .
 
 <#label-empty> a bridge:IsomorphicConversionTest ;
@@ -146,10 +134,6 @@
     bridge:input <in/label-empty.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-empty.ttl> ;
-    bridge:expectedFindings <findings/label-empty.ttl>
   ] .
 
 <#label-holding-only-markup> a bridge:IsomorphicConversionTest ;
@@ -159,10 +143,6 @@
     bridge:input <in/label-holding-only-markup.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-holding-only-markup.ttl> ;
-    bridge:expectedFindings <findings/label-holding-only-markup.ttl>
   ] .
 
 <#label-empty-beside-a-caption> a bridge:IsomorphicConversionTest ;
@@ -172,10 +152,6 @@
     bridge:input <in/label-empty-beside-a-caption.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-empty-beside-a-caption.ttl> ;
-    bridge:expectedFindings <findings/label-empty-beside-a-caption.ttl>
   ] .
 
 <#last-update-not-written-reported> a bridge:IsomorphicConversionTest ;
@@ -185,10 +161,6 @@
     bridge:input <in/last-update-not-written-reported.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/last-update-not-written-reported.ttl> ;
-    bridge:expectedFindings <findings/last-update-not-written-reported.ttl>
   ] .
 
 <#last-update-not-written> a bridge:IsomorphicConversionTest ;
@@ -199,10 +171,6 @@
     bridge:input <in/last-update-not-written.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/last-update-not-written.ttl> ;
-    bridge:expectedFindings <findings/last-update-not-written.ttl>
   ] .
 
 <#contained-label-not-written> a bridge:IsomorphicConversionTest ;
@@ -213,10 +181,6 @@
     bridge:input <in/contained-label-not-written.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/contained-label-not-written.ttl> ;
-    bridge:expectedFindings <findings/contained-label-not-written.ttl>
   ] .
 
 <#unmapped-contained-label-unreported> a bridge:IsomorphicConversionTest ;
@@ -227,10 +191,6 @@
     bridge:input <in/unmapped-contained-label-unreported.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/unmapped-contained-label-unreported.ttl> ;
-    bridge:expectedFindings <findings/unmapped-contained-label-unreported.ttl>
   ] .
 
 <#contained-label-reported-named-gap> a bridge:IsomorphicConversionTest ;
@@ -240,10 +200,6 @@
     bridge:input <in/contained-label-reported-named-gap.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/contained-label-reported-named-gap.ttl> ;
-    bridge:expectedFindings <findings/contained-label-reported-named-gap.ttl>
   ] .
 
 <#contained-label-reported-other-gap> a bridge:IsomorphicConversionTest ;
@@ -254,10 +210,6 @@
     bridge:input <in/contained-label-reported-other-gap.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/contained-label-reported-other-gap.ttl> ;
-    bridge:expectedFindings <findings/contained-label-reported-other-gap.ttl>
   ] .
 
 <#contained-label-sibling-reported> a bridge:IsomorphicConversionTest ;
@@ -268,10 +220,6 @@
     bridge:input <in/contained-label-sibling-reported.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/contained-label-sibling-reported.ttl> ;
-    bridge:expectedFindings <findings/contained-label-sibling-reported.ttl>
   ] .
 
 <#nearer-label-not-written> a bridge:IsomorphicConversionTest ;
@@ -282,10 +230,6 @@
     bridge:input <in/nearer-label-not-written.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/nearer-label-not-written.ttl> ;
-    bridge:expectedFindings <findings/nearer-label-not-written.ttl>
   ] .
 
 <#nearer-label-written> a bridge:IsomorphicConversionTest ;
@@ -295,10 +239,6 @@
     bridge:input <in/nearer-label-written.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/nearer-label-written.ttl> ;
-    bridge:expectedFindings <findings/nearer-label-written.ttl>
   ] .
 
 <#contained-record-held-back-whole> a bridge:IsomorphicConversionTest ;
@@ -309,10 +249,6 @@
     bridge:input <in/contained-record-held-back-whole.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/contained-record-held-back-whole.ttl> ;
-    bridge:expectedFindings <findings/contained-record-held-back-whole.ttl>
   ] .
 
 <#label-white-space-only> a bridge:IsomorphicConversionTest ;
@@ -322,10 +258,6 @@
     bridge:input <in/label-white-space-only.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-white-space-only.ttl> ;
-    bridge:expectedFindings <findings/label-white-space-only.ttl>
   ] .
 
 <#label-markup-with-an-attribute> a bridge:IsomorphicConversionTest ;
@@ -335,10 +267,6 @@
     bridge:input <in/label-markup-with-an-attribute.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-markup-with-an-attribute.ttl> ;
-    bridge:expectedFindings <findings/label-markup-with-an-attribute.ttl>
   ] .
 
 <#label-null> a bridge:IsomorphicConversionTest ;
@@ -348,10 +276,6 @@
     bridge:input <in/label-null.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-null.ttl> ;
-    bridge:expectedFindings <findings/label-null.ttl>
   ] .
 
 <#label-empty-object> a bridge:IsomorphicConversionTest ;
@@ -361,10 +285,6 @@
     bridge:input <in/label-empty-object.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-empty-object.ttl> ;
-    bridge:expectedFindings <findings/label-empty-object.ttl>
   ] .
 
 <#label-empty-array> a bridge:IsomorphicConversionTest ;
@@ -374,10 +294,6 @@
     bridge:input <in/label-empty-array.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-empty-array.ttl> ;
-    bridge:expectedFindings <findings/label-empty-array.ttl>
   ] .
 
 <#label-false-not-written> a bridge:IsomorphicConversionTest ;
@@ -388,10 +304,6 @@
     bridge:input <in/label-false-not-written.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-false-not-written.ttl> ;
-    bridge:expectedFindings <findings/label-false-not-written.ttl>
   ] .
 
 <#empty-label-beside-last-update> a bridge:IsomorphicConversionTest ;
@@ -402,10 +314,6 @@
     bridge:input <in/empty-label-beside-last-update.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/empty-label-beside-last-update.ttl> ;
-    bridge:expectedFindings <findings/empty-label-beside-last-update.ttl>
   ] .
 
 <#caption-repeat-empty-beside-full> a bridge:IsomorphicConversionTest ;
@@ -416,10 +324,6 @@
     bridge:input <in/caption-repeat-empty-beside-full.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/caption-repeat-empty-beside-full.ttl> ;
-    bridge:expectedFindings <findings/caption-repeat-empty-beside-full.ttl>
   ] .
 
 <#unmapped-contained-label-reported> a bridge:IsomorphicConversionTest ;
@@ -429,10 +333,6 @@
     bridge:input <in/unmapped-contained-label-reported.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/unmapped-contained-label-reported.ttl> ;
-    bridge:expectedFindings <findings/unmapped-contained-label-reported.ttl>
   ] .
 
 <#contained-label-held-back-whole> a bridge:IsomorphicConversionTest ;
@@ -442,10 +342,6 @@
     bridge:input <in/contained-label-held-back-whole.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/contained-label-held-back-whole.ttl> ;
-    bridge:expectedFindings <findings/contained-label-held-back-whole.ttl>
   ] .
 
 <#held-back-note-beside-label> a bridge:IsomorphicConversionTest ;
@@ -456,10 +352,6 @@
     bridge:input <in/held-back-note-beside-label.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/held-back-note-beside-label.ttl> ;
-    bridge:expectedFindings <findings/held-back-note-beside-label.ttl>
   ] .
 
 <#related-label-held-back-whole> a bridge:IsomorphicConversionTest ;
@@ -469,10 +361,6 @@
     bridge:input <in/related-label-held-back-whole.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/related-label-held-back-whole.ttl> ;
-    bridge:expectedFindings <findings/related-label-held-back-whole.ttl>
   ] .
 
 <#related-label-unmapped-value-gap> a bridge:IsomorphicConversionTest ;
@@ -483,10 +371,6 @@
     bridge:input <in/related-label-unmapped-value-gap.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/related-label-unmapped-value-gap.ttl> ;
-    bridge:expectedFindings <findings/related-label-unmapped-value-gap.ttl>
   ] .
 
 <#respelled-selector-label-unwritten> a bridge:IsomorphicConversionTest ;
@@ -497,10 +381,6 @@
     bridge:input <in/respelled-selector-label-unwritten.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/respelled-selector-label-unwritten.ttl> ;
-    bridge:expectedFindings <findings/respelled-selector-label-unwritten.ttl>
   ] .
 
 <#respelled-selector-title-written> a bridge:IsomorphicConversionTest ;
@@ -510,10 +390,6 @@
     bridge:input <in/respelled-selector-title-written.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/respelled-selector-title-written.ttl> ;
-    bridge:expectedFindings <findings/respelled-selector-title-written.ttl>
   ] .
 
 <#selector-selects-no-node> a bridge:IsomorphicConversionTest ;
@@ -524,10 +400,6 @@
     bridge:input <in/selector-selects-no-node.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/selector-selects-no-node.ttl> ;
-    bridge:expectedFindings <findings/selector-selects-no-node.ttl>
   ] .
 
 <#aside-of-a-class-no-record-has> a bridge:IsomorphicConversionTest ;
@@ -537,10 +409,6 @@
     bridge:input <in/aside-of-a-class-no-record-has.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/aside-of-a-class-no-record-has.ttl> ;
-    bridge:expectedFindings <findings/aside-of-a-class-no-record-has.ttl>
   ] .
 
 <#remark-of-two-classes-one-held> a bridge:IsomorphicConversionTest ;
@@ -551,10 +419,6 @@
     bridge:input <in/remark-of-two-classes-one-held.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/remark-of-two-classes-one-held.ttl> ;
-    bridge:expectedFindings <findings/remark-of-two-classes-one-held.ttl>
   ] .
 
 <#label-written-on-the-version> a bridge:IsomorphicConversionTest ;
@@ -564,10 +428,6 @@
     bridge:input <in/label-written-on-the-version.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-written-on-the-version.ttl> ;
-    bridge:expectedFindings <findings/label-written-on-the-version.ttl>
   ] .
 
 <#label-written-on-the-arrival> a bridge:IsomorphicConversionTest ;
@@ -577,10 +437,6 @@
     bridge:input <in/label-written-on-the-arrival.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-written-on-the-arrival.ttl> ;
-    bridge:expectedFindings <findings/label-written-on-the-arrival.ttl>
   ] .
 
 <#label-written-on-a-pointed-node> a bridge:IsomorphicConversionTest ;
@@ -590,10 +446,6 @@
     bridge:input <in/label-written-on-a-pointed-node.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-written-on-a-pointed-node.ttl> ;
-    bridge:expectedFindings <findings/label-written-on-a-pointed-node.ttl>
   ] .
 
 <#label-written-on-a-pointed-record> a bridge:IsomorphicConversionTest ;
@@ -604,10 +456,6 @@
     bridge:input <in/label-written-on-a-pointed-record.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-written-on-a-pointed-record.ttl> ;
-    bridge:expectedFindings <findings/label-written-on-a-pointed-record.ttl>
   ] .
 
 <#label-finding-below-the-value> a bridge:IsomorphicConversionTest ;
@@ -617,10 +465,6 @@
     bridge:input <in/label-finding-below-the-value.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-finding-below-the-value.ttl> ;
-    bridge:expectedFindings <findings/label-finding-below-the-value.ttl>
   ] .
 
 <#label-finding-at-the-unit> a bridge:IsomorphicConversionTest ;
@@ -631,10 +475,6 @@
     bridge:input <in/label-finding-at-the-unit.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-finding-at-the-unit.ttl> ;
-    bridge:expectedFindings <findings/label-finding-at-the-unit.ttl>
   ] .
 
 <#last-update-reported-at-the-unit> a bridge:IsomorphicConversionTest ;
@@ -644,10 +484,6 @@
     bridge:input <in/last-update-reported-at-the-unit.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/last-update-reported-at-the-unit.ttl> ;
-    bridge:expectedFindings <findings/last-update-reported-at-the-unit.ttl>
   ] .
 
 <#label-finding-by-value-only> a bridge:IsomorphicConversionTest ;
@@ -658,10 +494,6 @@
     bridge:input <in/label-finding-by-value-only.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-finding-by-value-only.ttl> ;
-    bridge:expectedFindings <findings/label-finding-by-value-only.ttl>
   ] .
 
 <#finding-of-the-other-unit> a bridge:IsomorphicConversionTest ;
@@ -672,10 +504,6 @@
     bridge:input <in/finding-of-the-other-unit.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/finding-of-the-other-unit.ttl> ;
-    bridge:expectedFindings <findings/finding-of-the-other-unit.ttl>
   ] .
 
 <#contained-status-lookup-gap> a bridge:IsomorphicConversionTest ;
@@ -685,10 +513,6 @@
     bridge:input <in/contained-status-lookup-gap.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/contained-status-lookup-gap.ttl> ;
-    bridge:expectedFindings <findings/contained-status-lookup-gap.ttl>
   ] .
 
 <#tied-records-label-on-one> a bridge:IsomorphicConversionTest ;
@@ -698,10 +522,6 @@
     bridge:input <in/tied-records-label-on-one.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/tied-records-label-on-one.ttl> ;
-    bridge:expectedFindings <findings/tied-records-label-on-one.ttl>
   ] .
 
 <#label-zero-not-written> a bridge:IsomorphicConversionTest ;
@@ -712,10 +532,6 @@
     bridge:input <in/label-zero-not-written.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-zero-not-written.ttl> ;
-    bridge:expectedFindings <findings/label-zero-not-written.ttl>
   ] .
 
 <#null-and-array-no-empty-child> a bridge:IsomorphicConversionTest ;
@@ -726,10 +542,6 @@
     bridge:input <in/null-and-array-no-empty-child.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/null-and-array-no-empty-child.ttl> ;
-    bridge:expectedFindings <findings/null-and-array-no-empty-child.ttl>
   ] .
 
 <#label-written-only-as-empty> a bridge:IsomorphicConversionTest ;
@@ -740,10 +552,6 @@
     bridge:input <in/label-written-only-as-empty.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-written-only-as-empty.ttl> ;
-    bridge:expectedFindings <findings/label-written-only-as-empty.ttl>
   ] .
 
 <#empty-label-written-as-empty> a bridge:IsomorphicConversionTest ;
@@ -753,10 +561,6 @@
     bridge:input <in/empty-label-written-as-empty.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/empty-label-written-as-empty.ttl> ;
-    bridge:expectedFindings <findings/empty-label-written-as-empty.ttl>
   ] .
 
 <#label-written-as-a-node-of-nothing> a bridge:IsomorphicConversionTest ;
@@ -767,10 +571,6 @@
     bridge:input <in/label-written-as-a-node-of-nothing.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-written-as-a-node-of-nothing.ttl> ;
-    bridge:expectedFindings <findings/label-written-as-a-node-of-nothing.ttl>
   ] .
 
 <#record-holding-it-is-nearer> a bridge:IsomorphicConversionTest ;
@@ -781,10 +581,6 @@
     bridge:input <in/record-holding-it-is-nearer.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/record-holding-it-is-nearer.ttl> ;
-    bridge:expectedFindings <findings/record-holding-it-is-nearer.ttl>
   ] .
 
 <#record-below-an-element-held-back> a bridge:IsomorphicConversionTest ;
@@ -795,10 +591,6 @@
     bridge:input <in/record-below-an-element-held-back.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/record-below-an-element-held-back.ttl> ;
-    bridge:expectedFindings <findings/record-below-an-element-held-back.ttl>
   ] .
 
 <#selector-outside-the-unit> a bridge:IsomorphicConversionTest ;
@@ -809,10 +601,6 @@
     bridge:input <in/selector-outside-the-unit.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/selector-outside-the-unit.ttl> ;
-    bridge:expectedFindings <findings/selector-outside-the-unit.ttl>
   ] .
 
 <#phones-reported-by-the-adapter> a bridge:IsomorphicConversionTest ;
@@ -822,10 +610,6 @@
     bridge:input <in/phones-reported-by-the-adapter.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/phones-reported-by-the-adapter.ttl> ;
-    bridge:expectedFindings <findings/phones-reported-by-the-adapter.ttl>
   ] .
 
 <#phone-the-adapter-does-not-report> a bridge:IsomorphicConversionTest ;
@@ -836,10 +620,6 @@
     bridge:input <in/phone-the-adapter-does-not-report.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/phone-the-adapter-does-not-report.ttl> ;
-    bridge:expectedFindings <findings/phone-the-adapter-does-not-report.ttl>
   ] .
 
 <#last-update-of-a-record-no-mapping-reads-reported> a bridge:IsomorphicConversionTest ;
@@ -849,10 +629,6 @@
     bridge:input <in/last-update-of-a-record-no-mapping-reads-reported.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/last-update-of-a-record-no-mapping-reads-reported.ttl> ;
-    bridge:expectedFindings <findings/last-update-of-a-record-no-mapping-reads-reported.ttl>
   ] .
 
 <#last-update-of-a-record-no-mapping-reads-reported-as-its-loss> a bridge:IsomorphicConversionTest ;
@@ -863,10 +639,6 @@
     bridge:input <in/last-update-of-a-record-no-mapping-reads-reported-as-its-loss.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/last-update-of-a-record-no-mapping-reads-reported-as-its-loss.ttl> ;
-    bridge:expectedFindings <findings/last-update-of-a-record-no-mapping-reads-reported-as-its-loss.ttl>
   ] .
 
 <#phones-held-as-objects-reported-by-the-adapter> a bridge:IsomorphicConversionTest ;
@@ -876,10 +648,6 @@
     bridge:input <in/phones-held-as-objects-reported-by-the-adapter.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/phones-held-as-objects-reported-by-the-adapter.ttl> ;
-    bridge:expectedFindings <findings/phones-held-as-objects-reported-by-the-adapter.ttl>
   ] .
 
 <#phone-reported-only-at-the-record> a bridge:IsomorphicConversionTest ;
@@ -890,10 +658,6 @@
     bridge:input <in/phone-reported-only-at-the-record.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/phone-reported-only-at-the-record.ttl> ;
-    bridge:expectedFindings <findings/phone-reported-only-at-the-record.ttl>
   ] .
 
 <#last-update-reported-at-the-unit-as-the-adapters-gap> a bridge:IsomorphicConversionTest ;
@@ -904,10 +668,6 @@
     bridge:input <in/last-update-reported-at-the-unit-as-the-adapters-gap.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/last-update-reported-at-the-unit-as-the-adapters-gap.ttl> ;
-    bridge:expectedFindings <findings/last-update-reported-at-the-unit-as-the-adapters-gap.ttl>
   ] .
 
 <#rows-match-the-findings> a bridge:IsomorphicConversionTest ;
@@ -919,7 +679,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
     bridge:expectedFindingRows <findings/rows-match-the-findings.tsv>
   ] .
 
@@ -932,7 +691,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
     bridge:expectedFindingRows <findings/rows-name-the-addresses-another-way.tsv>
   ] .
 
@@ -946,7 +704,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
     bridge:expectedFindingRows <findings/rows-lack-the-row-of-a-finding.tsv>
   ] .
 
@@ -960,7 +717,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
     bridge:expectedFindingRows <findings/rows-hold-a-row-the-finding-lacks.tsv>
   ] .
 
@@ -974,7 +730,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
     bridge:expectedFindingRows <findings/rows-list-a-finding-twice.tsv>
   ] .
 
@@ -988,7 +743,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
     bridge:expectedFindingRows <findings/rows-say-another-value.tsv>
   ] .
 
@@ -1002,7 +756,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
     bridge:expectedFindingRows <findings/rows-say-a-count-the-finding-lacks.tsv>
   ] .
 
@@ -1016,7 +769,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
     bridge:expectedFindingRows <findings/rows-say-a-datatype-the-value-lacks.tsv>
   ] .
 
@@ -1027,9 +779,6 @@
     bridge:input <in/label-not-written-and-reported.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl>
   ] .
 
 <#a-census-path-the-test-names-and-nothing-draws> a bridge:IsomorphicConversionTest ;
@@ -1041,9 +790,6 @@
     bridge:input <in/label-not-written-and-reported.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl>
   ] .
 
 <#a-typed-value-the-rows-write-as-it-is> a bridge:IsomorphicConversionTest ;
@@ -1055,7 +801,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-typed-value.ttl> ;
     bridge:expectedFindingRows <findings/a-typed-value-the-rows-write-as-it-is.tsv>
   ] .
 
@@ -1069,7 +814,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-typed-value.ttl> ;
     bridge:expectedFindingRows <findings/a-typed-value-the-rows-write-as-a-string.tsv>
   ] .
 
@@ -1083,7 +827,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-typed-value.ttl> ;
     bridge:expectedFindingRows <findings/a-typed-value-the-rows-write-with-another-datatype.tsv>
   ] .
 
@@ -1096,7 +839,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-language-tagged-value.ttl> ;
     bridge:expectedFindingRows <findings/a-language-tagged-value-the-rows-write-as-it-is.tsv>
   ] .
 
@@ -1110,7 +852,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-language-tagged-value.ttl> ;
     bridge:expectedFindingRows <findings/a-language-tagged-value-the-rows-write-as-a-string.tsv>
   ] .
 
@@ -1124,7 +865,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-language-tagged-value.ttl> ;
     bridge:expectedFindingRows <findings/a-language-tagged-value-the-rows-write-with-another-tag.tsv>
   ] .
 
@@ -1137,7 +877,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/an-iri-value.ttl> ;
     bridge:expectedFindingRows <findings/an-iri-value-the-rows-write-as-it-is.tsv>
   ] .
 
@@ -1151,7 +890,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/an-iri-value.ttl> ;
     bridge:expectedFindingRows <findings/an-iri-value-the-rows-write-as-a-string.tsv>
   ] .
 
@@ -1165,7 +903,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-member-nothing-names.ttl> ;
     bridge:expectedFindingRows <findings/a-census-the-test-names-and-the-rows-list.tsv>
   ] .
 
@@ -1177,9 +914,6 @@
     bridge:input <in/a-member-nothing-names.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/a-member-nothing-names.ttl>
   ] .
 
 <#a-census-the-test-does-not-name> a bridge:IsomorphicConversionTest ;
@@ -1190,9 +924,6 @@
     bridge:input <in/a-member-nothing-names.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/a-member-nothing-names.ttl>
   ] .
 
 <#a-census-the-rows-list-without-its-count> a bridge:IsomorphicConversionTest ;
@@ -1206,7 +937,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-member-nothing-names.ttl> ;
     bridge:expectedFindingRows <findings/a-census-the-rows-list-without-its-count.tsv>
   ] .
 
@@ -1219,7 +949,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-version-below-the-minimum.ttl> ;
     bridge:expectedFindingRows <findings/a-schema-failure-the-rows-list.tsv>
   ] .
 
@@ -1231,9 +960,6 @@
     bridge:input <in/a-version-of-three-digits.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/a-version-of-three-digits.ttl>
   ] .
 
 <#an-output-violation-the-rows-list> a bridge:IsomorphicConversionTest ;
@@ -1245,7 +971,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-version-of-three-digits.ttl> ;
     bridge:expectedFindingRows <findings/an-output-violation-the-rows-list.tsv>
   ] .
 
@@ -1258,9 +983,6 @@
     bridge:input <in/a-mood-no-vocabulary-declares.json> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-record> ;
     bridge:facts <facts/example-registry.ttl>
-  ] ;
-  mf:result [
-    bridge:expectedGraph <expected/a-mood-no-vocabulary-declares.ttl>
   ] .
 
 <#an-undeclared-predicate-the-rows-list> a bridge:IsomorphicConversionTest ;
@@ -1273,7 +995,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-mood-no-vocabulary-declares.ttl> ;
     bridge:expectedFindingRows <findings/an-undeclared-predicate-the-rows-list.tsv>
   ] .
 
@@ -1286,7 +1007,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/two-records-each-with-a-label-the-source-withheld.ttl> ;
     bridge:expectedFindingRows <findings/rows-name-the-record-of-each-finding.tsv>
   ] .
 
@@ -1300,7 +1020,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/two-records-each-with-a-label-the-source-withheld.ttl> ;
     bridge:expectedFindingRows <findings/rows-name-one-record-twice.tsv>
   ] .
 
@@ -1314,7 +1033,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-finding-with-a-message.ttl> ;
     bridge:expectedFindingRows <findings/rows-lack-the-message-of-a-finding.tsv>
   ] .
 
@@ -1327,7 +1045,6 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/a-finding-with-a-message.ttl> ;
     bridge:expectedFindings <findings/turtle-holds-the-message-of-a-finding.ttl>
   ] .
 
@@ -1340,6 +1057,5 @@
     bridge:facts <facts/example-registry.ttl>
   ] ;
   mf:result [
-    bridge:expectedGraph <expected/label-not-written-and-reported.ttl> ;
     bridge:expectedFindingRows <findings/rows-count-one-where-the-finding-has-none.tsv>
   ] .
