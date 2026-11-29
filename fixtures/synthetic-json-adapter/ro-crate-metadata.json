@@ -170,48 +170,6 @@
           "@id": "fixtures/manifest.ttl"
         },
         {
-          "@id": "fixtures/in/json-0001.json"
-        },
-        {
-          "@id": "fixtures/in/json-0002.json"
-        },
-        {
-          "@id": "fixtures/in/json-0003.json"
-        },
-        {
-          "@id": "fixtures/in/json-0004.json"
-        },
-        {
-          "@id": "fixtures/expected/json-0001.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0001.ttl"
-        },
-        {
-          "@id": "fixtures/expected/json-0002.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0002.ttl"
-        },
-        {
-          "@id": "fixtures/expected/json-0003.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0003.ttl"
-        },
-        {
-          "@id": "fixtures/expected/json-0004.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0004.ttl"
-        },
-        {
-          "@id": "fixtures/expected/json-0005.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0005.ttl"
-        },
-        {
           "@id": "in/example-contained.rq"
         },
         {
@@ -221,64 +179,7 @@
           "@id": "in/example-repeated-accession.rq"
         },
         {
-          "@id": "fixtures/facts/example-registry.ttl"
-        },
-        {
-          "@id": "fixtures/in/json-0006.json"
-        },
-        {
-          "@id": "fixtures/in/json-0007.json"
-        },
-        {
-          "@id": "fixtures/expected/json-0006.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0006.ttl"
-        },
-        {
-          "@id": "fixtures/expected/json-0007.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0007.ttl"
-        },
-        {
-          "@id": "fixtures/in/json-0008.json"
-        },
-        {
-          "@id": "fixtures/expected/json-0008.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0008.ttl"
-        },
-        {
-          "@id": "fixtures/in/json-0009.json"
-        },
-        {
-          "@id": "fixtures/expected/json-0009.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0009.ttl"
-        },
-        {
           "@id": "schema/example-bundle.schema.json"
-        },
-        {
-          "@id": "fixtures/in/json-0010.json"
-        },
-        {
-          "@id": "fixtures/expected/json-0010.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0010.ttl"
-        },
-        {
-          "@id": "fixtures/in/json-0011.json"
-        },
-        {
-          "@id": "fixtures/expected/json-0011.ttl"
-        },
-        {
-          "@id": "fixtures/findings/json-0011.ttl"
         },
         {
           "@id": "https://example.org/synthetic-adapter/synthetic-vocabularies"
@@ -368,101 +269,47 @@
     {
       "@id": "in/example-record.rq",
       "@type": "File",
-      "name": "Mapping",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "2931",
-      "sha256": "637c321c433b72439e8c3eb2187f6f65dba4a6c8124d889b2c1ec9fbe9909e07",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-findings.rq",
       "@type": "File",
-      "name": "Findings query",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "1339",
-      "sha256": "59bae38876d4453cae5d221e37d639813926acd534a97f28a9bdd5f8285026eb",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-detect.rq",
       "@type": "File",
-      "name": "Detect query",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "349",
-      "sha256": "3edcccf9808025fc3d3a8fdd90c01437e1e3435685117936fb18e37c4d4fe563",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "schema/example-record.schema.json",
       "@type": "File",
-      "name": "Example record JSON Schema, draft-06",
-      "encodingFormat": "application/schema+json",
-      "contentSize": "870",
-      "sha256": "dc4aedca50818aa5750da5b715181f30b6111c4820f9f330977366648f9bffbc",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/schema+json"
     },
     {
       "@id": "schema/example-set.schema.json",
       "@type": "File",
-      "name": "Example set JSON Schema, this package's wrapper",
-      "encodingFormat": "application/schema+json",
-      "contentSize": "334",
-      "sha256": "b8c492ae037d8db4a40a01d85056b3ed7f8291bf1ad19a64be3ed62432aba4c1",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/schema+json"
     },
     {
       "@id": "schema/example-listing.schema.json",
       "@type": "File",
-      "name": "Example listing JSON Schema, draft-06, whose record subschema the listing envelope names",
-      "encodingFormat": "application/schema+json",
-      "contentSize": "668",
-      "sha256": "9e761eaf4043a15b7889df76de043bf2c2eceaee36498363ee8cebff0ac8b9d8",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/schema+json"
     },
     {
       "@id": "vocab/example-gaps.ttl",
       "@type": "File",
-      "name": "Gap scheme",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1229",
-      "sha256": "33f6f9b56c310d8de4d0d1c0c407e75c2c5c6312c39a55167638ebfe54b311b4",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/turtle"
     },
     {
       "@id": "vocab/example-accounting.ttl",
       "@type": "File",
-      "name": "Source accounting",
-      "encodingFormat": "text/turtle",
-      "contentSize": "3257",
-      "sha256": "a27db853aab9a270256b65faf152527e7fabf7bdc6dcd135ea4c6e4408c56cc5",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/turtle"
     },
     {
       "@id": "vocab/example-carried.txt",
       "@type": "File",
-      "name": "Carried fields",
-      "encodingFormat": "text/plain",
-      "contentSize": "365",
-      "sha256": "81b5f9fdc501c02693e3ff7bb71806ef5327b4859acc2f10263feb721af38337",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/plain"
     },
     {
       "@id": "vocab/example-statuses.ttl",
@@ -481,486 +328,27 @@
     {
       "@id": "fixtures/manifest.ttl",
       "@type": "File",
-      "name": "Test manifest",
-      "encodingFormat": "text/turtle",
-      "contentSize": "10615",
-      "sha256": "cd2d4980b19427445e636c4929937ec0fa5678e79459925e412b7c99cfe9582c",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0001.json",
-      "@type": "File",
-      "name": "Synthetic JSON input, set envelope",
-      "encodingFormat": "application/example+json",
-      "contentSize": "337",
-      "sha256": "a478c7ab28cebeebecb07e6d7e1c34ebd10902379279c3a6b824011e905fa9f4",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0002.json",
-      "@type": "File",
-      "name": "Synthetic JSON input, record envelope",
-      "encodingFormat": "application/example+json",
-      "contentSize": "176",
-      "sha256": "6386f4065f25931d545d2a96f20631951598e8b39a55cda1b7b30aa7100dd336",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0003.json",
-      "@type": "File",
-      "name": "Synthetic JSON input whose document and record fail their schemas",
-      "encodingFormat": "application/example+json",
-      "contentSize": "165",
-      "sha256": "3933c3312f70dc520cf2d3366ab2311d73812bdeaec805235d157266d9fc7ee5",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0004.json",
-      "@type": "File",
-      "name": "Synthetic JSON input carrying members the accounting names nowhere",
-      "encodingFormat": "application/example+json",
-      "contentSize": "408",
-      "sha256": "6a1b95b17e0773cb02402255d3b307039c01c719dcf64c4d9cfb86f6e24e41a1",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0001.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0001",
-      "encodingFormat": "text/turtle",
-      "contentSize": "3037",
-      "sha256": "07749a5c71f677959f74a1dbc0839e155317bcbcc39710e82f8bcac3b3b81c06",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0001.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0001.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0001",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2305",
-      "sha256": "e9b102279aab21c6ccfd6a1a407411f8eab0dc812abbf06558b39dfd201ba318",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0001.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0002.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0002",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2345",
-      "sha256": "9f2b152dccf23e190ddd5ede3b26f90f29c56d02a4f197a8282d78e9e53c5e40",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0002.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0002.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0002",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1302",
-      "sha256": "924b993e53d913adb6f8ce6edadfc4b07c0a72a34403d8c9ec617a5860d96704",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0002.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0003.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0003",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2308",
-      "sha256": "25381eac077062cea9de0994a8077c317b5aca86f1e24c9c3d6bce8d2b35d4ba",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0003.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0003.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0003",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1841",
-      "sha256": "0bfcaa4ad41d104e6050b99f43a2186689ca2691fdf8ad9a3d3d3c9b34bf062d",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0003.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0004.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0004",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2361",
-      "sha256": "dc97938fae875f63a93cc8f2486fbf26ff55fcbfc86138a7232cf407f201beb3",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0004.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0004.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0004",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2556",
-      "sha256": "45f977483cf33da06a01425d2296855ac69ea2149dcbb438bcea9d75fdc0eea7",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0004.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0005.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0005",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1483",
-      "sha256": "50a91d0f0378df66e6154d2272125cc7dcb2cb46732ed2bd7922879748a98adb",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0001.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0005.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0005",
-      "encodingFormat": "text/turtle",
-      "contentSize": "3510",
-      "sha256": "84aa6a39711f6bdc2b740880ecadc9c447641a9a7426bb01e40dd4a57e303895",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0001.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/turtle"
     },
     {
       "@id": "in/example-contained.rq",
       "@type": "File",
-      "name": "Mapping of a record held inside another",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "3564",
-      "sha256": "8a5b138e1ffb8ed2aa322a16960b219027b3d13f990088d157bac64eb14cf06e",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-table.rq",
       "@type": "File",
-      "name": "Document table query",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "269",
-      "sha256": "dbcd21955cb4be699c65915b86d0333a5ead213eb07952bcbb4e4d6e6fbcf5c9",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-repeated-accession.rq",
       "@type": "File",
-      "name": "Findings query for a repeated accession",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "666",
-      "sha256": "05a4e13abfb084f0622b1e01d6b527efe8219a180b9c538fc6129a3b03c1ddc9",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/facts/example-registry.ttl",
-      "@type": "File",
-      "name": "Facts supplied with every synthetic JSON input",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1129",
-      "sha256": "269dc8892557ed1e360ec52071fb20854b722fd44aa4d9356a59381024157523",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0006.json",
-      "@type": "File",
-      "name": "Synthetic JSON input holding a record inside another",
-      "encodingFormat": "application/example+json",
-      "contentSize": "416",
-      "sha256": "da2df1436cdca58dd79b328ecd0abcafa37d3249ce99e893ec135cb9fc5da345",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0007.json",
-      "@type": "File",
-      "name": "Synthetic JSON input repeating an accession",
-      "encodingFormat": "application/example+json",
-      "contentSize": "234",
-      "sha256": "8e8fd64c07feeb929d3788121c930fbf5b38f94637724fe3752558c63efbd459",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0006.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0006",
-      "encodingFormat": "text/turtle",
-      "contentSize": "3804",
-      "sha256": "85cad23ce2c8c688357d3e71ab03a83fb161e02da5ea173e7484570c0987ebce",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0006.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0006.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0006",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1842",
-      "sha256": "955462f86f07b5409a352c872e344951ce68263458dd895cbfcf11233f30c9a3",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0006.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0007.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0007",
-      "encodingFormat": "text/turtle",
-      "contentSize": "3061",
-      "sha256": "85e59f273f906a743b4b54a0e4db7ac699a38bf8f66f6676f7ebdb0578aaafee",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0007.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0007.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0007",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1000",
-      "sha256": "f57a6d5ea5baf083526b7c88fc03848b0ae06fbde24aef51412b4657ad7211a4",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0007.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0008.json",
-      "@type": "File",
-      "name": "Synthetic JSON input, listing envelope",
-      "encodingFormat": "application/example+json",
-      "contentSize": "183",
-      "sha256": "d947054520e78fbce7f03e77d28054668e0d56666eca2538efa09bad7885359e",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0008.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0008",
-      "encodingFormat": "text/turtle",
-      "contentSize": "3001",
-      "sha256": "80cac63f41bbaa8afbde86ea2e028323e3a644371f55d2a4fe499c1c152aff27",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0008.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0008.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0008",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1172",
-      "sha256": "313fea63beb0c01e0d2fbc4a8492275fcd8da21d1819e0e247135256a4db5256",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0008.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0009.json",
-      "@type": "File",
-      "name": "Synthetic JSON input, an archive envelope whose records sit under a member named with characters a JSON Pointer escapes and a fragment encodes",
-      "encodingFormat": "application/example+json",
-      "contentSize": "276",
-      "sha256": "347fbc0d1715e3748c16118e93ca4d50bd1dd1f2cad3b739e44cbc5d90849d4a",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0009.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0009",
-      "encodingFormat": "text/turtle",
-      "contentSize": "3117",
-      "sha256": "b7e72053287a329d9c31341c89855c4136dc999172216814433760b1eeae07ad",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0009.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0009.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0009",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1028",
-      "sha256": "7d3e536bcaf4f09ff1979d3403ea1aba631e79657f8424b2915750f8f41b7fe7",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0009.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "schema/example-bundle.schema.json",
       "@type": "File",
-      "name": "Example bundle JSON Schema, draft-06, whose entry subschema the bundle envelope names",
-      "encodingFormat": "application/schema+json",
-      "contentSize": "534",
-      "sha256": "807e32321490eec0cb908f557389b37a87725b97998f60436b106e2e651c6a47",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0010.json",
-      "@type": "File",
-      "name": "Synthetic JSON input, a bundle envelope whose entry holds a record and a record held inside it",
-      "encodingFormat": "application/example+json",
-      "contentSize": "547",
-      "sha256": "11f76e9ccd6a7d7e5fb04d51b2df07dd26df25914c7a415d256d1c5d9afcef43",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0010.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0010",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1483",
-      "sha256": "ca8c69f19c45b19e1d7016b1f141e7e60c4f2a9de0c6d26ecdb618dc3f6e810e",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0010.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0010.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0010",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2555",
-      "sha256": "43d63978ca6e66e3b5dd5987f0ddd3ae72c7a8f3f5e42ea38f782b8bf362a132",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0010.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/json-0011.json",
-      "@type": "File",
-      "name": "Synthetic JSON input, a record envelope whose record holds another",
-      "encodingFormat": "application/example+json",
-      "contentSize": "458",
-      "sha256": "b8c4c51578db0384d13917a5f85e88570c27bd981abb3efdb0ae5b7984bb8e7d",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/json-0011.ttl",
-      "@type": "File",
-      "name": "Expected graph for json-0011",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2348",
-      "sha256": "a1355705b32acf71f5ac52589e0d19f65e63611cfa11da0e3a270987fbed6eb3",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0011.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/json-0011.ttl",
-      "@type": "File",
-      "name": "Expected findings for json-0011",
-      "encodingFormat": "text/turtle",
-      "contentSize": "3942",
-      "sha256": "0a3002c4991efba80af95211d625a20c6741097b3bf01036b42f004da013a93c",
-      "isBasedOn": {
-        "@id": "fixtures/in/json-0011.json"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/schema+json"
     }
   ]
 }

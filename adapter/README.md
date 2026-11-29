@@ -15,6 +15,26 @@ A failing run prints what was wanted. The rest of this directory is what none of
 the above can show: [`ro-crate-metadata.md`](ro-crate-metadata.md),
 [`fixtures/README.md`](fixtures/README.md), [`fixtures/manifest.md`](fixtures/manifest.md).
 
+## What the crate lists
+
+An entry in `ro-crate-metadata.json` is for a file the Bridge or a runtime finds by its role, a file copied from
+elsewhere, or a dataset the adapter references. Nothing else is listed.
+
+- **A role** is a property of the root entity or an envelope that names the file: `bridge:mapping`, `bridge:findingsQuery`,
+  `bridge:documentTableQuery`, `bridge:detectQuery`, `bridge:gapScheme`, `bridge:sourceAccounting`, `bridge:carriedFields`,
+  `bridge:table`, `bridge:sourceSchema`, `bridge:schemaImport`, `bridge:documentSchema`, `bridge:testManifest`. The entry is the file's
+  `@id`, `@type` and `encodingFormat`, and where a table's rows came from; no name, size, digest or licence of an own file.
+- **A file copied from elsewhere** says where from (`isBasedOn`), its `license`, its `sha256` and the publisher's digest
+  where the publisher gave one.
+- **A dataset the adapter references** (`bridge:dataset`) is a `Dataset` with a `contentUrl`, where a Bridge fetches it.
+- **A test's files** (its input, expected graph, findings, facts) are named by the test in the test manifest and are not
+  listed. A test's description is the test's `rdfs:comment` there.
+
+In [`../fixtures/synthetic-adapter/`](../fixtures/synthetic-adapter/ro-crate-metadata.json), `in/example-record.rq` is
+listed because `bridge:mapping` names it, and `fixtures/in/example-0002.xml` because it is a copy of
+`https://example.org/synthetic-adapter/records/example-0002.xml`, with that publisher's `md5`. `fixtures/in/example-0001.xml`
+is in no entry: the manifest's test `example-0001` names it.
+
 ## Saying what a mapping is about
 
 A reader asks how an adapter handles codes, dates, references, who the patient is or free text. Tag what answers

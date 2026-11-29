@@ -151,91 +151,13 @@
           "@id": "fixtures/manifest.ttl"
         },
         {
-          "@id": "fixtures/in/example-0001.xml"
-        },
-        {
           "@id": "fixtures/in/example-0002.xml"
-        },
-        {
-          "@id": "fixtures/in/example-0003.xml"
-        },
-        {
-          "@id": "fixtures/in/example-0004.xml"
-        },
-        {
-          "@id": "fixtures/in/example-0005.xml"
-        },
-        {
-          "@id": "fixtures/expected/example-0001.ttl"
-        },
-        {
-          "@id": "fixtures/expected/example-0003.ttl"
-        },
-        {
-          "@id": "fixtures/expected/example-0004.ttl"
-        },
-        {
-          "@id": "fixtures/expected/example-0005.ttl"
-        },
-        {
-          "@id": "fixtures/findings/example-0001.ttl"
-        },
-        {
-          "@id": "fixtures/findings/example-0003.ttl"
-        },
-        {
-          "@id": "fixtures/findings/example-0004.ttl"
-        },
-        {
-          "@id": "fixtures/findings/example-0005.ttl"
-        },
-        {
-          "@id": "fixtures/in/example-0006.xml"
-        },
-        {
-          "@id": "fixtures/expected/example-0006.ttl"
-        },
-        {
-          "@id": "fixtures/findings/example-0006.ttl"
         },
         {
           "@id": "in/example-table.rq"
         },
         {
           "@id": "in/example-repeated-accession.rq"
-        },
-        {
-          "@id": "fixtures/facts/example-registry.ttl"
-        },
-        {
-          "@id": "fixtures/in/example-0007.xml"
-        },
-        {
-          "@id": "fixtures/in/example-0008.xml"
-        },
-        {
-          "@id": "fixtures/expected/example-0008.ttl"
-        },
-        {
-          "@id": "fixtures/findings/example-0008.ttl"
-        },
-        {
-          "@id": "fixtures/findings/example-0001-with-its-notes-as-rows.tsv"
-        },
-        {
-          "@id": "fixtures/findings/example-0003-with-its-notes-as-rows.tsv"
-        },
-        {
-          "@id": "fixtures/findings/example-0004-with-its-notes-as-rows.tsv"
-        },
-        {
-          "@id": "fixtures/findings/example-0005-with-its-notes-as-rows.tsv"
-        },
-        {
-          "@id": "bench/manifest.json"
-        },
-        {
-          "@id": "bench/example-0001.xml.gz"
         },
         {
           "@id": "https://example.org/synthetic-adapter/releases/example-release-2026-01.xml.gz"
@@ -284,185 +206,32 @@
     {
       "@id": "in/example-record.rq",
       "@type": "File",
-      "name": "Mapping",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "2685",
-      "sha256": "ef598a62d52fe1b74524d0c48b32215c3554bdacc48b018817912f64f0cca6c5",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-findings.rq",
       "@type": "File",
-      "name": "Findings query",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "744",
-      "sha256": "64f1982e4fb198f1d427bfa5cb684f09cc744118b1907b495f0fc20842bef1a2",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-severities.rq",
       "@type": "File",
-      "name": "Findings query for a gap's severity",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "1175",
-      "sha256": "da16c1833f2e9fc42a39d55c36882e6f236b76dfaad0fb586fcecffb844588a5",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-detect.rq",
       "@type": "File",
-      "name": "Detect query",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "244",
-      "sha256": "e7d3326c86f790d0fee2d42d692ccab1dc613e56b40598590c5723aeb06f1812",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-table.rq",
       "@type": "File",
-      "name": "Document table query",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "297",
-      "sha256": "3e2d81aeed2d6e00d7689367f64ddc7a7f9d41ccbb1ab70524cea484797bdda2",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "in/example-repeated-accession.rq",
       "@type": "File",
-      "name": "Findings query for a repeated accession",
-      "encodingFormat": "application/sparql-query",
-      "contentSize": "685",
-      "sha256": "ad1a2ed4935c2f95f68e4397c8a819b893548459fba81900b2d0359db06e772f",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/facts/example-registry.ttl",
-      "@type": "File",
-      "name": "Facts supplied with every synthetic input",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1129",
-      "sha256": "269dc8892557ed1e360ec52071fb20854b722fd44aa4d9356a59381024157523",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/example-0007.xml",
-      "@type": "File",
-      "name": "Synthetic input holding example-0002's accession",
-      "encodingFormat": "application/xml",
-      "contentSize": "221",
-      "sha256": "84358186c4af543529d2c768d3c27bc6ac4b24ff0a65e1a7fd0652e994998f75",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/example-0008.xml",
-      "@type": "File",
-      "name": "Synthetic input repeating an accession",
-      "encodingFormat": "application/xml",
-      "contentSize": "359",
-      "sha256": "62804d92b9ba28dfbb781659c66573a1f38763731ef7729ba698d05699e6f179",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/example-0008.ttl",
-      "@type": "File",
-      "name": "Expected graph for example-0008",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2949",
-      "sha256": "7ee4361899dfbedb78ae8822cd2300ffb8ef5e921a22e30f1766609d86105751",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0008.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0008.ttl",
-      "@type": "File",
-      "name": "Expected findings for example-0008",
-      "encodingFormat": "text/turtle",
-      "contentSize": "815",
-      "sha256": "30ffe2a1738e3a893227e32c0b67e4331f8dd54566eda0efc8461aec0ef1d580",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0008.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0001-with-its-notes-as-rows.tsv",
-      "@type": "File",
-      "name": "Expected finding rows for example-0001-with-its-notes-as-rows",
-      "encodingFormat": "text/tab-separated-values",
-      "contentSize": "541",
-      "sha256": "0bb50c0c7aaed9ee34fc1c1a0c78ae1cfd76162e204a08069e00c575288fbe2d",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0001.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0003-with-its-notes-as-rows.tsv",
-      "@type": "File",
-      "name": "Expected finding rows for example-0003-with-its-notes-as-rows",
-      "encodingFormat": "text/tab-separated-values",
-      "contentSize": "192",
-      "sha256": "b5af626c5db2b489a2219f1cb4bc19eec1c31779dbe7ae1a29fc6922791281cc",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0003.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0004-with-its-notes-as-rows.tsv",
-      "@type": "File",
-      "name": "Expected finding rows for example-0004-with-its-notes-as-rows",
-      "encodingFormat": "text/tab-separated-values",
-      "contentSize": "645",
-      "sha256": "3390c4568c88d1452ea281cea25ff493eddf60890e03fce6009fa9c32d69233d",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0004.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0005-with-its-notes-as-rows.tsv",
-      "@type": "File",
-      "name": "Expected finding rows for example-0005-with-its-notes-as-rows",
-      "encodingFormat": "text/tab-separated-values",
-      "contentSize": "1274",
-      "sha256": "4c6ac4dbfe41aa50c15a6edac2ce4d7e65263c2fc017014e12f0db6e61dce70a",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0005.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/sparql-query"
     },
     {
       "@id": "schema/example-record.xsd",
@@ -482,33 +251,17 @@
     {
       "@id": "schema/example-set.xsd",
       "@type": "File",
-      "name": "Example set XSD, this package's wrapper",
-      "encodingFormat": "application/xml",
-      "contentSize": "397",
-      "sha256": "3c693d6d32386c6f6617e74421307217048be830e9d5aae39c5500817002bae3",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "application/xml"
     },
     {
       "@id": "vocab/example-gaps.ttl",
       "@type": "File",
-      "name": "Gap scheme",
-      "encodingFormat": "text/turtle",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/turtle"
     },
     {
       "@id": "vocab/example-accounting.ttl",
       "@type": "File",
-      "name": "Source accounting",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2053",
-      "sha256": "2b5d254cb5b25e04ae085995cdf9383fa49434844a43bb87567688fd41bfcbf5",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/turtle"
     },
     {
       "@id": "vocab/example-statuses.ttl",
@@ -527,22 +280,7 @@
     {
       "@id": "fixtures/manifest.ttl",
       "@type": "File",
-      "name": "Test manifest",
-      "encodingFormat": "text/turtle",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/example-0001.xml",
-      "@type": "File",
-      "name": "Synthetic input, set envelope",
-      "encodingFormat": "application/xml",
-      "contentSize": "516",
-      "sha256": "8512fdf37ccb2afb9723c576328bb4cb32acdd54337b1ac9f0c0872c7017edce",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
+      "encodingFormat": "text/turtle"
     },
     {
       "@id": "fixtures/in/example-0002.xml",
@@ -554,215 +292,6 @@
       "md5": "a8788709287838a1c7c689737307cdde",
       "isBasedOn": {
         "@id": "https://example.org/synthetic-adapter/records/example-0002.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/example-0003.xml",
-      "@type": "File",
-      "name": "Synthetic input whose document fails its schema",
-      "encodingFormat": "application/xml",
-      "contentSize": "301",
-      "sha256": "700b2f64dad66dac05f17dbea1d2afd79d7876d0de7208f53adf432852146bfa",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/example-0003.ttl",
-      "@type": "File",
-      "name": "Expected graph for example-0003",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2272",
-      "sha256": "21c515d734beed23569e1d60229d09204f4f83958d03ab6bec368624a8b63b35",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0003.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0003.ttl",
-      "@type": "File",
-      "name": "Expected findings for example-0003",
-      "encodingFormat": "text/turtle",
-      "contentSize": "911",
-      "sha256": "cc0ee72d8506e0550b192d1ebff4f5407db01f8a54d586c1e038bd71e9ab3acf",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0003.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/example-0001.ttl",
-      "@type": "File",
-      "name": "Expected graph for example-0001",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2893",
-      "sha256": "0eeb8e5b79b792ef292549b49b1533fe31418a09ea60c8cc9cdb8f833dfa206c",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0001.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0001.ttl",
-      "@type": "File",
-      "name": "Expected findings for example-0001",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1763",
-      "sha256": "3e9b085ccd2eff13fbe440c78e368f95b0defd451dff5d795ff7819540af3ef4",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0001.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/example-0004.xml",
-      "@type": "File",
-      "name": "Synthetic input carrying nodes the accounting names nowhere",
-      "encodingFormat": "application/xml",
-      "contentSize": "473",
-      "sha256": "cb3634c1950d0a75dc03ae12a28539257c97191fa904dedb7c9a3d86355a5566",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/example-0004.ttl",
-      "@type": "File",
-      "name": "Expected graph for example-0004",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2271",
-      "sha256": "f96a0adb8ede7bd47d105ff87d505d83359bd10784df4dfb9a49d56e605a1cdf",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0004.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0004.ttl",
-      "@type": "File",
-      "name": "Expected findings for example-0004",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1888",
-      "sha256": "3f4047042f76cde04f6aceceacb62e4e6f6023870d9c69cd8afc602d5cf9fd28",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0004.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/example-0005.xml",
-      "@type": "File",
-      "name": "Synthetic input whose entries report the gaps they name",
-      "encodingFormat": "application/xml",
-      "contentSize": "750",
-      "sha256": "bb8b1961a7d3de5ca529e4760a0734a04f4ac40472e46c1c8b999de912862a06",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/example-0005.ttl",
-      "@type": "File",
-      "name": "Expected graph for example-0005",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2239",
-      "sha256": "2ef20f3bdbe339bd8aa56dc40aaf1d11cde022ea7eb2569372e406601a85eb17",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0005.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0005.ttl",
-      "@type": "File",
-      "name": "Expected findings for example-0005",
-      "encodingFormat": "text/turtle",
-      "contentSize": "3269",
-      "sha256": "7907c4cba98c4db81f905cc75c20c96eabb41f6de7acfe28898fc51d9932b91f",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0005.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/in/example-0006.xml",
-      "@type": "File",
-      "name": "Synthetic input whose findings query writes one severity of three",
-      "encodingFormat": "application/xml",
-      "contentSize": "351",
-      "sha256": "96139a4870365d43f6baf45dc1acd98215c3060911ce4d5d70f7d128dbc29ace",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/expected/example-0006.ttl",
-      "@type": "File",
-      "name": "Expected graph for example-0006",
-      "encodingFormat": "text/turtle",
-      "contentSize": "2348",
-      "sha256": "db7b97c92217c7d7957d2ee7eb606e49d97314991ba41bd8cd9169694b219d8c",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0006.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "fixtures/findings/example-0006.ttl",
-      "@type": "File",
-      "name": "Expected findings for example-0006",
-      "encodingFormat": "text/turtle",
-      "contentSize": "1273",
-      "sha256": "9ca2884159ec8ab5eb3e04f025ac3182dab75968137070d4dc53acd654a416fe",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0006.xml"
-      },
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "bench/manifest.json",
-      "@type": "File",
-      "name": "What to measure on each benchmark input",
-      "encodingFormat": "application/json",
-      "contentSize": "395",
-      "sha256": "729e0fd4ae3449a8eb4808f5d192c1a7ca1541874875f5282db23a59017853e8",
-      "license": {
-        "@id": "https://spdx.org/licenses/Apache-2.0"
-      }
-    },
-    {
-      "@id": "bench/example-0001.xml.gz",
-      "@type": "File",
-      "name": "Synthetic benchmark input, example-0001 gzipped",
-      "encodingFormat": "application/gzip",
-      "contentSize": "258",
-      "sha256": "e70237ab07608d57930fd25593af71b91da1886561cb43bfba38285e1542b2ac",
-      "isBasedOn": {
-        "@id": "fixtures/in/example-0001.xml"
       },
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"

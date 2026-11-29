@@ -181,8 +181,7 @@
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "A conversion names exactly one bridge:input, a crate File entity (schema:MediaObject)."
+    sh:message "A conversion names exactly one bridge:input, a file of the package by IRI."
   ] ;
   sh:property [
     sh:path bridge:envelope ;
@@ -196,8 +195,7 @@
     sh:path bridge:facts ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "A conversion names at most one bridge:facts, a crate File entity (schema:MediaObject)."
+    sh:message "A conversion names at most one bridge:facts, a file of the package by IRI."
   ] ;
   sh:property [
     sh:path bridge:selector ;
@@ -472,8 +470,7 @@
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "The action of a committed-input test names exactly one bridge:input, and it is a crate File entity (schema:MediaObject), not a bare IRI naming nothing."
+    sh:message "The action of a committed-input test names exactly one bridge:input, a file of the package by IRI."
   ] ;
   sh:property [
     sh:path bridge:envelope ;
@@ -487,8 +484,7 @@
     sh:path bridge:facts ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "The action names at most one bridge:facts, the Turtle file of facts supplied with its input, and it is a crate File entity (schema:MediaObject), not a bare IRI naming nothing."
+    sh:message "The action names at most one bridge:facts, the Turtle file of facts supplied with its input, by IRI."
   ] .
 
 <#DatasetAction> a sh:NodeShape ;
@@ -528,22 +524,19 @@
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "The result names exactly one bridge:expectedGraph, the expected Turtle, and it is a crate File entity (schema:MediaObject), not a bare IRI naming nothing."
+    sh:message "The result names exactly one bridge:expectedGraph, the expected Turtle, by IRI."
   ] ;
   sh:property [
     sh:path bridge:expectedFindings ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "The result names at most one bridge:expectedFindings, the Turtle graph of the findings the entry must produce, and it is a crate File entity (schema:MediaObject), not a bare IRI naming nothing."
+    sh:message "The result names at most one bridge:expectedFindings, the Turtle graph of the findings the entry must produce, by IRI."
   ] ;
   sh:property [
     sh:path bridge:expectedFindingRows ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:class schema:MediaObject ;
-    sh:message "The result names at most one bridge:expectedFindingRows, the tab-separated file of the findings the entry must produce, and it is a crate File entity (schema:MediaObject), not a bare IRI naming nothing."
+    sh:message "The result names at most one bridge:expectedFindingRows, the tab-separated file of the findings the entry must produce, by IRI."
   ] ;
   sh:sparql [
     sh:prefixes <> ;

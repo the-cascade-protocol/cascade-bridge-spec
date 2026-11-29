@@ -14,7 +14,7 @@ def entity(crate, relative):
 class TestDigestsACrateRecords:
     """Digests a crate records · adapter/profile/must/digests.py
 
-    A crate records a `sha256` of each committed file and may record the digest a publisher gave for an input. The two
+    A crate may record a `sha256` of a committed file and the digest a publisher gave for a copy of theirs. The two
     failures mean different things, and the report says which.
     """
 

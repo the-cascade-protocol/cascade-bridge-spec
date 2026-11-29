@@ -1,7 +1,6 @@
 import dataclasses
 import functools
 import shutil
-import subprocess
 
 import pytest
 from rdflib import Graph, URIRef
@@ -35,18 +34,11 @@ def moved(crate, adapter):
 
 
 class Package:
-    def __init__(self, path, tracked=False, fixture=FIXTURE):
+    def __init__(self, path, fixture=FIXTURE):
         shutil.copytree(fixture, path)
         shutil.copytree(VOCABULARIES, path.parent / VOCABULARIES.name)
         self.path = path
         self.fixture = fixture
-        self.tracked = tracked
-        if tracked:
-            self._git("init", "-q")
-            self._git("add", "-A")
-
-    def _git(self, *args):
-        subprocess.run(["git", "-C", str(self.path), *args], check=True, capture_output=True)
 
     def edit(self, relative, old, new, times=1):
         target = self.path / relative
@@ -60,8 +52,6 @@ class Package:
         target = self.path / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8", newline="")
-        if self.tracked:
-            self._git("add", "-A")
         return self
 
     @property
@@ -82,14 +72,9 @@ def another_package(tmp_path):
     return Package(tmp_path / "another" / "package")
 
 
-@pytest.fixture
-def tracked_package(tmp_path):
-    return Package(tmp_path / "package", tracked=True)
-
-
 @pytest.fixture(scope="session")
 def conforming(tmp_path_factory):
-    return Package(tmp_path_factory.mktemp("conforming") / "package", tracked=True).crate
+    return Package(tmp_path_factory.mktemp("conforming") / "package").crate
 
 
 @pytest.fixture
@@ -106,7 +91,7 @@ def json_package(tmp_path):
 
 @pytest.fixture(scope="session")
 def conforming_json(tmp_path_factory):
-    return Package(tmp_path_factory.mktemp("conforming-json") / "package", tracked=True, fixture=JSON_FIXTURE).crate
+    return Package(tmp_path_factory.mktemp("conforming-json") / "package", fixture=JSON_FIXTURE).crate
 
 
 @pytest.fixture

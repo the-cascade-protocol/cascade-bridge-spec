@@ -91,27 +91,27 @@ class TestCheckingAnAdapterPackageAgainstTheProfile:
             )
 
     class TestGivenAPackageAtFault:
-        def test_fails_one_whose_carried_entry_names_no_term_as_a_required_issue(self, tracked_package):
+        def test_fails_one_whose_carried_entry_names_no_term_as_a_required_issue(self, package):
             """fails one whose carried entry names no term, as a required issue"""
-            tracked_package.edit(
+            package.edit(
                 ACCOUNTING,
                 " ;\n  bridge:carriedAs [ bridge:asProperty ex:accession ; bridge:inRecordClass ex:Record ] .",
                 " .",
             )
-            restate_digest(tracked_package, ACCOUNTING)
+            restate_digest(package, ACCOUNTING)
 
-            result = validated(tracked_package.path)
+            result = validated(package.path)
 
             failed = [issue for issue in result.get_issues() if "names at least one bridge:carriedAs" in issue.message]
             assert not result.passed()
             assert {issue.severity for issue in failed} == {Severity.REQUIRED}
 
-        def test_fails_one_whose_check_could_not_run_naming_why_and_the_file(self, tracked_package):
+        def test_fails_one_whose_check_could_not_run_naming_why_and_the_file(self, package):
             """fails one whose check could not run, naming why and the file"""
-            tracked_package.edit(MANIFEST, "@prefix mf:", "@prefixx mf:")
-            restate_digest(tracked_package, MANIFEST)
+            package.edit(MANIFEST, "@prefix mf:", "@prefixx mf:")
+            restate_digest(package, MANIFEST)
 
-            result = validated(tracked_package.path)
+            result = validated(package.path)
 
             said = "\n".join(issue.message for issue in result.get_issues())
             assert not result.passed()
