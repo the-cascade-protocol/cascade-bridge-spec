@@ -16,6 +16,10 @@ A test case may name its concern with `bridge:concern`; the profile module that 
 Relative IRIs resolve against the manifest's own location, so `<../>` is the
 crate's root entity.
 
+## When a test names its graph
+
+A conversion test names `bridge:expectedGraph` only where it is about the graph.
+
 ## When a test names its notes
 
 A conversion test names a rows file, `bridge:expectedFindingRows`
