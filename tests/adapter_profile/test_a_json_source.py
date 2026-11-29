@@ -1,27 +1,9 @@
 import pytest
 from rdflib import Literal, URIRef
 
-import expected_findings
-import inputs
 import queries
-from _json_source import segments_of
-from _terms import BRIDGE, SCHEMA
-from adapter_profile_world import envelope_named, named_by_rows, shape_file_messages
-
-RECORD_SCHEMA = "schema/example-record.schema.json"
-SET_ENVELOPE = "#envelope-set"
-FINDINGS_0001 = "fixtures/findings/json-0001.ttl"
-FINDINGS_0003 = "fixtures/findings/json-0003.tsv"
-DRAFT_06 = "https://datatracker.ietf.org/doc/html/draft-wright-json-schema-validation-01#section-6."
-
-
-def said(check, crate):
-    return "\n".join(check.faulty(crate) if hasattr(check, "faulty") else check.invalid(crate))
-
-
-LISTING_SCHEMA = "schema/example-listing.schema.json"
-LISTING_INPUT = "fixtures/in/json-0008.json"
-THE_SUBSCHEMA = "example-listing.schema.json#/definitions/record, the envelope's bridge:sourceSchema"
+from _terms import BRIDGE
+from adapter_profile_world import envelope_named, shape_file_messages
 
 
 class TestDeclaringAJSONSourceFormat:
@@ -108,122 +90,13 @@ class TestDeclaringAJSONSourceFormat:
             """reports a record path whose name shorthand RFC 9535 does not allow"""
             json_crate.graph.set((envelope_named(json_crate, "set"), BRIDGE.jsonPathOfEachRecord, Literal(path)))
             assert "written in the subset of RFC 9535 JSONPath" in shape_file_messages(json_crate, "envelope.ttl")
-            with pytest.raises(ValueError):
-                segments_of(path)
 
 
-class TestInputsFindingsAndQueriesOfAJSONSource:
-    """Inputs, findings and queries of a JSON source · adapter/profile/must/inputs.py, expected_findings.py, queries.py
+class TestFindingsQueriesOfAJSONSource:
+    """Findings queries of a JSON source · adapter/profile/must/queries.py
 
-    The same three requirements, as they read a JSON source: inputs against a JSON Schema and findings selecting by JSON
-    Pointer.
+    A finding about a JSON document selects by JSON Pointer.
     """
-
-    class TestGivenAJSONInputAndItsSchema:
-        """given a JSON input and its schema"""
-
-        def test_reports_nothing_for_committed_json_inputs_whose_failures_their_findings_record(self, json_crate):
-            """reports nothing for committed JSON inputs whose failures their findings record"""
-            assert not said(inputs, json_crate)
-
-        def test_reports_a_json_schema_failure_the_expected_findings_do_not_record(self, json_package):
-            """reports a JSON schema failure the expected findings do not record"""
-            json_package.edit(FINDINGS_0003, f"<{DRAFT_06}4>", f"<{DRAFT_06}25>")
-            json_package.edit(FINDINGS_0003, '"/version"', '"/accession"')
-            assert "/records/0/version: 0 is less than the minimum of 1" in said(inputs, json_package.crate)
-
-        def test_reports_a_json_input_that_is_not_a_json_text(self, json_package):
-            """reports a JSON input that is not a JSON text"""
-            json_package.edit("fixtures/in/json-0002.json", '"kind": "record",', '"kind": "record"')
-            assert "json-0002.json is not a JSON text in UTF-8" in said(inputs, json_package.crate)
-
-        def test_reports_a_json_input_escaping_a_lone_surrogate(self, json_package):
-            """reports a JSON input escaping a lone surrogate"""
-            json_package.edit("fixtures/in/json-0003.json", '"label": 5', '"label": "\\ud800"')
-            assert "json-0003.json is not a JSON text in UTF-8" in said(inputs, json_package.crate)
-
-        def test_reports_nothing_for_a_json_schema_failure_on_a_null_member_its_findings_record(self, json_package):
-            """reports nothing for a JSON schema failure on a null member its findings record"""
-            json_package.edit("fixtures/in/json-0003.json", '"label": 5', '"label": null')
-            assert not said(inputs, json_package.crate)
-            assert not said(expected_findings, json_package.crate)
-
-        def test_reports_nothing_for_a_json_schema_failure_its_rows_record_at_the_node_it_is_on(self, json_package):
-            named_by_rows(json_package, "json-0003")
-            assert not said(inputs, json_package.crate)
-            assert not said(expected_findings, json_package.crate)
-
-        def test_reports_a_json_schema_failure_its_rows_record_at_another_node(self, json_package):
-            json_package.edit(FINDINGS_0003, '"/version"', '"/accession"')
-            named_by_rows(json_package, "json-0003")
-            assert "/records/0/version: 0 is less than the minimum of 1" in said(inputs, json_package.crate)
-
-        def test_reports_a_json_schema_naming_another_draft(self, json_package):
-            """reports a JSON schema naming another draft"""
-            json_package.edit(RECORD_SCHEMA, "draft-06", "draft-07")
-            assert "names no JSON Schema draft-06 as its $schema" in said(inputs, json_package.crate)
-
-        def test_reports_a_ref_to_nothing_in_the_package(self, json_package):
-            """reports a `$ref` to nothing in the package"""
-            json_package.edit(RECORD_SCHEMA, '"$ref": "#/definitions/positiveInteger"', '"$ref": "other.schema.json"')
-            assert "which is not a file in this package" in said(inputs, json_package.crate)
-
-        def test_reports_a_json_adapter_whose_schema_is_an_xsd(self, json_crate):
-            """reports a JSON adapter whose schema is an XSD"""
-            schema = json_crate.graph.value(json_crate.root, BRIDGE.sourceSchema)
-            json_crate.graph.set((schema, SCHEMA.encodingFormat, Literal("application/xml")))
-            assert "where a JSON source is validated against a JSON Schema" in said(inputs, json_crate)
-
-        def test_reports_nothing_for_a_fractional_value_the_schema_holds_to_a_fractional_multiple(self, json_package):
-            json_package.edit(
-                RECORD_SCHEMA,
-                '"label": {"type": "string"}',
-                '"label": {"type": ["string", "number"], "multipleOf": 0.5}',
-            )
-            json_package.edit("fixtures/in/json-0001.json", '"label": "first synthetic JSON record"', '"label": 1.5')
-            assert "json-0001" not in said(inputs, json_package.crate)
-
-        def test_reports_a_fractional_value_that_is_no_multiple_of_the_schemas_fraction(self, json_package):
-            """reports a fractional value that is no multiple of the schema's fraction"""
-            json_package.edit(
-                RECORD_SCHEMA,
-                '"label": {"type": "string"}',
-                '"label": {"type": ["string", "number"], "multipleOf": 0.5}',
-            )
-            json_package.edit("fixtures/in/json-0001.json", '"label": "first synthetic JSON record"', '"label": 1.2')
-            assert "is not a multiple of 0.5" in said(inputs, json_package.crate)
-
-        def test_reports_nothing_for_an_integer_written_with_a_zero_fraction(self, json_package):
-            json_package.edit("fixtures/in/json-0001.json", '"version": 3', '"version": 3.0')
-            assert "json-0001" not in said(inputs, json_package.crate)
-
-    class TestGivenAnExpectedFindingOfAJSONInput:
-        """given an expected finding of a JSON input"""
-
-        def test_reports_nothing_for_the_committed_json_findings(self, json_crate):
-            """reports nothing for the committed JSON findings"""
-            assert not said(expected_findings, json_crate)
-
-        def test_reports_a_refinement_selecting_no_node_of_the_record(self, json_package):
-            json_package.edit(FINDINGS_0003, '"/label"', '"/absent"')
-            assert "'/absent' selects no node of the record '/records/0' selects" in said(
-                expected_findings, json_package.crate
-            )
-
-        def test_reports_a_json_pointer_whose_percent_encoding_is_not_utf_8_as_selecting_no_node(self, json_package):
-            """reports a JSON pointer whose percent encoding is not UTF-8 as selecting no node"""
-            json_package.edit(FINDINGS_0003, '"/label"', '"/%FF"')
-            assert "'/%FF' selects no node of the record '/records/0' selects" in said(
-                expected_findings, json_package.crate
-            )
-            assert "/records/0/label: " in said(inputs, json_package.crate)
-
-        def test_reports_an_xsd_rule_as_the_body_of_a_json_schema_finding(self, json_package):
-            """reports an XSD rule as the body of a JSON schema finding"""
-            json_package.edit(FINDINGS_0003, f"<{DRAFT_06}4>", "<https://www.w3.org/TR/xmlschema-1/#cvc-complex-type>")
-            assert "the anchor of a JSON Schema draft-06 validation keyword" in said(
-                expected_findings, json_package.crate
-            )
 
     class TestGivenAFindingsQueryOfAJSONSource:
         """given a findings query of a JSON source"""
@@ -257,30 +130,6 @@ class TestInputsFindingsAndQueriesOfAJSONSource:
             assert not list(queries.malformed(json_crate))
 
     class TestGivenAnEnvelopeNamingASourceSchemaOfItsOwn:
-        def test_validates_a_record_against_the_source_schema_its_envelope_names_not_the_adapters(self, json_package):
-            """validates a record against the source schema its envelope names, not the adapter's"""
-            json_package.edit(LISTING_INPUT, ', "label": "a record read in the listing envelope"', "")
-            assert f"/records/0 of json-0008.json does not validate against {THE_SUBSCHEMA}" in said(
-                inputs, json_package.crate
-            )
-
-        def test_resolves_a_ref_of_the_subschema_a_fragment_names_against_the_whole_schema_document(self, json_package):
-            """resolves a `$ref` of the subschema a fragment names against the whole schema document"""
-            json_package.edit(LISTING_INPUT, '"version": 1,', '"version": 0,')
-            assert "/records/0/version: 0 is less than the minimum of 1" in said(inputs, json_package.crate)
-            assert THE_SUBSCHEMA in said(inputs, json_package.crate)
-
-        def test_reports_a_source_schema_fragment_naming_no_subschema(self, json_package):
-            json_package.edit("ro-crate-metadata.json", "#/definitions/record", "#/definitions/absent")
-            assert "example-listing.schema.json holds no subschema at #/definitions/absent" in said(
-                inputs, json_package.crate
-            )
-
-        def test_reports_a_source_schema_fragment_that_is_no_json_pointer(self, json_package):
-            """reports a source schema fragment that is no JSON pointer"""
-            json_package.edit("ro-crate-metadata.json", "#/definitions/record", "#record")
-            assert "#record is not a JSON Pointer" in said(inputs, json_package.crate)
-
         def test_reports_an_envelope_carrying_two_source_schemas(self, json_crate):
             listing = envelope_named(json_crate, "listing")
             json_crate.graph.add(

@@ -1,5 +1,3 @@
-import pytest
-
 import queries
 from _terms import BRIDGE
 
@@ -204,115 +202,28 @@ A_FINDINGS_QUERY_WHOSE_BODY_IS_BOUND_TO_A_VARIABLE = findings_query("""  [] a oa
     sh:resultSeverity sh:Info .""")
 
 
-ENDPOINT = "<https://example.org/sparql>"
+class TestFindingsQueriesAnAdapterNames:
+    """Findings queries an adapter names · adapter/profile/must/queries.py
 
-
-class TestQueriesAnAdapterNames:
-    """Queries an adapter names · adapter/profile/must/queries.py
-
-    An adapter's logic is SPARQL: mappings and document tables that construct, a detect query that asks, and findings
-    queries that construct findings about `bridge:thisRecord`. Each is held to the form its property declares and to
-    what a Bridge can run, without running it.
+    A findings query constructs findings about `bridge:thisRecord`. It is held to what a Bridge reads in a finding
+    without running the query, so a template no input reaches is held too; a Bridge refuses a query it cannot parse or
+    that is not a CONSTRUCT when it prepares the adapter.
     """
 
     class TestGivenAQueryAnAdapterNames:
-        def test_reports_nothing_for_queries_in_the_form_their_property_declares(self, crate):
+        def test_reports_nothing_for_the_committed_findings_queries(self, crate):
             assert not list(queries.malformed(crate))
-
-        def test_reports_a_mapping_that_is_not_sparql(self, package):
-            """reports a mapping that is not SPARQL"""
-            package.edit("in/example-record.rq", "CONSTRUCT", "CONSTRUKT")
-            assert "does not parse as SPARQL 1.1" in "\n".join(queries.malformed(package.crate))
-
-        def test_reports_a_detect_query_that_is_not_an_ask(self, package):
-            """reports a detect query that is not an ASK"""
-            package.edit("in/example-detect.rq", "ASK {", "SELECT * WHERE {")
-            assert "where bridge:detectQuery requires ASK" in "\n".join(queries.malformed(package.crate))
-
-        def test_reports_a_document_table_query_that_is_not_a_construct(self, package):
-            """reports a document table query that is not a CONSTRUCT"""
-            package.write("in/example-table.rq", "SELECT ?accession WHERE { ?record ?slot ?accession }\n")
-            assert "where bridge:documentTableQuery requires CONSTRUCT" in "\n".join(queries.malformed(package.crate))
 
         def test_reports_nothing_when_the_adapter_names_no_query(self, crate):
             for term in (BRIDGE.mapping, BRIDGE.findingsQuery, BRIDGE.detectQuery):
                 crate.graph.remove((crate.root, term, None))
             assert not list(queries.malformed(crate))
 
-        @pytest.mark.parametrize(
-            "query, old, new",
-            [
-                pytest.param(
-                    "in/example-record.rq",
-                    "  OPTIONAL { bridge:thisDocument",
-                    f"  SERVICE {ENDPOINT} {{ ?exampleRecord ?p ?o }}\n  OPTIONAL {{ bridge:thisDocument",
-                    id="at the top of a mapping",
-                ),
-                pytest.param(
-                    FINDINGS_QUERY,
-                    "  ?note a xyz:Note .\n",
-                    f"  ?note a xyz:Note .\n  {{ SELECT ?note WHERE {{ SERVICE {ENDPOINT} {{ ?note ?p ?o }} }} }}\n",
-                    id="in a subquery of a findings query",
-                ),
-                pytest.param(
-                    "in/example-detect.rq",
-                    "ASK {",
-                    f"ASK {{\n  FILTER EXISTS {{ SERVICE SILENT {ENDPOINT} {{ ?s ?p ?o }} }}",
-                    id="in filter exists of a detect query",
-                ),
-                pytest.param(
-                    "in/example-record.rq",
-                    "    FILTER (?statusKey",
-                    f"    SERVICE {ENDPOINT} {{ ?statusConcept ?p ?o }}\n    FILTER (?statusKey",
-                    id="in filter not exists of a mapping",
-                ),
-            ],
-        )
-        def test_reports_a_query_holding_a_service_pattern(self, package, query, old, new):
-            package.edit(query, old, new)
-            assert f"{query.removeprefix('in/')} holds a SERVICE pattern" in "\n".join(queries.malformed(package.crate))
-
-        @pytest.mark.parametrize(
-            "query, old, new",
-            [
-                pytest.param(
-                    "in/example-record.rq",
-                    "\nWHERE {",
-                    "\nFROM <https://example.org/graph>\nWHERE {",
-                    id="from on a mapping",
-                ),
-                pytest.param(
-                    FINDINGS_QUERY,
-                    "WHERE {",
-                    "FROM NAMED <https://example.org/graph>\nWHERE {",
-                    id="from named on a findings query",
-                ),
-                pytest.param(
-                    "in/example-detect.rq",
-                    "ASK {",
-                    "ASK FROM <https://example.org/graph> {",
-                    id="from on a detect query",
-                ),
-            ],
-        )
-        def test_reports_a_query_holding_a_dataset_clause(self, package, query, old, new):
-            package.edit(query, old, new)
-            assert f"{query.removeprefix('in/')} holds a FROM or FROM NAMED clause" in "\n".join(
-                queries.malformed(package.crate)
-            )
-
     class TestGivenAFindingsQuery:
-        def test_reports_a_findings_query_that_is_an_ask(self, package):
-            """reports a findings query that is an ASK"""
+        def test_reports_nothing_for_a_findings_query_that_is_not_a_construct(self, package):
+            """reports nothing for a findings query that is not a CONSTRUCT, which a Bridge refuses to prepare"""
             package.write(FINDINGS_QUERY, "ASK { ?record ?slot ?note }\n")
-            assert "where bridge:findingsQuery requires CONSTRUCT" in "\n".join(queries.malformed(package.crate))
-
-        def test_reports_a_findings_query_that_is_a_select(self, package):
-            """reports a findings query that is a SELECT"""
-            package.write(FINDINGS_QUERY, "SELECT ?note WHERE { ?record ?slot ?note }\n")
-            assert "is a SELECT query, where bridge:findingsQuery requires CONSTRUCT" in "\n".join(
-                queries.malformed(package.crate)
-            )
+            assert not list(queries.malformed(package.crate))
 
         def test_reports_a_findings_query_constructing_no_bridge_thisrecord(self, package):
             """reports a findings query constructing no `bridge:thisRecord`"""

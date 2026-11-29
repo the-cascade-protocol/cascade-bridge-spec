@@ -7,7 +7,7 @@ from rdflib.namespace import RDF, SH
 
 from _findings import SHAPES as FINDING_SHAPES
 from _findings import unmet
-from _terms import BRIDGE, OA, SCHEMA
+from _terms import BRIDGE, SCHEMA
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "fixtures" / "synthetic-adapter"
@@ -103,40 +103,3 @@ def envelope_named(crate, name):
         for envelope in crate.graph.objects(crate.root, BRIDGE.envelope)
         if str(crate.graph.value(envelope, SCHEMA.name)) == name
     )
-
-
-def records_of(crate, document):
-    name = str(crate.graph.value(crate.root, BRIDGE.elementNameOfEachRecord) or "")
-    return document.xpath("//*[local-name()=$name]", name=name)
-
-
-def selected_by(graph, finding):
-    selector = graph.value(graph.value(finding, OA.hasTarget), OA.hasSelector)
-    refined = graph.value(selector, OA.refinedBy)
-    return str(graph.value(selector, RDF.value)), None if refined is None else str(graph.value(refined, RDF.value))
-
-
-THE_GAP = "https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note"
-THE_COLUMNS = ("?body", "?record", "?at", "?value")
-ESCAPES = (("\\", "\\\\"), ('"', '\\"'), ("\t", "\\t"), ("\n", "\\n"), ("\r", "\\r"))
-
-
-def quoted(text):
-    for character, escape in ESCAPES:
-        text = text.replace(character, escape)
-    return f'"{text}"'
-
-
-def a_row(body=THE_GAP, record="/ExampleRecordSet/ExampleRecord[1]", at="Note", value=""):
-    return "\t".join([f"<{body}>", quoted(record), "" if at is None else quoted(at), value])
-
-
-def rows_file(*rows):
-    return "\n".join(["\t".join(THE_COLUMNS), *rows]) + "\n"
-
-
-def named_by_rows(package, test, rows=None):
-    """The package with a test's rows file replaced by the rows given, where it is given any."""
-    if rows is not None:
-        package.write(f"fixtures/findings/{test}.tsv", rows)
-    return package
