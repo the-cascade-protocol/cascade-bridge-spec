@@ -63,7 +63,7 @@ whole document, as a JSON Pointer writes it), at `/label` inside the record (`?a
   a note written once fails the test. Two addresses are equal when they select the same one node of the input, so any
   XPath or pointer that selects the node will do, and one that selects no node, or more than one, fails.
 - **A row holds no severity**: it follows from the gap, the `sh:resultSeverity` its concept declares in the adapter's gap
-  scheme or `sh:Info`, and a Bridge refuses a note its findings query or the gap scheme writes at another (a note a Bridge
+  scheme or `sh:Info`, and a Bridge refuses a note the gap scheme writes at another (a note a Bridge
   writes itself is held to the same, so a test with no rows file is not). It holds no `sh:resultPath` and no
   `sh:focusNode` either, so a note about the output's shapes is listed by its body and record alone. A note with a
   predicate besides these columns cannot be a row, and a Bridge refuses to write one.
