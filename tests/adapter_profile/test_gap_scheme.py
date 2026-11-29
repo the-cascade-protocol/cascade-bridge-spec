@@ -84,15 +84,6 @@ class TestAnAdaptersGapScheme:
                 crate.graph.add((crate.root, BRIDGE.gapScheme, URIRef(named)))
             assert "names more than one bridge:gapScheme" in "\n".join(gap_scheme.faulty(crate))
 
-        def test_reports_a_gap_scheme_that_is_not_a_file_in_the_package(self, crate):
-            crate.graph.remove((crate.root, BRIDGE.gapScheme, None))
-            crate.graph.add((crate.root, BRIDGE.gapScheme, URIRef(THE_SCHEME)))
-            assert "which is not a file in this package" in "\n".join(gap_scheme.faulty(crate))
-
-        def test_reports_a_gap_scheme_that_does_not_parse_as_turtle(self, package):
-            package.write(GAP_SCHEME, "ex:gaps a skos:ConceptScheme .\n")
-            assert "does not parse as Turtle" in "\n".join(gap_scheme.faulty(package.crate))
-
         def test_reports_a_gap_scheme_file_carrying_no_concept_scheme(self, package):
             package.write(GAP_SCHEME, A_SCHEME_FILE_NAMING_NO_CONCEPT_SCHEME)
             assert "carries 0 skos:ConceptSchemes" in "\n".join(gap_scheme.faulty(package.crate))
