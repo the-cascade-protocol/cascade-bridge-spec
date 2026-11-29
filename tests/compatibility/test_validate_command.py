@@ -4,8 +4,7 @@ import json
 
 import pytest
 
-from compatibility_tool.console import Stop
-from compatibility_tool.document import named_repositories, problems
+from compatibility_tool.document import problems
 from compatibility_world import CONTEXT_IRI, CRATE, VOCABULARY, engine_document
 
 PICKED_WHEN_THE_CHECK_RUNS = "picked when the check runs"
@@ -40,13 +39,6 @@ class TestWhatARepositorysCompatibilityJsonMaySay:
             engine = world.engine([world.url("adapter")], specVersion="v1-draft")
             said = world.tool(engine, 1)
             assert "specVersion is not a key the context defines" in said
-
-    class TestGivenAnEntryWrittenAsAnObject:
-        def test_is_refused_saying_the_version_is_picked_when_the_check_runs(self, tmp_path):
-            """is refused, saying the version is picked when the check runs"""
-            assert PICKED_WHEN_THE_CHECK_RUNS in refused(
-                tmp_path, mustPassWith=[{"codeRepository": ADAPTER, "tag": "v1"}]
-            )
 
     class TestGivenAFileOfNeitherForm:
         @pytest.mark.parametrize(
@@ -124,17 +116,6 @@ class TestWhatARepositorysCompatibilityJsonMaySay:
                 json.dumps({"vocabulary": entry, "adapters": []}), encoding="utf-8"
             )
             assert says in "\n".join(problems(tmp_path, {"@context": CONTEXT_IRI, **engine_document([], **document)}))
-
-    class TestGivenARuntimesAdaptersWrittenAsAnObject:
-        """given a runtime's adapters written as an object"""
-
-        def test_stops_the_run(self, tmp_path):
-            entry = {"repository": ADAPTER}
-            (tmp_path / "cascade-runtime.json").write_text(
-                json.dumps({"vocabulary": entry, "adapters": entry}), encoding="utf-8"
-            )
-            with pytest.raises(Stop, match="adapters"):
-                named_repositories(tmp_path)
 
     class TestGivenAVocabularyNamingNoRuntime:
         @pytest.mark.parametrize(

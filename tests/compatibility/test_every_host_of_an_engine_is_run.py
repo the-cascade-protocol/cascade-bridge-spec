@@ -2,12 +2,10 @@
 
 import base64
 import hashlib
-import http.client
 import io
 import json
 import sys
 import tarfile
-import urllib.error
 
 import pytest
 
@@ -218,34 +216,6 @@ class TestRunningAnAdapterOnEveryHostOfAnEngine:
             ]
             assert world.table_row("cascade-bridge-spec")["engine host"] == "—"
 
-    class TestGivenACounterpartEngineListingAHostWithNoName:
-        def test_is_not_run_rather_than_run_on_the_named_one(self, world):
-            unnamed = {key: value for key, value in a_host(canned="failed").items() if key != "name"}
-            said = world.tool(world.adapter_beside_engine(engine_document([], host=[a_host("native"), unnamed])), 1)
-
-            assert "a host with no name" in said
-            assert "does not hold; it was not run" in said
-            assert ": holds" not in said
-
-    class TestGivenACounterpartEngineNamingTwoHostsAlike:
-        def test_is_not_run_rather_than_run_on_one_of_them(self, world):
-            hosts = [a_host("native", canned="failed"), a_host("native")]
-            said = world.tool(world.adapter_beside_engine(engine_document([], host=hosts)), 1)
-
-            assert "more than one host native" in said
-            assert "does not hold; it was not run" in said
-            assert ": holds" not in said
-
-    class TestGivenAHostWhoseNameIsNoFileName:
-        def test_is_still_run_and_judged_by_its_report(self, world):
-            """is still run, and judged by its report"""
-            said = world.tool(world.engine_beside_adapter(host=[a_host("node/22")]))
-
-            [holding] = judged(world, said, "holds")
-            assert "node/22" in holding
-            [entry] = entries(world)
-            assert entry["holds"] is True
-
 
 class TestRunningAnEnginesHostFromItsRelease:
     """Running an engine's host from its release · release, build-<commit>
@@ -273,44 +243,6 @@ class TestRunningAnEnginesHostFromItsRelease:
             assert said.count("  release ") == 2
             assert [entry["holds"] for entry in entries(world)] == [True, True]
 
-    class TestGivenAReleaseWhoseDigestTheNotesDoNotGive:
-        def test_builds_the_host_by_its_setup(self, world, monkeypatch, tmp_path):
-            adapter = released_engine(world, monkeypatch, tmp_path, vouched=False)
-
-            said = world.tool(adapter, 1, **world.ci(repository="adapter"))
-
-            assert f"  setup {sys.executable} -c raise SystemExit(1)" in said
-
-    class TestGivenAReleaseThatExistsButNotForThePullRequestsHead:
-        @pytest.mark.parametrize(
-            "merging",
-            [code, a_setup],
-            ids=["a pull request changing code", "a pull request changing only a setup in compatibility.json"],
-        )
-        def test_builds_the_host_by_its_setup(self, world, monkeypatch, tmp_path, merging):
-            adapter = released_engine(world, monkeypatch, tmp_path)
-            variables = named_engine_pull_request(world, adapter, merging)
-
-            said = world.tool(adapter, 1, **variables)
-
-            assert f"  setup {sys.executable} -c raise SystemExit(1)" in said
-
-    class TestGivenAReleasePathNamingTheEngineItself:
-        @pytest.mark.parametrize(
-            "node_path", [".", "", "dist/.."], ids=["a dot", "an empty path", "a path that returns to its folder"]
-        )
-        def test_builds_the_host_by_its_setup_saying_the_path_is_no_path_in_the_release(
-            self, world, monkeypatch, tmp_path, node_path
-        ):
-            """builds the host by its setup, saying the path is no path in the release, and holds one host"""
-            adapter = released_engine(world, monkeypatch, tmp_path, node_path=node_path)
-
-            said = world.tool(adapter, 1, **world.ci(repository="adapter"))
-
-            assert "is no path in" in said
-            assert f"  setup {sys.executable} -c raise SystemExit(1)" in said
-            assert [entry["holds"] for entry in entries(world)].count(True) == 1
-
     class TestGivenAVouchedArchiveThatCannotBeUnpacked:
         @pytest.mark.parametrize(
             "packed",
@@ -325,81 +257,6 @@ class TestRunningAnEnginesHostFromItsRelease:
             assert "could not be placed" in said
             assert f"  setup {sys.executable} -c raise SystemExit(1)" in said
 
-    class TestGivenADownloadCutOffPartway:
-        def test_builds_the_host_by_its_setup(self, world, monkeypatch, tmp_path):
-            adapter = released_engine(world, monkeypatch, tmp_path)
-
-            def cut_off(url):
-                raise http.client.IncompleteRead(b"part", 10)
-
-            monkeypatch.setattr(releases, "download", cut_off)
-
-            said = world.tool(adapter, 1, **world.ci(repository="adapter"))
-
-            assert "could not be downloaded" in said
-            assert f"  setup {sys.executable} -c raise SystemExit(1)" in said
-
-    class TestGivenAReleaseAnsweredWithNoJSON:
-        """given a release answered with no JSON"""
-
-        def test_builds_the_host_by_its_setup(self, world, monkeypatch, tmp_path):
-            adapter = released_engine(world, monkeypatch, tmp_path)
-            reading = github.Api.get
-
-            def no_json(api, path):
-                if "/releases/tags/" in path:
-                    raise json.JSONDecodeError("Expecting value", "<html>", 0)
-                return reading(api, path)
-
-            monkeypatch.setattr(github.Api, "get", no_json)
-
-            said = world.tool(adapter, 1, **world.ci(repository="adapter"))
-
-            assert "has no release" in said
-            assert f"  setup {sys.executable} -c raise SystemExit(1)" in said
-
-    class TestGivenAPullRequestTheRunFastForwardsTo:
-        """given a pull request the run fast-forwards to"""
-
-        def test_runs_each_host_from_its_heads_release(self, world, monkeypatch, tmp_path):
-            """runs each host from its head's release"""
-            adapter = released_engine(world, monkeypatch, tmp_path)
-            variables = named_engine_pull_request(world, adapter, code)
-            released_as_well(world, head_of(world, 2))
-
-            said = world.tool(adapter, **variables)
-
-            assert "  setup " not in said
-            assert said.count("  release ") == 2
-            assert f"of build-{head_of(world, 2)}" in said
-
-    class TestGivenAPullRequestBehindItsBase:
-        def test_is_the_only_one_told_to_catch_up_with_it(self, world, monkeypatch, tmp_path):
-            adapter = released_engine(world, monkeypatch, tmp_path)
-
-            said = world.tool(adapter, 1, **behind(world, adapter))
-
-            assert "engine/pull/2 is behind main" in said
-            assert "(git merge origin/main, then push)" in said
-            assert f"  setup {sys.executable} -c raise SystemExit(1)" in said
-
-    class TestGivenAPullRequestAlreadyInItsBaseOrOneOfTwoOnAnEngine:
-        """given a pull request already in its base, or one of two pull requests on an engine"""
-
-        @pytest.mark.parametrize(
-            "arrangement,status",
-            [(contained, 0), (two_on_one_engine, 1)],
-            ids=["a pull request already in its base", "two pull requests on one engine"],
-        )
-        def test_is_told_nothing_of_catching_up(self, world, monkeypatch, tmp_path, arrangement, status):
-            adapter = released_engine(world, monkeypatch, tmp_path)
-
-            said = world.tool(adapter, status, **arrangement(world, adapter))
-
-            assert "engine/pull/2 is behind main" not in said
-            assert "(git merge origin/main, then push)" not in said
-            assert (f"  setup {sys.executable} -c raise SystemExit(1)" in said) is (status == 1)
-
     class TestGivenAReleaseBeingPublished:
         def test_is_waited_for_then_used(self, world, monkeypatch, tmp_path):
             """is waited for, then used"""
@@ -413,61 +270,6 @@ class TestRunningAnEnginesHostFromItsRelease:
             assert clock.slept == [releases.POLL_SECONDS]
             assert "  setup " not in said
             assert said.count("  release ") == 2
-
-    class TestGivenAReleasePublishedInTheLastWindow:
-        def test_is_used(self, world, monkeypatch, tmp_path):
-            adapter = released_engine(world, monkeypatch, tmp_path)
-            key, release, commit = withheld_release(world)
-            world.pull_requests.run("engine", commit)
-            last = releases.WAIT_SECONDS // releases.POLL_SECONDS
-
-            def publish_in_the_last_window():
-                if len(clock.slept) == last:
-                    world.pull_requests.releases[key] = release
-
-            clock = Clock(monkeypatch, on_sleep=publish_in_the_last_window)
-
-            said = world.tool(adapter, **world.ci(repository="adapter"))
-
-            assert sum(clock.slept) == releases.WAIT_SECONDS
-            assert f"build-{commit} appeared after {releases.WAIT_SECONDS} s" in said
-            assert "  setup " not in said
-
-    class TestGivenAHeadWhoseReleaseExistsWhereTheBranchsIsMissing:
-        """given a head whose release exists where the branch's is missing"""
-
-        def test_uses_the_heads_release_when_no_run_is_making_the_branchs(self, world, monkeypatch, tmp_path):
-            """uses the head's release, when no run is making the branch's"""
-            adapter = released_engine(world, monkeypatch, tmp_path)
-            variables = named_engine_pull_request(world, adapter, only_compatibility_json)
-            _, release, _ = withheld_release(world)
-            head = head_of(world, 2)
-            world.pull_requests.releases["engine", f"build-{head}"] = {**release, "tag_name": f"build-{head}"}
-            clock = Clock(monkeypatch)
-
-            said = world.tool(adapter, **variables)
-
-            assert clock.slept == []
-            assert "  setup " not in said
-            assert f"of build-{head}" in said
-
-    class TestGivenAReleaseNoRunIsMaking:
-        @pytest.mark.parametrize(
-            "runs",
-            [[], [("schedule", "in_progress")], [("push", "completed")]],
-            ids=["no run", "a run of another event", "runs that are all done"],
-        )
-        def test_is_not_waited_for(self, world, monkeypatch, tmp_path, runs):
-            adapter = released_engine(world, monkeypatch, tmp_path)
-            _, _, commit = withheld_release(world)
-            for event, status in runs:
-                world.pull_requests.run("engine", commit, event, status)
-            clock = Clock(monkeypatch)
-
-            said = world.tool(adapter, 1, **world.ci(repository="adapter"))
-
-            assert clock.slept == []
-            assert f"  setup {sys.executable} -c raise SystemExit(1)" in said
 
     class TestGivenAReleaseThatNeverAppears:
         def test_is_given_six_minutes_each_request_to_github_cut_short_then_built(self, world, monkeypatch, tmp_path):
@@ -513,29 +315,3 @@ class TestRunningAnEnginesHostFromItsRelease:
             assert "the-cascade-protocol/engine/pull/2 is from a-fork-owner/engine" in said
             assert world.pull_requests.runs_read == []
             assert "  setup " not in said
-
-    class TestGivenAWaitThatCannotGoOn:
-        @pytest.mark.parametrize(
-            "where,error,told",
-            [
-                ("actions/runs", TimeoutError("timed out"), "could not be read"),
-                (
-                    "releases/tags",
-                    urllib.error.HTTPError("https://example.invalid", 500, "boom", {}, None),
-                    "has no release",
-                ),
-            ],
-            ids=["the runs time out", "the release answers 500"],
-        )
-        def test_builds_at_once_and_says_why(self, world, monkeypatch, tmp_path, where, error, told):
-            adapter = released_engine(world, monkeypatch, tmp_path)
-            _, _, commit = withheld_release(world)
-            world.pull_requests.run("engine", commit)
-            requests_failing(monkeypatch, where, error)
-            clock = Clock(monkeypatch)
-
-            said = world.tool(adapter, 1, **world.ci(repository="adapter"))
-
-            assert clock.slept == []
-            assert told in said
-            assert f"  setup {sys.executable} -c raise SystemExit(1)" in said

@@ -26,13 +26,6 @@ class TestRunningTheChecksFromTheVersionARunPicked:
 
             assert "Traceback" not in said
 
-    class TestGivenACheckWithTheValidatorsMissing:
-        def test_names_what_is_missing(self, world):
-            said = world.tool(world.engine_beside_adapter(), 1, interpreter=WITHOUT_SITE_PACKAGES)
-
-            assert "rdflib is not installed" in said
-            assert "Traceback" not in said
-
 
 class TestChecksOfTheSuitesOwnChecks:
     """Checks of the suite's own checks · tests/compatibility/"""

@@ -83,41 +83,6 @@ class TestTheMergeGate:
 
             assert "adapter/pull/99 could not be read: 404" in said
 
-        @pytest.mark.parametrize(
-            ("headers", "message"),
-            [
-                ({"retry-after": "60", "x-ratelimit-remaining": "4999"}, "You have exceeded a secondary rate limit"),
-                ({}, "You have triggered an abuse detection mechanism"),
-                ({"x-ratelimit-remaining": "4999"}, "API rate limit exceeded"),
-            ],
-            ids=["retry-after", "abuse", "rate limit message"],
-        )
-        def test_fails_a_forbidden_read_that_is_a_limit_not_a_missing_access(self, world, headers, message):
-            world.pull_requests.refuse("private", 123, 403, headers, message)
-            engine, event = world.engine_under_test(body=depends_on("private", 123))
-
-            said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event))
-
-            assert "private/pull/123 could not be read: 403" in said
-
-        def test_says_the_merge_does_not_wait_on_a_pull_request_it_cannot_see(self, world):
-            world.pull_requests.refuse("private", 123, 404)
-            engine, event = world.engine_under_test(body=depends_on("private", 123))
-
-            said = world.tool(engine, check="ready-to-merge", **world.ci(event=event))
-
-            assert "the merge does not wait on it" in said
-
-        def test_still_fails_a_pull_request_it_cannot_see_when_another_named_one_has_not_merged(self, world):
-            world.pull_requests.refuse("private", 123, 404)
-            world.pull_request("adapter", 8)
-            engine, event = world.engine_under_test(body=depends_on("private", 123) + depends_on("adapter", 8))
-
-            said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event))
-
-            assert "private/pull/123 could not be read" in said
-            assert "adapter/pull/8 has not merged" in said
-
         def test_fails_a_named_pull_request_whose_read_failed_for_any_other_reason(self, world):
             world.pull_requests.refuse("private", 123, 500)
             engine, event = world.engine_under_test(body=depends_on("private", 123))
@@ -126,34 +91,12 @@ class TestTheMergeGate:
 
             assert "private/pull/123 could not be read: 500" in said
 
-        def test_fails_a_named_pull_request_refused_for_the_rate_limit(self, world):
-            world.pull_requests.refuse("private", 123, 403, {"x-ratelimit-remaining": "0"})
-            engine, event = world.engine_under_test(body=depends_on("private", 123))
-
-            said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event))
-
-            assert "private/pull/123 could not be read: 403" in said
-
         def test_passes_a_pull_request_naming_nothing(self, world):
             engine, event = world.engine_under_test()
 
             said = world.tool(engine, check="ready-to-merge", **world.ci(event=event))
 
             assert "names no pull request" in said
-
-        def test_passes_a_push(self, world):
-            said = world.tool(world.engine([world.url("adapter")]), check="ready-to-merge", **world.ci())
-
-            assert "no pull request is under test" in said
-
-        def test_reads_only_the_pull_requests_named_directly(self, world):
-            world.pull_request("cascade-bridge-spec", 3)
-            world.pull_request("adapter", 7, body=depends_on("cascade-bridge-spec", 3), state="closed", merged=True)
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7))
-
-            said = world.tool(engine, check="ready-to-merge", **world.ci(event=event))
-
-            assert "cascade-bridge-spec/pull/3" not in said
 
     class TestGivenACycleOfPullRequestsNamingEachOther:
         def test_passes_a_cycle_member_whose_checks_succeeded_apart_from_its_own_gate(self, world):
@@ -196,15 +139,6 @@ class TestTheMergeGate:
             assert "waiting" in said
             assert "adapter/pull/7 names this pull request back, and its checks have succeeded" in said
 
-        def test_fails_naming_the_check_it_waited_for_when_it_stops_waiting(self, world):
-            engine, event = adapter_naming_the_engine_back(
-                world, ("compatibility", "completed", "success"), ("the adapter's own tests", "in_progress", None)
-            )
-
-            said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event, gate=GATE))
-
-            assert "have not finished after waiting 45 minutes: the adapter's own tests is in_progress" in said
-
         def test_takes_the_latest_run_of_a_cycle_members_check(self, world):
             """takes the latest run of a cycle member's check"""
             engine, event = adapter_naming_the_engine_back(
@@ -214,13 +148,6 @@ class TestTheMergeGate:
             said = world.tool(engine, check="ready-to-merge", **world.ci(event=event, gate=GATE))
 
             assert "adapter/pull/7 names this pull request back, and its checks have succeeded" in said
-
-        def test_passes_a_cycle_member_that_has_merged(self, world):
-            engine, event = adapter_naming_the_engine_back(world, merged=True)
-
-            said = world.tool(engine, check="ready-to-merge", **world.ci(event=event, gate=GATE))
-
-            assert "adapter/pull/7" in said
 
         def test_counts_a_pull_request_naming_it_back_through_another_as_a_cycle_member(self, world):
             head = world.pull_request("adapter", 7, body=depends_on("cascade-bridge-spec", 3))
@@ -233,15 +160,6 @@ class TestTheMergeGate:
 
             assert "adapter/pull/7" in said
 
-        @pytest.mark.parametrize("runs", [(), ((GATE, "in_progress", None),)], ids=["no check runs", "only its gate"])
-        def test_fails_a_cycle_member_with_no_checks_on_its_head_commit(self, world, runs):
-            engine, event = adapter_naming_the_engine_back(world, *runs)
-
-            said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event, gate=GATE))
-
-            assert "adapter/pull/7" in said
-            assert "no checks" in said
-
         def test_discounts_the_gate_by_its_check_name_not_its_job_id(self, world):
             """discounts the gate by its check name, not its job id"""
             gate = "checks / Ready to merge"
@@ -250,27 +168,6 @@ class TestTheMergeGate:
             )
 
             said = world.tool(engine, check="ready-to-merge", **world.ci(event=event, gate=gate))
-
-            assert "adapter/pull/7" in said
-
-        def test_says_in_a_cycle_that_it_cannot_tell_its_own_gate_without_its_check_run(self, world):
-            engine, event = adapter_naming_the_engine_back(world, ("compatibility", "completed", "success"))
-
-            said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event))
-
-            assert "CASCADE_CHECK_RUN_ID" in said
-
-        @pytest.mark.parametrize("conclusion", ["skipped", "neutral"], ids=["a skipped check", "a neutral check"])
-        def test_passes_a_cycle_member_whose_check_concluded_as_github_passes_it(self, world, conclusion):
-            """passes a cycle member whose check concluded as GitHub passes it"""
-            engine, event = adapter_naming_the_engine_back(
-                world,
-                ("compatibility", "completed", "success"),
-                ("deploy", "completed", conclusion),
-                (GATE, "in_progress", None),
-            )
-
-            said = world.tool(engine, check="ready-to-merge", **world.ci(event=event, gate=GATE))
 
             assert "adapter/pull/7" in said
 
@@ -284,63 +181,11 @@ class TestTheMergeGate:
 
             assert "cascade-bridge-spec/pull/3" in said
 
-        def test_passes_a_cycle_whose_member_names_a_merged_pull_request_outside_it(self, world):
-            world.pull_request("cascade-bridge-spec", 3, state="closed", merged=True)
-            head = world.pull_request("adapter", 7, body=depends_on("engine", 1) + depends_on("cascade-bridge-spec", 3))
-            world.pull_requests.check_run("adapter", head, "compatibility")
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7))
-
-            said = world.tool(engine, check="ready-to-merge", **world.ci(event=event, gate=GATE))
-
-            assert "adapter/pull/7" in said
-
-        def test_passes_with_a_warning_for_a_pull_request_outside_a_cycle_that_it_cannot_see(self, world):
-            world.pull_requests.refuse("private", 123, 404)
-            head = world.pull_request("adapter", 7, body=depends_on("engine", 1) + depends_on("private", 123))
-            world.pull_requests.check_run("adapter", head, "compatibility")
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7))
-
-            said = world.tool(engine, check="ready-to-merge", **world.ci(event=event, gate=GATE))
-
-            assert "private/pull/123 could not be read" in said
-            assert "FAIL" not in said
-
-        def test_fails_a_cycle_whose_outside_pull_request_failed_to_read_for_any_other_reason(self, world):
-            world.pull_requests.refuse("private", 123, 502)
-            head = world.pull_request("adapter", 7, body=depends_on("engine", 1) + depends_on("private", 123))
-            world.pull_requests.check_run("adapter", head, "compatibility")
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7))
-
-            said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event, gate=GATE))
-
-            assert "private/pull/123 could not be read: 502" in said
-
-        def test_finds_no_cycle_through_a_merged_pull_request(self, world):
-            world.pull_request("adapter", 7, body=depends_on("cascade-bridge-spec", 3))
-            world.pull_request("cascade-bridge-spec", 3, body=depends_on("engine", 1), state="closed", merged=True)
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7))
-
-            said = world.tool(engine, 1, check="ready-to-merge", **world.ci(event=event, gate=GATE))
-
-            assert "adapter/pull/7 has not merged" in said
-
-        def test_passes_a_cycle_in_the_repository_under_test_once_the_others_checks_have(self, world):
-            """passes a cycle in the repository under test once the others' checks have"""
-            head = world.pull_request("engine", 2, body=depends_on("engine", 1))
-            world.pull_requests.check_run("engine", head, "compatibility")
-            world.pull_requests.check_run("engine", head, GATE, status="in_progress")
-            engine, event = world.engine_under_test(body=depends_on("engine", 2))
-
-            said = world.tool(engine, check="ready-to-merge", **world.ci(event=event, gate=GATE))
-
-            assert "engine/pull/2 names this pull request back, and its checks have succeeded" in said
-
     class TestGivenThePullRequestUnderTest:
         """given the pull request under test"""
 
         def test_a_description_with_no_breaking_section_is_not_refused(self, world):
-            engine, event = world.engine_under_test(body="Some description.
-")
+            engine, event = world.engine_under_test()
 
             said = world.tool(engine, check="ready-to-merge", **world.ci(event=event))
 

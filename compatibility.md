@@ -37,10 +37,8 @@ CI on an x86_64 Linux runner, picks the engine at a commit with that release,
 merges into it pull requests that change nothing but its `compatibility.json`,
 or fast-forwards it to the head of a named pull request that has that release,
 the asset is placed in place of the host's setup, once its bytes match a digest
-the release's notes give (a `sha256-`, `sha384-` or `sha512-` integrity, or a
-SHA-256 in hex; an integrity whose length is not its algorithm's is none). A missing release is waited for, up to 6
-minutes, while a run of the engine that a push or a pull request started at that commit is unfinished. Otherwise the
-setup runs.
+the release's notes give. A missing release is waited for, up to 6 minutes, while a
+run of the engine at that commit is unfinished. Otherwise the setup runs.
 
 An adapter's file has only `mustPassWith`, naming engines and runtimes. A runtime it
 names is picked as a counterpart is, run as a vocabulary under test's runtimes are, with the adapter under test
@@ -55,15 +53,11 @@ vocabulary and each adapter it loads by repository: those are its counterparts.
 Its `compatibility.json` names its hosts, as an engine's does, and no
 `mustPassWith`. On each host the run appends `--report <file>` to the host's
 command, then `--folder <repository>=<folder>` for each repository
-`cascade-runtime.json` names, keyed as that file writes it. The command is also
-given `CASCADE_PULL_REQUESTS`, the path of a JSON file (`{}` in a local run)
-holding every pull request the run read, as it read them with its token: keyed
-`owner/repository/pull/N`, each with its `body`, `state`, `merged`, and `base`
-and `head` (`ref`, `sha` and `repo.full_name`), or `null` where it could not read
-one. The command holds no token (the run empties `GITHUB_TOKEN` and `GH_TOKEN`
-for everything it starts), so this file is how it reads the pull requests that
-pick what it reads from no checkout, the Bridge's build. The command runs the
-vocabulary's conformance kit there and writes an EARL report, which is judged by
+`cascade-runtime.json` names, keyed as that file writes it. The command holds no
+token, so `CASCADE_PULL_REQUESTS` gives it the path of a JSON file (`{}` in a
+local run) holding every pull request the run read, keyed `owner/repository/pull/N`,
+or `null` where one could not be read. The command runs the
+vocabulary's conformance kit and writes an EARL report, which is judged by
 [`engine/faults-of-a-report.rq`](engine/faults-of-a-report.rq) on its outcomes
 alone: no manifest says which entries it must hold. **A host on which it does not
 hold blocks the merge.**
@@ -82,20 +76,14 @@ A runtime reads the Bridge as a package the Bridge publishes as the release
 `build-<commit>`, for every commit of its default branch and every head of a pull
 request from the Bridge's repository itself; the run builds nothing of it, and
 the runtime says which build it read and how it picked it. A `cascade-bridge-rs`
-checkout beside the runtime, or handed in with `--folder`, has its own build used when it was made from the
-checkout as it is, else the release of the commit the checkout is at; a checkout
-with uncommitted files and no build of them stops the run. Otherwise one rule
-applies, with no fall-through to the next once it has picked: the head of an open
-Bridge pull request reached by `Depends-On:` lines (below), read at that head
-alone, unmerged, where a counterpart's is merged into its target; else the head of
-the Bridge's branch named like the branch the run is on, unless that is its
-default branch; else the newest of the last 100 commits of its default branch
-with a build, which is also the pick of a local run with no checkout. A picked
-commit with no build stops the run, saying how it was picked. A runtime refuses
-two Bridge pull requests named, one from a fork (only the Bridge's own get a
-build) and one closed without merging; it stops on a `Depends-On:` line naming no
-pull request and on a named Bridge pull request it cannot read, and passes over
-one elsewhere it cannot read, as the run does.
+checkout beside the runtime, or handed in with `--folder`, has its own build used
+when it was made from the checkout as it is, else the release of the commit the
+checkout is at. Otherwise one rule applies, with no fall-through to the next once
+it has picked: the head of an open Bridge pull request reached by `Depends-On:`
+lines, read at that head alone, unmerged; else the head of the Bridge's branch
+named like the branch the run is on, unless that is its default branch; else the
+newest of the last 100 commits of its default branch with a build. A picked
+commit with no build stops the run, saying how it was picked.
 
 ## Which version of each repository a run uses
 
@@ -117,13 +105,9 @@ repository did not push, so it is never followed, merged in or installed. To
 test a fork's change, a maintainer pushes its branch to the repository and names
 that pull request.
 
-A run with no pull request event, started by hand on a branch other than the
-default one, has a pull request under test too: the first open pull request
-whose head is that branch of the repository it runs in (a fork's has no branch
-there), which the run's log names. The repository under test is then that
-branch's checkout, with the pull requests it names merged in as for any other
-run. With none open, or on the default branch or a tag, the run has none and
-picks as a push does.
+A run started by hand on a branch other than the default one has the first open
+pull request whose head is that branch as its pull request under test; with none
+open, or on the default branch or a tag, it picks as a push does.
 
 The vocabulary repository an adapter's `bridge:cascadeVocabularyRepository`
 names, and each repository a runtime's `cascade-runtime.json` names, is picked
@@ -143,21 +127,17 @@ cleanly into what is merged before it, fails the check; for a closed one, the
 check names the pull request whose line to cut.
 
 A local run uses every sibling checkout as it is on disk, uncommitted edits
-included, the vocabulary repository among them, in the folder named as that
-repository, and no option changes that.
+included.
 
-Every repository a run reads must be public. Every read of GitHub's API is made
-with the job's token, which `.github/actions/start` passes unless the caller
-gives it another, so a run is held to that token's allowance and not to the one
-GitHub gives an address without credentials.
+Every repository a run reads must be public, and every read of GitHub's API is
+made with the job's token.
 
 A pull request merges only once every pull request it names directly has merged,
 or names it back, directly or through others, and has passed every check but its
-own merge gate, counting only the latest run of each check. A cycle merges only
-once every pull request it names outside itself has merged. While a member's
-checks are still running and none has failed, the gate waits for them, for a
-time well over a run, so the members' gates pass without a rerun once every
-member's checks have. Pull requests naming each other are how a breaking change
+own merge gate. A cycle merges only once every pull request it names outside
+itself has merged. While a member's checks are still running and none has failed,
+the gate waits for them. A description with no `## Breaking` section means none
+and is never refused. Pull requests naming each other are how a breaking change
 across an engine and an adapter lands, as Zuul's
 [circular dependencies](https://zuul-ci.org/docs/zuul/latest/config/queue.html)
 allow.
@@ -168,23 +148,18 @@ A repository with no `compatibility.json` picks what it reads of another in one
 step, `.github/actions/pick`. Files are picked as a counterpart is. A package is
 the build of the producer's open pull request a `Depends-On:` line names, as
 that pull request's run at its head made it, else the newest build of the
-producer's default branch, as a runtime picks the Bridge's: a merged one named adds nothing, and one
-closed without merging, one from a fork, or two of one producer, stops the step. The consumer's own pull requests
-name nothing for it, as the step merges nothing into the consumer's checkout. The producer's
-pull request runs the contract check its consumer names, with the consumer's
-files picked by this step, and a consumer's release records each build it
-installed.
+producer's default branch, as a runtime picks the Bridge's. The consumer's own
+pull requests name nothing for it, as the step merges nothing into the consumer's
+checkout. The producer's pull request runs the contract check its consumer names,
+with the consumer's files picked by this step, and a consumer's release records
+each build it installed.
 
 A build of a commit of a default branch is the release `build-<commit>`, or an
-asset of the release `package-builds` whose name carries `-commit-<commit>`: the
-newest of the last 100 first-parent commits with a build holding the file, the
-step saying how many commits behind the branch's head it is and why. Its bytes
-are checked against GitHub's digest of the asset, and against an integrity the
-release's notes give, which it is refused for matching none of; with neither the
-step warns. A pull request's build is the `package` artifact of the newest run
-of a pull request from a branch of the producer at its head, checked against
-GitHub's digest of the artifact, and waited for up to 20 minutes while a run of
-the workflow that packs is unfinished at that head.
+asset of the release `package-builds` whose name carries `-commit-<commit>`. A
+pull request's build is the `package` artifact of the newest run of a pull request
+from a branch of the producer at its head, waited for up to 20 minutes while a run
+of the workflow that packs is unfinished. Each is checked against GitHub's digest
+and the integrity the release's notes give.
 
 ```yaml
 - id: vocabulary
@@ -222,11 +197,7 @@ GitHub Actions cannot reproduce these, so a person or an agent does it by hand:
   [the workflow an adapter and an engine both run](#the-workflow-an-adapter-and-an-engine-both-run)
   does (`ready-to-merge`): each gate discounts that check on the others.
 - **A Bridge pull request is built by the Bridge, not by the run, and read at
-  its head alone.** The run lists one named on a `Depends-On:` line as not used,
-  because it checks the Bridge out nowhere; the runtime reads the `build-<head>`
-  pre-release the Bridge published for that pull request's head, unmerged with
-  the branch it targets. A picked commit with no build stops the run, saying how
-  it was picked.
+  its head alone**, and is listed as not used.
 - **A runtime does not wait for a Bridge publish in progress**, as the run waits
   for an engine's release. Rerun the runtime's pull request once the Bridge's
   publish run has made `build-<head>`. The Bridge prunes a pull request's older
@@ -292,13 +263,6 @@ adapter pull request naming it on a `Depends-On:` line. A caller depends on no
 more than the entry point's path, its arguments, the results directory and the
 `table.md` it writes there: those names reach a caller only once they have
 merged, and everything else the run does comes from the version it picked.
-A run that installs a runtime restores npm's download cache from the calling
-repository's caches, under a key of the lockfile as the run checked it out, the
-operating system, the architecture and the Node version, and saves it when the
-install finished. A run with no exact key restores the newest cache of the same
-operating system, architecture and Node version. A pull request saves only for
-its own re-runs; the caller's default branch saves on whichever of its push or
-nightly runs calls this action.
 A job that needs only the counterparts a `Depends-On:` line picks passes
 `checkout-only: 'true'`. Either way the action merges the pull requests named in
 the repository under test into its checkout, so a step that reads the checkout,
@@ -308,18 +272,11 @@ assumes. A run that has an engine run an adapter's test manifest, in either
 direction and locally too, also writes `report.ctrf.json` and `report.md` into
 the results directory: each case of the manifest on each engine host, as CTRF
 for a tool and as Markdown for a person. No case is timed, so each case's
-`duration` is 0, which CTRF 0.2.0 requires, and `results.extra.caseDurations`
-is `"unmeasured"` to say so. `results.summary.start` and `stop` are the real
-times, in milliseconds, at which the run began and ended running the engines'
-hosts, setup included, and `results.summary.duration` is the milliseconds
-between them. A caller may rely on all three, and on the
-action's outputs `cases`, the path of `report.ctrf.json` (empty when the run
-wrote none), and `report-artifact`, the name `report-` and the directory under
-test, of the artifact the action uploads them in beside the EARL reports. A
-runtime's or a vocabulary's run, and a run that stops before the engines, writes
-neither, and removes any an earlier run left. In CI the `report.md` is appended
-to the run's summary page after the table, and `table.md` gains one line that
-says where.
+`duration` is 0, which CTRF 0.2.0 requires; `results.summary.start`, `stop` and
+`duration` are the real times of the run of the engines' hosts. A caller may rely
+on those, and on the action's outputs `cases`, the path of `report.ctrf.json`
+(empty when the run wrote none), and `report-artifact`, the name of the artifact
+the action uploads them in. A runtime's or a vocabulary's run writes neither.
 
 ## The workflow an adapter and an engine both run
 
@@ -391,9 +348,6 @@ reads: then `rerun-when-edited` re-runs the latest run of each workflow it names
 on the pull request's head, in full, cancelling it first where it is still
 running. Any other edit re-runs nothing. `pull-requests: write` is what the
 action posts the table with, in a step of its own: the checks are the version
-the run picked — a named pull request's own code, where one is named — and are
-given the token to read GitHub's API with, and post nothing. `actions: write` is
-what `rerun-when-edited` re-runs with, in a job of its own that checks nothing
-out and runs nothing the run picked. The merge gate cancels its own run in
-flight, which read the description at its start. On a pull request from a fork
-the token is read-only whatever the workflow asks for, and the run says so rather than failing.
+the run picked and post nothing. `actions: write` is what `rerun-when-edited`
+re-runs with, in a job of its own that runs nothing the run picked. On a pull
+request from a fork the token is read-only, and the run says so rather than failing.

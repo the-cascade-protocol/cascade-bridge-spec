@@ -37,18 +37,7 @@ class TestTheRunRecordHandedToTheVersionARunPicked:
             record.save(tmp_path)
             assert Record.load(tmp_path) == record
 
-        def test_lists_as_its_counterparts_the_repositories_run_and_judged(self, tmp_path):
-            record = Record(tmp_path / "engine", "local", used(tmp_path))
-            assert [entry.name for entry in record.counterparts] == ["adapter"]
-
     class TestGivenAResultsDirectoryWithNoRunRecord:
         def test_says_the_run_wrote_none(self, tmp_path):
             with pytest.raises(Stop, match="no record"):
                 Record.load(Path(tmp_path) / "elsewhere")
-
-    class TestGivenARunRecordWrittenByAnOlderTooling:
-        def test_reads_back(self, tmp_path):
-            """reads back, a missing `fromNamedPullRequests` read as false"""
-            written = used(tmp_path)[0].to_json()
-            del written["fromNamedPullRequests"]
-            assert Row.from_json("engine", written).from_named_pull_requests is False

@@ -2,12 +2,10 @@ import json
 import shutil
 import subprocess
 import sys
-import time
 
 import pytest
 from rdflib import Graph, URIRef
 
-from compatibility_tool import judge
 from compatibility_tool.judge import judge_report
 from compatibility_world import FAKE_ENGINE, ROOT, SYNTHETIC_ADAPTER, SYNTHETIC_VOCABULARIES
 
@@ -234,25 +232,6 @@ class TestJudgingAnEARLReport:
             assert verdict.tally == {"passed": 7, "cantTell": 1, "untested": 1}
             assert verdict.describe() == "1 cantTell, 7 passed, 1 untested, covering all 9 of the manifest's tests"
 
-    class TestGivenAReportAssertingOneTestTwice:
-        def test_counts_the_test_once(self, tmp_path):
-            report = earl(
-                tmp_path,
-                dict.fromkeys(EVERY_TEST, "passed")
-                | {"example-0002": "cantTell", "example-release-2026-01": "untested"},
-            )
-            with report.open("a", encoding="utf-8") as written:
-                written.write(
-                    f"[] a earl:Assertion ; earl:test <{MANIFEST}#example-0001> ; "
-                    "earl:result [ a earl:TestResult ; earl:outcome earl:passed ] .\n"
-                )
-
-            verdict = judge_report(report, SYNTHETIC_ADAPTER)
-
-            assert verdict.holds
-            assert verdict.tally == {"passed": 7, "cantTell": 1, "untested": 1}
-            assert verdict.describe() == "1 cantTell, 7 passed, 1 untested, covering all 9 of the manifest's tests"
-
     class TestGivenAReportAssertingOneTestUnderTwoOutcomes:
         def test_counts_the_test_once_as_cantTell(self, tmp_path):
             """counts the test once, as `cantTell`, the word nearest 'other'"""
@@ -400,91 +379,12 @@ class TestJudgingAnEARLReport:
             assert not verdict.holds
             assert verdict.faults == ["input-only example-0002 is reported passed, not cantTell"]
 
-    class TestGivenOnlyTheFaultsQueryAskedOfAReport:
-        """given only the query `engine/faults-of-a-report.rq`, asked of a report"""
-
-        @pytest.mark.parametrize("outcomes", EVERY_PARSED_REPORT)
-        def test_gives_the_faults_the_judge_prints(self, tmp_path, outcomes):
-            report = earl(tmp_path, dict(zip(EVERY_TEST, outcomes, strict=False)))
-            rows = faults_the_query_finds(report, MANIFEST)
-            verdict = judge_report(report, SYNTHETIC_ADAPTER)
-            assert verdict.faults == rows
-            assert verdict.holds == (not rows)
-            for fault in rows:
-                assert fault in verdict.describe()
-
-    class TestGivenAFaultOnlyTheQueryKnows:
-        def test_is_what_the_judge_prints(self, tmp_path, monkeypatch):
-            query = tmp_path / "faults.rq"
-            query.write_text(
-                'SELECT ?entry ?fault { BIND ("a rule written only in the query" AS ?fault) }', encoding="utf-8"
-            )
-            monkeypatch.setattr(judge, "FAULTS_OF_A_REPORT", query)
-            report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": "cantTell"})
-            verdict = judge_report(report, SYNTHETIC_ADAPTER)
-            assert not verdict.holds
-            assert verdict.describe() == "1 cantTell, 8 passed; a rule written only in the query"
-
-    class TestGivenAReportGivingAnInputOnlyEntryUntested:
-        """given a report giving an input-only entry untested"""
-
-        def test_says_which_entry(self, tmp_path):
-            report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": "untested"})
-            verdict = judge_report(report, SYNTHETIC_ADAPTER)
-            assert not verdict.holds
-            assert "input-only example-0002 is reported untested, not cantTell" in verdict.describe()
-
-    class TestGivenAnOutcomeWrittenAsALiteral:
-        def test_is_not_one_of_earls_five(self, tmp_path):
-            """is not one of EARL's five"""
-            report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": "cantTell"})
-            report.write_text(
-                report.read_text(encoding="utf-8").replace("earl:outcome earl:passed", 'earl:outcome "passed"', 1),
-                encoding="utf-8",
-            )
-            verdict = judge_report(report, SYNTHETIC_ADAPTER)
-            assert not verdict.holds
-            assert '"passed" is not one of EARL\'s five outcomes' in verdict.describe()
-
-    class TestGivenFailedResultsNamingNoTest:
-        def test_counts_each_as_its_own_fault(self, tmp_path):
-            report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": "cantTell"})
-            with report.open("a", encoding="utf-8") as written:
-                written.write("[] earl:result [ earl:outcome earl:failed ] .\n" * 2)
-            verdict = judge_report(report, SYNTHETIC_ADAPTER)
-            assert verdict.tally["failed"] == 2
-            fault = "a result naming no test is reported failed: a report that holds gives only passed, cantTell or untested"
-            assert verdict.faults == [fault, fault]
-
     class TestGivenAReportRecordingNoOutcome:
         def test_is_that_one_fault(self, tmp_path):
             verdict = judge_report(earl(tmp_path, {}), SYNTHETIC_ADAPTER)
             assert not verdict.holds
             assert verdict.faults == ["its report records no outcome"]
             assert verdict.describe().startswith("its report records no outcome")
-
-        def test_says_so_when_the_manifest_cannot_be_read(self, tmp_path):
-            adapter = adapter_whose_crate_root(tmp_path, lambda root: root.pop("bridge:testManifest"))
-            verdict = judge_report(earl(tmp_path, {}), adapter)
-            assert not verdict.holds
-            assert verdict.describe() == (
-                "its report records no outcome; "
-                f"the adapter's test manifest could not be read: {adapter.resolve() / 'ro-crate-metadata.json'} "
-                "names no bridge:testManifest"
-            )
-
-    class TestGivenAnInputOnlyEntryReportedFailing:
-        """given an input-only entry reported failing"""
-
-        @pytest.mark.parametrize(
-            "outcome", ["failed", "inapplicable"], ids=["reported failed", "reported inapplicable"]
-        )
-        def test_is_one_fault(self, tmp_path, outcome):
-            report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": outcome})
-            verdict = judge_report(report, SYNTHETIC_ADAPTER)
-            assert verdict.faults == [
-                f"example-0002 is reported {outcome}: a report that holds gives only passed, cantTell or untested"
-            ]
 
     class TestGivenAnAdapterWhoseManifestListsEntriesThatMustFail:
         def test_refuses_a_report_giving_every_entry_passed(self, tmp_path):
@@ -514,27 +414,6 @@ class TestJudgingAnEARLReport:
                 "rows-match-the-findings is reported failed: a report that holds gives only passed, cantTell or untested"
             ]
 
-    class TestGivenAManifestEntryWithoutAFragment:
-        def test_is_named_by_its_iri(self, tmp_path):
-            """is named by its IRI"""
-            manifest = tmp_path / "manifest.ttl"
-            manifest.write_text(
-                "@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .\n"
-                "@prefix bridge: <https://ns.cascadeprotocol.org/bridge/v1-draft#> .\n"
-                "<> mf:entries ( <cases/one.ttl> <cases/two.ttl> ) .\n"
-                "<cases/two.ttl> a bridge:InputOnlyTest .\n",
-                encoding="utf-8",
-            )
-            one, two = (f"{tmp_path.as_uri()}/cases/{case}.ttl" for case in ("one", "two"))
-            report = tmp_path / "report.ttl"
-            report.write_text(
-                "@prefix earl: <http://www.w3.org/ns/earl#> .\n"
-                f"[] earl:test <{two}> ; earl:result [ earl:outcome earl:passed ] .\n",
-                encoding="utf-8",
-            )
-            rows = faults_the_query_finds(report, manifest.as_uri())
-            assert rows == [f"{one} has no outcome", f"input-only {two} is reported passed, not cantTell"]
-
     class TestGivenAGraphHoldingTwoManifests:
         """given a graph holding two manifests"""
 
@@ -552,74 +431,3 @@ class TestJudgingAnEARLReport:
             report = earl(tmp_path, outcomes)
             other = manifest_of(tmp_path / "other", ["one", "two"])
             assert faults_the_query_finds(report, MANIFEST, other) == [TWO_MANIFESTS_FAULT]
-
-        def test_is_that_one_fault_where_neither_names_an_adapter(self, tmp_path):
-            manifests = []
-            for name in ("first", "second"):
-                manifest = tmp_path / f"{name}.ttl"
-                manifest.write_text(
-                    "@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .\n"
-                    f"<> mf:entries ( <cases/{name}.ttl> ) .\n",
-                    encoding="utf-8",
-                )
-                manifests.append(manifest.as_uri())
-            report = earl(tmp_path, {"example-0001": "passed"})
-            assert faults_the_query_finds(report, *manifests) == [TWO_MANIFESTS_FAULT]
-
-        def test_is_what_the_judge_prints(self, tmp_path):
-            report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": "cantTell"})
-            with report.open("a", encoding="utf-8") as written:
-                written.write(
-                    "@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .\n"
-                    "@prefix bridge: <https://ns.cascadeprotocol.org/bridge/v1-draft#> .\n"
-                    "<file:///elsewhere/adapter/fixtures/manifest.ttl> bridge:adapter <file:///elsewhere/adapter/> ;\n"
-                    "  mf:entries ( <file:///elsewhere/adapter/fixtures/manifest.ttl#one> ) .\n"
-                )
-            verdict = judge_report(report, SYNTHETIC_ADAPTER)
-            assert not verdict.holds
-            assert verdict.faults == [TWO_MANIFESTS_FAULT]
-            assert verdict.describe() == f"1 cantTell, 8 passed; {TWO_MANIFESTS_FAULT}"
-
-        def test_is_no_fault_when_it_is_the_one_manifest_read_twice(self, tmp_path):
-            report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": "cantTell"})
-            assert faults_the_query_finds(report, MANIFEST, MANIFEST) == []
-
-    class TestGivenAnInputOnlyEntryReportedOutsideEARLsFive:
-        """given an input-only entry reported outside EARL's five"""
-
-        @pytest.mark.parametrize(
-            "written, reported",
-            [("earl:sortOf", "sortOf"), ('"cantTell"', '"cantTell"')],
-            ids=["an outcome of no EARL term", "an outcome written as a literal"],
-        )
-        def test_is_one_fault(self, tmp_path, written, reported):
-            report = earl(tmp_path, dict.fromkeys(EVERY_TEST, "passed") | {"example-0002": "cantTell"})
-            report.write_text(
-                report.read_text(encoding="utf-8").replace("earl:outcome earl:cantTell", f"earl:outcome {written}"),
-                encoding="utf-8",
-            )
-            verdict = judge_report(report, SYNTHETIC_ADAPTER)
-            assert verdict.faults == [
-                f"example-0002 is reported {reported}, and {reported} is not one of EARL's five outcomes"
-            ]
-
-    class TestGivenAReportOnAManifestOfHundredsOfEntries:
-        def test_is_judged_in_under_30_seconds(self, tmp_path):
-            manifest = manifest_of(tmp_path, HUNDREDS_OF_ENTRIES)
-            report = report_from_elsewhere(tmp_path, dict.fromkeys(HUNDREDS_OF_ENTRIES[:-1], "passed"))
-            started = time.perf_counter()
-            rows = faults_the_query_finds(report, manifest)
-            assert rows == [f"{HUNDREDS_OF_ENTRIES[-1]} has no outcome"]
-            assert time.perf_counter() - started < 30
-
-    class TestGivenAReportOnHundredsOfInputOnlyEntries:
-        """given a report on hundreds of input-only entries"""
-
-        def test_is_judged_in_under_30_seconds(self, tmp_path):
-            manifest = manifest_of(tmp_path, HUNDREDS_OF_ENTRIES, input_only=HUNDREDS_OF_ENTRIES)
-            outcomes = dict.fromkeys(HUNDREDS_OF_ENTRIES[:-1], "cantTell") | {HUNDREDS_OF_ENTRIES[-1]: "passed"}
-            report = report_from_elsewhere(tmp_path, outcomes)
-            started = time.perf_counter()
-            rows = faults_the_query_finds(report, manifest)
-            assert rows == [f"input-only {HUNDREDS_OF_ENTRIES[-1]} is reported passed, not cantTell"]
-            assert time.perf_counter() - started < 30

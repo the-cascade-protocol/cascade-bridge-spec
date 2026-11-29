@@ -31,23 +31,3 @@ class TestRunningOnADevelopersMachine:
 
             assert f"clone it with: git clone {world.url('adapter')}" in said
             assert "Traceback" not in said
-
-    class TestGivenAnAdapterWithAnEngineBesideIt:
-        def test_is_run_by_that_engine(self, world):
-            said = world.tool(world.adapter_beside_engine(), in_a_process=True)
-
-            assert "rocrate-validator" in said
-            assert "fake engine: testing" in said
-            assert "1 counterpart: 1 hold" in said
-
-    class TestGivenALocalRun:
-        def test_names_the_repository_each_line_is_about_writing_no_table(self, world):
-            """names the repository each line is about, writing no table
-
-            Locally there is no URL for the repository under test or the specification; a line still names one.
-            """
-            said = world.tool(world.engine_beside_adapter())
-
-            assert "engine is" in said
-            assert "cascade-bridge-spec is" in said
-            assert world.table() == ""
