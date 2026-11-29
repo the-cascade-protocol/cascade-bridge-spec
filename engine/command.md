@@ -48,8 +48,8 @@ is where they go, never to standard output; without it, they are not asked for.
 Where the library returns none, a run given `--findings` produces nothing.
 
 An engine may offer `--finding-rows <file>`, the compatibility tooling never passing it: it asks for what `--findings` asks for, and
-writes the findings as the file a test names by `bridge:expectedFindingRows`, one line each, sorted, with the count column
-only where a finding carries a count ([`../adapter/fixtures/README.md`](../adapter/fixtures/README.md#notes-and-the-file-that-lists-them)).
+writes the findings as the file a test names by `bridge:expectedFindingRows`, one line each, sorted
+([`../adapter/fixtures/README.md`](../adapter/fixtures/README.md#notes-and-the-file-that-lists-them)).
 It refuses a finding a row cannot say instead of writing the file, and may be given with `--findings`.
 
 **The exit code is the whole of what a caller learns**, because `convert` writes

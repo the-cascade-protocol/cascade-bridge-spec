@@ -14,9 +14,6 @@
  "a-row-of-five-cells-under-four.tsv": {
   "refused_at_line": 2
  },
- "a-row-of-four-cells-under-five.tsv": {
-  "refused_at_line": 2
- },
  "a-row-of-two-cells.tsv": {
   "refused_at_line": 2
  },
@@ -46,100 +43,16 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "a\rb",
     "value": null
    }
   ]
- },
- "count-absent.tsv": {
-  "reads_as": [
-   {
-    "at": null,
-    "body": "urn:x:b",
-    "count": null,
-    "record": "/a",
-    "value": null
-   }
-  ]
- },
- "count-in-words.tsv": {
-  "refused_at_line": 2
- },
- "count-negative.tsv": {
-  "refused_at_line": 2
- },
- "count-of-2-to-the-64.tsv": {
-  "refused_at_line": 2
- },
- "count-of-arabic-indic-digits.tsv": {
-  "refused_at_line": 2
- },
- "count-of-one.tsv": {
-  "reads_as": [
-   {
-    "at": null,
-    "body": "urn:x:b",
-    "count": null,
-    "record": "/a",
-    "value": null
-   }
-  ]
- },
- "count-of-seven-written-007.tsv": {
-  "reads_as": [
-   {
-    "at": null,
-    "body": "urn:x:b",
-    "count": 7,
-    "record": "/a",
-    "value": null
-   }
-  ]
- },
- "count-of-the-largest-64-bit-integer.tsv": {
-  "reads_as": [
-   {
-    "at": null,
-    "body": "urn:x:b",
-    "count": 18446744073709551615,
-    "record": "/a",
-    "value": null
-   }
-  ]
- },
- "count-of-two.tsv": {
-  "reads_as": [
-   {
-    "at": null,
-    "body": "urn:x:b",
-    "count": 2,
-    "record": "/a",
-    "value": null
-   }
-  ]
- },
- "count-of-zero.tsv": {
-  "refused_at_line": 2
- },
- "count-quoted.tsv": {
-  "refused_at_line": 2
- },
- "count-with-a-fraction.tsv": {
-  "refused_at_line": 2
- },
- "count-with-a-plus.tsv": {
-  "refused_at_line": 2
- },
- "count-with-a-space.tsv": {
-  "refused_at_line": 2
  },
  "crlf-line-ends-no-final-newline.tsv": {
   "reads_as": [
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": null
    }
@@ -150,7 +63,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": null
    }
@@ -161,7 +73,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "",
     "value": null
    }
@@ -175,7 +86,6 @@
    {
     "at": "",
     "body": "urn:x:b",
-    "count": null,
     "record": "",
     "value": {
      "plain": ""
@@ -194,7 +104,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "😀",
     "value": null
    }
@@ -208,7 +117,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "a\"b\\c",
     "value": null
    }
@@ -228,7 +136,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "A",
     "value": null
    }
@@ -248,7 +155,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "a\tb\nc\rd",
     "value": null
    }
@@ -266,15 +172,11 @@
  "header-only-with-final-newline.tsv": {
   "reads_as": []
  },
- "header-with-count-only.tsv": {
-  "reads_as": []
- },
  "non-ascii-text.tsv": {
   "reads_as": [
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "é 中",
     "value": null
    }
@@ -285,7 +187,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": null
    }
@@ -296,7 +197,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": null
    }
@@ -334,7 +234,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "iri": "http://example.org/v"
@@ -353,7 +252,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "iri": "urn:x:v"
@@ -372,7 +270,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "language": [
@@ -391,7 +288,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "language": [
@@ -410,7 +306,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "language": [
@@ -426,7 +321,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "language": [
@@ -448,7 +342,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "language": [
@@ -464,7 +357,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "plain": "x"
@@ -480,7 +372,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "plain": "x"
@@ -493,7 +384,6 @@
    {
     "at": null,
     "body": "urn:x:b",
-    "count": null,
     "record": "/a",
     "value": {
      "typed": [

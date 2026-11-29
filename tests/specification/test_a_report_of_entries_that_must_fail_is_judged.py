@@ -27,7 +27,6 @@ MUST_FAIL_BY_THE_FINDINGS = [
     "rows-lack-the-row-of-a-finding",
     "rows-list-a-finding-twice",
     "rows-name-one-record-twice",
-    "rows-say-a-count-the-finding-lacks",
     "rows-say-a-datatype-the-value-lacks",
     "rows-say-another-value",
 ]

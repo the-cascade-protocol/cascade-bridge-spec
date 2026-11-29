@@ -12,7 +12,6 @@
     <#rows-hold-a-row-the-finding-lacks>
     <#rows-list-a-finding-twice>
     <#rows-say-another-value>
-    <#rows-say-a-count-the-finding-lacks>
     <#rows-say-a-datatype-the-value-lacks>
     <#a-typed-value-the-rows-write-as-it-is>
     <#a-typed-value-the-rows-write-as-a-string>
@@ -30,7 +29,6 @@
     <#rows-name-the-record-of-each-finding>
     <#rows-name-one-record-twice>
     <#rows-lack-the-message-of-a-finding>
-    <#rows-count-one-where-the-finding-has-none>
   ) .
 
 <#rows-match-the-findings> a bridge:IsomorphicConversionTest ;
@@ -101,18 +99,6 @@
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-say-another-value.tsv>
-  ] .
-
-<#rows-say-a-count-the-finding-lacks> a bridge:IsomorphicConversionTest ;
-  mf:name "rows-say-a-count-the-finding-lacks" ;
-  rdfs:comment "A row that counts 2 where the finding carries no count." ;
-  bridge:expectedFailedCheck bridge:findingsAreWhatTheTestNames ;
-  mf:action [
-    bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record>
-  ] ;
-  mf:result [
-    bridge:expectedFindingRows <findings/rows-say-a-count-the-finding-lacks.tsv>
   ] .
 
 <#rows-say-a-datatype-the-value-lacks> a bridge:IsomorphicConversionTest ;
@@ -304,15 +290,4 @@
   ] ;
   mf:result [
     bridge:expectedFindingRows <findings/rows-lack-the-message-of-a-finding.tsv>
-  ] .
-
-<#rows-count-one-where-the-finding-has-none> a bridge:IsomorphicConversionTest ;
-  mf:name "rows-count-one-where-the-finding-has-none" ;
-  rdfs:comment "A row that counts 1 where the finding carries no count: a count of 1 is none." ;
-  mf:action [
-    bridge:input <in/label-not-written-and-reported.json> ;
-    bridge:envelope <../ro-crate-metadata.json#envelope-record>
-  ] ;
-  mf:result [
-    bridge:expectedFindingRows <findings/rows-count-one-where-the-finding-has-none.tsv>
   ] .
