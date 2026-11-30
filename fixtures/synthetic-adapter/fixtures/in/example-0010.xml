@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExampleRecordSet>
+  <ExampleRecord Accession="EX000011" Version="1">
+    <Label>a record whose label the mapping reads from its record table</Label>
+  </ExampleRecord>
+</ExampleRecordSet>

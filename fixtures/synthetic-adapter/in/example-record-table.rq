@@ -1,0 +1,12 @@
+PREFIX fx:     <http://sparql.xyz/facade-x/ns/>
+PREFIX xyz:    <http://sparql.xyz/facade-x/data/>
+PREFIX ex:     <https://example.org/synthetic-adapter/v1#>
+
+CONSTRUCT {
+  ?exampleRecord ex:labelElement ?element .
+}
+WHERE {
+  ?exampleRecord a fx:root, xyz:ExampleRecord ;
+    ?slot ?element .
+  ?element a xyz:Label .
+}
