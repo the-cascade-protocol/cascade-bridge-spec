@@ -1,23 +1,10 @@
 from functools import cache
-from pathlib import Path
 
-from pyshacl import validate as shacl_validate
-from rdflib import BNode, Graph
-from rdflib.namespace import SH
 from rdflib.plugins.sparql import processor
 from rdflib.plugins.sparql.algebra import translateQuery
 from rdflib.plugins.sparql.parser import parseQuery
 
 from _crate import from_context
-from _terms import BRIDGE
-
-SHAPES = Path(__file__).resolve().parents[2] / "shapes" / "bridge.shapes.ttl"
-
-
-@cache
-def shapes_of(path):
-    """A shapes file, parsed once a process and shared by every check that validates against it."""
-    return Graph().parse(path, format="turtle")
 
 
 @cache
@@ -35,31 +22,6 @@ def parse_each_sparql_text_once(query):
 
 
 processor.SPARQLProcessor.query = parse_each_sparql_text_once(processor.SPARQLProcessor.query)
-
-
-def named(node, graph, within=frozenset()):
-    """How a reader finds the node in the file: its IRI, or what a blank node states."""
-    if not isinstance(node, BNode):
-        return str(node)
-    paths = list(graph.objects(node, BRIDGE.sourcePath))
-    if len(paths) == 1:
-        return str(paths[0])
-    within = within | {node}
-    stated = sorted(
-        f"{predicate.n3(graph.namespace_manager)} "
-        + (named(value, graph, within) if isinstance(value, BNode) else value.n3(graph.namespace_manager))
-        for predicate, value in graph.predicate_objects(node)
-        if value not in within
-    )
-    return f"[ {' ; '.join(stated)} ]"
-
-
-def unmet(graph, shapes):
-    """Each shape the graph does not meet, after the node that broke it."""
-    _, report, _ = shacl_validate(graph, shacl_graph=shapes, advanced=True, inplace=False)
-    for found in report.objects(None, SH.result):
-        message = str(report.value(found, SH.resultMessage) or "").strip()
-        yield f"{named(report.value(found, SH.focusNode), graph)}: {message}"
 
 
 def report_findings(check, context, find):

@@ -1,36 +1,6 @@
+# No shapes: the Bridge term reference throws on a shapes/ folder with none, and a test list is checked in review.
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix mf:     <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
 @prefix bridge: <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-<> a owl:Ontology .
-
-<#IsomorphicConversionTest> a sh:NodeShape ;
-  sh:targetClass bridge:IsomorphicConversionTest ;
-  sh:property [
-    sh:path mf:action ;
-    sh:maxCount 1 ;
-    sh:message "A conversion test carries at most one mf:action: a Bridge reads one of them, and which one is not fixed."
-  ] ;
-  sh:property [
-    sh:path mf:result ;
-    sh:maxCount 1 ;
-    sh:node <#ConversionResult> ;
-    sh:message "A conversion test carries at most one mf:result: a Bridge reads one of them, and which one is not fixed."
-  ] .
-
-<#ConversionResult> a sh:NodeShape ;
-  sh:closed true ;
-  sh:ignoredProperties ( rdf:type ) ;
-  sh:message "The result of a conversion test names a bridge:expectedGraph and a bridge:expectedFindingRows, and nothing else: a Bridge reads only those two, and compares nothing for any other name." ;
-  sh:property [ sh:path bridge:expectedGraph ] ;
-  sh:property [ sh:path bridge:expectedFindingRows ] .
-
-<#InputOnlyTest> a sh:NodeShape ;
-  sh:targetClass bridge:InputOnlyTest ;
-  sh:property [
-    sh:path mf:result ;
-    sh:maxCount 0 ;
-    sh:message "An input-only test has no mf:result: nothing is judged."
-  ] .

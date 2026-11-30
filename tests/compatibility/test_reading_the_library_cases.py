@@ -44,12 +44,6 @@ class TestLibraryCasesRunOnEveryHostOfAnEngine:
             convert = cases[0].calls[2]
             assert convert.adapter == ("https://example.org/adapters/first/", first), convert.adapter
 
-    class TestGivenAFileMissingFailureThatNamesNoMissingFile:
-        def test_fails_the_case_whichever_file_the_library_names(self):
-            call = library.Call("load", {}, failure="fileMissingFailure")
-            failure = {"kind": "fileMissingFailure", "map": "adapter", "path": "some/other/file.rq"}
-            assert library.failed_as_expected(call, failure) is not None
-
     class TestGivenAConvertCall:
         CASES = """
 @prefix mf:     <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .

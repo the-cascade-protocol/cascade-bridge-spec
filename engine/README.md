@@ -10,7 +10,7 @@ An engine (a Cascade Bridge) runs adapters.
 | the versions you name, mapped graph to named graph through each version's canonical N-Quads | [`../fixtures/versioning/`](../fixtures/versioning/): each `.mapped.nt`, its `.nq` and its `.versioned.nt`, listed in `manifest.ttl` |
 | how each test type is judged | the test types' `rdfs:comment` in [`../vocab/bridge.ttl`](../vocab/bridge.ttl) |
 | an adapter to run | [`../fixtures/synthetic-adapter/`](../fixtures/synthetic-adapter/) |
-| the facts a caller supplies with a document, and a file of them | [`../shapes/facts.shapes.ttl`](../shapes/facts.shapes.ttl) and [`../fixtures/synthetic-adapter/fixtures/facts/`](../fixtures/synthetic-adapter/fixtures/facts/) |
+| the facts a caller supplies with a document, and a file of them | [`stages.md`](stages.md#facts-supplied-with-a-document) and [`../fixtures/synthetic-adapter/fixtures/facts/`](../fixtures/synthetic-adapter/fixtures/facts/) |
 | a document's whole graph: records, versions, arrivals, the document and the import | [`../fixtures/synthetic-adapter/fixtures/expected/`](../fixtures/synthetic-adapter/fixtures/expected/) |
 | the checkout its `bridge:cascadeVocabularyRepository` names, to pass as `--vocabularies` | [`../fixtures/synthetic-vocabularies/`](../fixtures/synthetic-vocabularies/) |
 | what you offer a program that loads you, bytes in and bytes out | [`library.md`](library.md) |

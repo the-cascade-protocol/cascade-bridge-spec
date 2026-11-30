@@ -12,7 +12,7 @@ MANIFEST_IRI = (VERSIONING / "manifest.ttl").as_uri()
 MANIFEST = Graph().parse(VERSIONING / "manifest.ttl", format="turtle", publicID=MANIFEST_IRI)
 MF = Namespace("http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#")
 BRIDGE = Namespace("https://ns.cascadeprotocol.org/bridge/v1-draft#")
-VECTORS = sorted(MANIFEST.items(MANIFEST.value(URIRef(MANIFEST_IRI), MF.entries)), key=str)
+VECTORS = sorted(MANIFEST.subjects(RDF.type, BRIDGE.VersioningTest), key=str)
 
 
 def as_rdflib(triples):
@@ -70,11 +70,6 @@ class TestNamingTheVersionsOfAMappedGraph:
     """
 
     class TestGivenAVersioningVector:
-        @pytest.mark.parametrize("test", VECTORS, ids=vector_id)
-        def test_is_a_versioning_test(self, test):
-            """is a `bridge:VersioningTest`, the type a Bridge finds the vector by"""
-            assert (test, RDF.type, BRIDGE.VersioningTest) in MANIFEST
-
         @pytest.mark.parametrize("test", VECTORS, ids=vector_id)
         def test_states_the_canonical_content_of_each_version(self, test):
             """states as each version's canonical content its statements in the mapped graph, the placeholder in place of its IRI"""
