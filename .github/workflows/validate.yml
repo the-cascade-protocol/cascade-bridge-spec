@@ -64,68 +64,21 @@ jobs:
           checkout: ../cascade-vocabulary
 
       - name: Run pytest
-        run: python3 -m pytest ${{ matrix.tests }} --junitxml=junit.xml
-
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: junit-${{ strategy.job-index }}
-          path: junit.xml
-          if-no-files-found: error
-
-  # The slices' reports as one, which the tests page on the hub reads.
-  report:
-    name: the slices' reports as one report
-    needs: slice
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: junit-*
-          path: slices
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-
-      - name: One report from the slices
-        run: |
-          mkdir report
-          cp tests/spec.json report/
-          python3 - <<'PYTHON'
-          import glob
-          import xml.etree.ElementTree as ElementTree
-
-          merged = ElementTree.Element("testsuites", name="pytest tests")
-          for report in sorted(glob.glob("slices/*/junit.xml")):
-              merged.extend(list(ElementTree.parse(report).getroot().iter("testsuite")))
-          ElementTree.ElementTree(merged).write("report/junit.xml", encoding="utf-8", xml_declaration=True)
-          PYTHON
-
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: unit-tests
-          path: report/
-          if-no-files-found: error
+        run: python3 -m pytest ${{ matrix.tests }}
 
   pytest:
     name: "ruff and pytest: the specification's files, the adapter profile and the compatibility tool"
-    needs: [ruff, slice, report]
+    needs: [ruff, slice]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
-      - name: Ruff, every slice of pytest and the shape of the tests succeeded
+      - name: Ruff and every slice of pytest succeeded
         env:
           RUFF: ${{ needs.ruff.result }}
           SLICES: ${{ needs.slice.result }}
-          REPORT: ${{ needs.report.result }}
         run: |
-          echo "ruff: $RUFF; pytest slices: $SLICES; shape: $REPORT"
-          test "$RUFF" = success && test "$SLICES" = success && test "$REPORT" = success
+          echo "ruff: $RUFF; pytest slices: $SLICES"
+          test "$RUFF" = success && test "$SLICES" = success
 
   actions:
     name: Published GitHub Actions, run on a synthetic adapter (not pytest)

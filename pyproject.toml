@@ -6,8 +6,6 @@ dev = [{include-group = "validators"},"pytest==9.1.1", "pytest-randomly==5.0.0",
 testpaths = ["tests"]
 pythonpath = ["adapter/profile", "adapter/profile/must", "scripts", ".github/actions/rerun-when-edited", "bench/generate", "tests/bench"]
 addopts = "-n auto --dist loadgroup"
-junit_family = "xunit1"
-markers = ["says(text): what a parametrized case shows, as its manifest says it; the tests page prints it as the case's description"]
 
 [tool.ruff]
 target-version = "py310"
