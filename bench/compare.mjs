@@ -2,15 +2,20 @@
 // Compares and merges result files of result.schema.json, whichever harness wrote them. No dependencies.
 //
 //   node compare.mjs compare <before.json> <after.json> [--name <glob>[,<glob>...]]
+//   node compare.mjs check <after.json> [--against <before.json>]
 //   node compare.mjs merge <file.json>... > merged.json
 //   node compare.mjs export <file.json> > benchmarks.json
 //
 // `compare` first reads each input's `<input>/output/*` digests. Where they differ the input is
 // NOT EQUIVALENT: its rows show no change, and the exit status is 1. Where one side has no digest
 // the input is UNVERIFIED, said and not failed.
+//
+// `check` exits 1, saying why, for an input that did not finish and for an input whose `fallbacks`
+// count is higher than in the file it is checked against.
 import { readFileSync } from "node:fs";
 
 const USAGE = `usage: node compare.mjs compare <before.json> <after.json> [--name <glob>[,<glob>...]]
+       node compare.mjs check <after.json> [--against <before.json>]
        node compare.mjs merge <file.json>...
        node compare.mjs export <file.json>`;
 
@@ -156,6 +161,37 @@ function compare(argv) {
   return failed ? 1 : 0;
 }
 
+// What fails a run whatever its times: an input that did not finish, and an input whose count of record
+// executions the general evaluator answered is higher than in the file it is checked against. Both are
+// counts or facts, the same on every runner.
+function check(argv) {
+  const { positional, named } = flags(argv, ["--against"]);
+  if (positional.length !== 1) throw new Refusal(USAGE);
+  const after = readFile(positional[0]);
+  const before = named.against === undefined ? undefined : readFile(named.against);
+  const lines = [];
+  let fellBack = false;
+  for (const { name, value } of after.results) {
+    const unfinished = /^([^/]+)\/timeout\/(.+)$/.exec(name);
+    if (unfinished) lines.push(`**${unfinished[1]} did not finish in ${seconds(value)}**: it timed out in ${unfinished[2]}.`);
+    const counted = /^([^/]+)\/fallbacks$/.exec(name);
+    if (!counted) continue;
+    const was = before?.results.find((entry) => entry.name === name)?.value;
+    if (was === undefined || value <= was) continue;
+    fellBack = true;
+    lines.push(
+      `**${counted[1]}: the records answered by the general evaluator rose from ${was} to ${value}**: a query of the adapter is no longer compiled, so each record reads the whole document.`,
+    );
+  }
+  if (lines.length === 0) return 0;
+  if (fellBack)
+    lines.push(
+      "The result file does not say which query: `cascade-bridge test <adapter-directory> --fallbacks <file>` names each one and the compiler's reason.",
+    );
+  process.stdout.write(`${lines.join("\n")}\n`);
+  return 1;
+}
+
 // The files of one run, made by one harness on one machine, as one file: the first's env, every commit, every result.
 function merge(argv) {
   if (argv.length === 0) throw new Refusal(USAGE);
@@ -198,6 +234,7 @@ function exported(argv) {
 try {
   const [command, ...rest] = process.argv.slice(2);
   if (command === "compare") process.exitCode = compare(rest);
+  else if (command === "check") process.exitCode = check(rest);
   else if (command === "merge") process.exitCode = merge(rest);
   else if (command === "export") process.exitCode = exported(rest);
   else throw new Refusal(USAGE);
