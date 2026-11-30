@@ -12,7 +12,7 @@ adapter contributes data to them through these terms.
 | link records | **Aggregator** | `bridge:documentTableQuery`: a link within one source record is a name the mapping mints, and to any other record, in the document or not, that record's computed name |
 | name versions, write arrivals | **Message History** | each version, linked to its record by `prov:specializationOf`, and the source's version metadata on its arrival |
 | check, validate | **Message Validator** | `bridge:sourceSchema`, `bridge:documentSchema` |
-| findings | **Invalid Message Channel** | `bridge:findingsQuery` |
+| findings | **Invalid Message Channel** | `bridge:findingsQuery`, and a mapping's refusals: `bridge:gap`, `bridge:at` |
 | re-import as no-op | **Idempotent Receiver** | nothing: a pod writer's re-import checks (the same document, the same source version, the same version as the current one) make it one |
 | vendor quirks | **Normalizer** | a normalising pass per vendor, where the format has vendors |
 

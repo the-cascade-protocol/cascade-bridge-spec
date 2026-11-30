@@ -12,6 +12,7 @@
     <#example-0003>
     <#example-0005>
     <#example-0008>
+    <#example-0009>
     <#example-0002-and-example-0007-name-one-record>
     <#example-0008-names-two-records>
     <#example-release-2026-01>
@@ -75,6 +76,19 @@
   mf:result [
     bridge:expectedGraph <expected/example-0008.ttl> ;
     bridge:expectedFindingRows <findings/example-0008.tsv>
+  ] .
+
+<#example-0009> a bridge:IsomorphicConversionTest ;
+  mf:name "example-0009" ;
+  rdfs:comment "A mapping that carries one record's curated flag and refuses the other's: the carried flag is in the graph, the refusal is not, and it is a finding at the flag." ;
+  mf:action [
+    bridge:input <in/example-0009.xml> ;
+    bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
+    bridge:facts <facts/example-registry.ttl>
+  ] ;
+  mf:result [
+    bridge:expectedGraph <expected/example-0009.ttl> ;
+    bridge:expectedFindingRows <findings/example-0009.tsv>
   ] .
 
 <#example-0002-and-example-0007-name-one-record> a bridge:IdentityRelationTest ;

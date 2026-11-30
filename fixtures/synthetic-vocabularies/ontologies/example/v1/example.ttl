@@ -11,6 +11,8 @@ ex:Annotation a owl:Class .
 
 ex:accession a owl:DatatypeProperty ; rdfs:domain ex:Record .
 
+ex:curated a owl:DatatypeProperty .
+
 rdfs:label a owl:AnnotationProperty .
 
 pav:version a owl:DatatypeProperty .

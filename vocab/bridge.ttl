@@ -105,8 +105,20 @@ bridge:jsonPathOfEachRecord a owl:DatatypeProperty ;
 
 bridge:mapping a owl:ObjectProperty ;
   rdfs:label "mapping"@en ;
-  rdfs:comment "A SPARQL 1.1 CONSTRUCT a Bridge runs on each record. A record's graph is the union of every mapping's results."@en ;
+  rdfs:comment "A SPARQL 1.1 CONSTRUCT a Bridge runs on each record. A record's graph is the union of every mapping's results, less their refusals."@en ;
   rdfs:domain bridge:Adapter ;
+  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+
+bridge:gap a owl:ObjectProperty ;
+  rdfs:label "gap"@en ;
+  rdfs:comment "The gap concept a mapping refuses a value under. A node a mapping writes with it is a refusal: a Bridge reports it as a finding, where the findings are asked for, and never writes it in the record's graph."@en ;
+  rdfs:range skos:Concept ;
+  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+
+bridge:at a owl:DatatypeProperty ;
+  rdfs:label "at"@en ;
+  rdfs:comment "Where in the record a refused value stands, as the rdf:value of a selector refining the record's."@en ;
+  rdfs:range xsd:string ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:findingsQuery a owl:ObjectProperty ;

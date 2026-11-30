@@ -30,3 +30,8 @@ ex:an-accession-repeated-within-its-document a skos:Concept ;
   skos:prefLabel "an accession repeated within its document" ;
   skos:inScheme ex:gaps ;
   skos:broader bridge:idRepeated .
+
+ex:a-curated-flag-neither-true-nor-false a skos:Concept ;
+  skos:prefLabel "a curated flag neither true nor false" ;
+  skos:inScheme ex:gaps ;
+  skos:broader bridge:valueNotMapped .
