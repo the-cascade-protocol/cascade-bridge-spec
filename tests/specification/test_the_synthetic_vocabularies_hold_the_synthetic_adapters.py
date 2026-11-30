@@ -3,13 +3,12 @@ from pathlib import Path
 
 import pytest
 from pyshacl import validate
-from rdflib import OWL, RDF, SH, Graph
+from rdflib import OWL, RDF, Graph
 
 ROOT = Path(__file__).resolve().parents[2]
 ADAPTERS = [ROOT / "fixtures" / "synthetic-adapter", ROOT / "fixtures" / "synthetic-json-adapter"]
 VOCABULARIES = ROOT / "fixtures" / "synthetic-vocabularies"
 BRIDGE_VOCABULARY = ROOT / "vocab" / "bridge.ttl"
-FACTS_SHAPES = ROOT / "shapes" / "facts.shapes.ttl"
 DECLARES_A_PREDICATE = (RDF.Property, OWL.DatatypeProperty, OWL.ObjectProperty, OWL.AnnotationProperty)
 
 
@@ -55,10 +54,11 @@ class TestAVocabularyCheckoutToRunTheSyntheticAdaptersWith:
         def test_writes_only_predicates_that_those_files_or_the_bridge_vocabulary_declare_or_a_caller_supplies(
             self, expected, files
         ):
-            """writes only predicates that those files or the Bridge vocabulary declare, or that `shapes/facts.shapes.ttl` lets a caller supply"""
+            """writes only predicates that those files or the Bridge vocabulary declare, or that the adapter's facts files supply"""
             vocabulary = read(*files) + Graph().parse(BRIDGE_VOCABULARY, format="turtle")
             declared = {term for kind in DECLARES_A_PREDICATE for term in vocabulary.subjects(RDF.type, kind)}
-            declared |= set(Graph().parse(FACTS_SHAPES, format="turtle").objects(None, SH.path))
+            for facts in sorted((expected.parents[2] / "fixtures" / "facts").glob("*.ttl")):
+                declared |= set(Graph().parse(facts, format="turtle").predicates())
             written = set(Graph().parse(expected, format="turtle").predicates()) - {RDF.type}
             assert written <= declared, written - declared
 

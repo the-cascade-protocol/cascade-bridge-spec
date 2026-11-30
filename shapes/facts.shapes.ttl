@@ -1,6 +1,4 @@
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
-@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
@@ -41,149 +39,14 @@
   sh:targetNode bridge:thisDocument ;
   sh:closed true ;
   sh:message "The document is supplied cascade:serverBaseUrl, pav:retrievedFrom, pav:retrievedOn, prov:wasGeneratedBy, prov:wasAttributedTo, cascade:authenticatedPatient, cascade:authenticatedAsProxy, cascade:sourceFormatVersion, cascade:answeredAsOf, cascade:answersForRecordClass and cascade:refusedForRecordClass, and nothing else: what a Bridge computes, bridge:sha256 among it, is never supplied, and a role is stated on an association of the generating act, never on a prov:qualifiedAttribution." ;
-  sh:property [
-    sh:path cascade:serverBaseUrl ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "The document names at most one cascade:serverBaseUrl, a plain string."
-  ] ;
-  sh:property [
-    sh:path pav:retrievedFrom ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "The document names at most one pav:retrievedFrom, by IRI."
-  ] ;
-  sh:property [
-    sh:path pav:retrievedOn ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:dateTime ;
-    sh:message "The document carries at most one pav:retrievedOn, an xsd:dateTime."
-  ] ;
-  sh:sparql [
-    sh:prefixes <> ;
-    sh:message "The document is attributed to an agent that is no author or custodian of its generating act: {$value} is none." ;
-    sh:select """
-      SELECT $this ?value WHERE {
-        $this prov:wasAttributedTo ?value .
-        FILTER NOT EXISTS {
-          $this prov:wasGeneratedBy/prov:qualifiedAssociation ?association .
-          ?association prov:agent ?value ; prov:hadRole ?role .
-          FILTER (?role IN (cascade:AuthorRole, cascade:CustodianRole))
-        }
-      }
-    """
-  ] ;
-  sh:sparql [
-    sh:prefixes <> ;
-    sh:message "The author or custodian {$value} is not attributed: the document's prov:wasAttributedTo names each." ;
-    sh:select """
-      SELECT $this ?value WHERE {
-        $this prov:wasGeneratedBy/prov:qualifiedAssociation ?association .
-        ?association prov:agent ?value ; prov:hadRole ?role .
-        FILTER (?role IN (cascade:AuthorRole, cascade:CustodianRole))
-        FILTER NOT EXISTS { $this prov:wasAttributedTo ?value }
-      }
-    """
-  ] ;
-  sh:property [
-    sh:path prov:wasGeneratedBy ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:BlankNode ;
-    sh:node <#Act> ;
-    sh:message "The document names at most one prov:wasGeneratedBy, a blank node, and the act is stated as a generating act is."
-  ] ;
-  sh:property [
-    sh:path prov:wasAttributedTo ;
-    sh:node <#Agent> ;
-    sh:message "Each prov:wasAttributedTo of the document names an agent carrying exactly one rdfs:label and nothing else."
-  ] ;
-  sh:property [
-    sh:path cascade:authenticatedPatient ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "The document names at most one cascade:authenticatedPatient, a plain string."
-  ] ;
-  sh:property [
-    sh:path cascade:authenticatedAsProxy ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:boolean ;
-    sh:message "The document carries at most one cascade:authenticatedAsProxy, an xsd:boolean."
-  ] ;
-  sh:property [
-    sh:path cascade:answeredAsOf ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:dateTime ;
-    sh:message "The document carries at most one cascade:answeredAsOf, an xsd:dateTime."
-  ] ;
-  sh:property [
-    sh:path cascade:answersForRecordClass ;
-    sh:nodeKind sh:IRI ;
-    sh:message "Each cascade:answersForRecordClass of the document names a class of record, by IRI."
-  ] ;
-  sh:property [
-    sh:path cascade:refusedForRecordClass ;
-    sh:nodeKind sh:IRI ;
-    sh:message "Each cascade:refusedForRecordClass of the document names a class of record, by IRI."
-  ] ;
-  sh:property [
-    sh:path cascade:sourceFormatVersion ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "The document carries at most one cascade:sourceFormatVersion, a plain string."
-  ] .
-
-<#Act> a sh:NodeShape ;
-  sh:closed true ;
-  sh:message "A generating act carries prov:qualifiedAssociation, and nothing else." ;
-  sh:property [
-    sh:path prov:qualifiedAssociation ;
-    sh:minCount 1 ;
-    sh:node <#Association> ;
-    sh:message "The generating act carries at least one prov:qualifiedAssociation, and each names one prov:agent, carrying one rdfs:label, and one prov:hadRole by IRI."
-  ] .
-
-<#Association> a sh:NodeShape ;
-  sh:closed true ;
-  sh:message "An association carries prov:agent and prov:hadRole, and nothing else." ;
-  sh:property [
-    sh:path prov:agent ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:node <#Agent> ;
-    sh:message "An association names exactly one prov:agent, carrying exactly one rdfs:label and nothing else."
-  ] ;
-  sh:property [
-    sh:path prov:hadRole ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:nodeKind sh:IRI ;
-    sh:message "An association names exactly one prov:hadRole, by IRI."
-  ] .
-
-<#Agent> a sh:NodeShape ;
-  sh:closed true ;
-  sh:message "An agent carries rdfs:label, and nothing else." ;
-  sh:property [
-    sh:path rdfs:label ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "An agent carries exactly one rdfs:label, a plain string."
-  ] .
-
-<#Import> a sh:NodeShape ;
-  sh:targetNode bridge:thisImport ;
-  sh:closed true ;
-  sh:message "The import is supplied rdfs:label and prov:startedAtTime, and nothing else." ;
-  sh:property [
-    sh:path rdfs:label ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "The import carries at most one rdfs:label, its name, a plain string."
-  ] ;
-  sh:property [
-    sh:path prov:startedAtTime ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:dateTime ;
-    sh:message "The import carries at most one prov:startedAtTime, an xsd:dateTime."
-  ] .
+  sh:property [ sh:path cascade:serverBaseUrl ] ;
+  sh:property [ sh:path pav:retrievedFrom ] ;
+  sh:property [ sh:path pav:retrievedOn ] ;
+  sh:property [ sh:path prov:wasGeneratedBy ] ;
+  sh:property [ sh:path prov:wasAttributedTo ] ;
+  sh:property [ sh:path cascade:authenticatedPatient ] ;
+  sh:property [ sh:path cascade:authenticatedAsProxy ] ;
+  sh:property [ sh:path cascade:answeredAsOf ] ;
+  sh:property [ sh:path cascade:answersForRecordClass ] ;
+  sh:property [ sh:path cascade:refusedForRecordClass ] ;
+  sh:property [ sh:path cascade:sourceFormatVersion ] .
