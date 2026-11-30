@@ -27,6 +27,12 @@ lift to `application/json` and a media type with the `+json` suffix
 - **An element's children**, elements and text in document order, are the
   objects of `rdf:_1`, `rdf:_2`, … from its node. A text child is a plain
   string literal holding its characters verbatim.
+- **An element's position among its same-named siblings**, where the adapter's
+  `bridge:liftsPositionAmongSameNamedSiblings` is `true`, is a triple from the
+  node of every element but the lift root whose predicate is
+  `bridge:positionFromOneAmongSameNamedSiblings` and whose object is an
+  `xsd:integer`, the position a step of a record's selector carries
+  ([below](#running-an-adapter)), so that the only element of its name is 1.
 - **Dropped:** a text child made only of whitespace, comments, processing
   instructions, the document type declaration and the XML declaration. What is
   dropped takes no number. Whitespace is XML's `S` production, and no other
@@ -150,7 +156,7 @@ without its members whose value is an object or an array. A record that is the
 document's value is lifted in the same way.
 
 An envelope skeleton holds no element's text content, no text with element
-breaks and no attachment's decoded text.
+breaks, no position among same-named siblings and no attachment's decoded text.
 
 ## Envelopes
 

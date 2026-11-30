@@ -97,6 +97,12 @@ bridge:elementNameBreakingText a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
+bridge:liftsPositionAmongSameNamedSiblings a owl:DatatypeProperty ;
+  rdfs:label "lifts position among same-named siblings"@en ;
+  rdfs:comment "Whether the XML lift writes bridge:positionFromOneAmongSameNamedSiblings on each element of a record."@en ;
+  rdfs:range xsd:boolean ;
+  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+
 bridge:jsonPathOfEachRecord a owl:DatatypeProperty ;
   rdfs:label "JSON path of each record"@en ;
   rdfs:comment "The RFC 9535 JSONPath selecting the records of a JSON document read in the envelope. A Bridge hands each record to the mapping on its own."@en ;
@@ -288,6 +294,12 @@ bridge:textWithElementBreaks a owl:DatatypeProperty ;
   rdfs:label "text with element breaks"@en ;
   rdfs:comment "An element's text in document order, a line feed at each start and end tag of an element the adapter's bridge:elementNameBreakingText names, each line's whitespace normalised and empty lines dropped."@en ;
   rdfs:range xsd:string ;
+  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+
+bridge:positionFromOneAmongSameNamedSiblings a owl:DatatypeProperty ;
+  rdfs:label "position from one among same-named siblings"@en ;
+  rdfs:comment "An element's position as a step of a record's selector writes it in its [n] (engine/sparql.md)."@en ;
+  rdfs:range xsd:integer ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:textDecodedFromBase64 a owl:DatatypeProperty ;

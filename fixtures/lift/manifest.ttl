@@ -20,6 +20,7 @@
     <#text-with-element-breaks-inline>
     <#base64-attachment>
     <#base64-attachment-not-decoded>
+    <#position-among-same-named-siblings>
     <#skeleton>
     <#skeleton-record-root>
     <#json-scalars>
@@ -129,6 +130,13 @@
   rdfs:comment "Not decoded: a media type other than text, a compressed one, a charset other than UTF-8 as an attribute or as the media type's parameter, a charset attribute quoted, octets that are not UTF-8, base64 not in canonical form or unpadded, a representation other than B64 exactly, none, and an element whose own text is empty or only whitespace, as when its data is in a child such as thumbnail or reference." ;
   mf:action [ bridge:sourceMediaType "application/xml" ; bridge:input <base64-attachment-not-decoded.xml> ] ;
   mf:result [ bridge:expectedGraph <base64-attachment-not-decoded.nt> ] .
+
+<#position-among-same-named-siblings> a bridge:LiftTest ;
+  mf:name "position-among-same-named-siblings" ;
+  rdfs:comment "Where the adapter asks for it, each element but the lift root carries its position from 1 among its parent's children of its name: the third item is 3 with a note between, and the one note is 1." ;
+  mf:action [ bridge:sourceMediaType "application/xml" ; bridge:input <position-among-same-named-siblings.xml> ;
+    bridge:liftsPositionAmongSameNamedSiblings true ] ;
+  mf:result [ bridge:expectedGraph <position-among-same-named-siblings.nt> ] .
 
 <#skeleton> a bridge:SkeletonTest ;
   mf:name "skeleton" ;
