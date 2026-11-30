@@ -150,7 +150,7 @@ bridge:documentTableQuery a owl:ObjectProperty ;
 
 bridge:recordTableQuery a owl:ObjectProperty ;
   rdfs:label "record table query"@en ;
-  rdfs:comment "A SPARQL 1.1 CONSTRUCT a Bridge runs on each record before any mapping. Its graph is added to that record's dataset alone, its blank nodes the record's own, so the record's mappings and findings queries read a row about a node of the record."@en ;
+  rdfs:comment "A SPARQL 1.1 CONSTRUCT a Bridge runs on each record before any mapping. Its graph is added to that record's dataset alone, a blank node of the dataset that the query copies staying that node, so the record's mappings and findings queries read a row about a node of the record."@en ;
   rdfs:domain bridge:Adapter ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 

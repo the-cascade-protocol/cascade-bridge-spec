@@ -199,9 +199,10 @@ For each source record of a document, in document order, a Bridge:
    every record of the document, of the graph each `bridge:documentTableQuery`
    constructs over that record's dataset as the steps before this one leave it;
 5. adds to the same default graph the graph each `bridge:recordTableQuery`
-   constructs over that dataset as the steps before this one leave it, keeping
-   each blank node the dataset holds as that node. No other record's dataset
-   holds it;
+   constructs over that dataset as the steps before this one leave it, a blank
+   node of the dataset the query copies staying that node. Those triples are in
+   this record's dataset alone, and reach its graph or its findings only as a
+   mapping or a findings query constructs them;
 6. runs every `bridge:mapping`, a CONSTRUCT, over that dataset. The record's
    graph is the union of their results, less every refusal: a blank node a
    mapping writes with `bridge:gap`, at most one `bridge:at`, a literal, and
