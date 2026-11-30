@@ -1,0 +1,2 @@
+?body	?record	?at	?value
+<https://example.org/synthetic-adapter/v1#a-curated-flag-neither-true-nor-false>	"/ExampleRecordSet/ExampleRecord[2]"	"@Curated"	"maybe"

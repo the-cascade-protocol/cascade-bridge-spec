@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExampleRecordSet>
+  <ExampleRecord Accession="EX000009" Version="1" Curated="true">
+    <Label>a record whose curated flag is carried</Label>
+  </ExampleRecord>
+  <ExampleRecord Accession="EX000010" Version="1" Curated="maybe">
+    <Label>a record whose curated flag the mapping refuses</Label>
+  </ExampleRecord>
+</ExampleRecordSet>

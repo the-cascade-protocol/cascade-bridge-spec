@@ -126,6 +126,10 @@ class TestFindingsQueriesAnAdapterNames:
             package.write(FINDINGS_QUERY, A_FINDINGS_QUERY_CONSTRUCTING_A_CONSTANT_BODY_OUTSIDE_THE_SCHEME)
             assert "#a-gap-the-scheme-does-not-hold as a finding's body" in said_of(package)
 
+        def test_reports_a_mapping_refusing_with_a_constant_gap_outside_the_adapters_gap_scheme(self, package):
+            package.write("in/example-record.rq", findings_query("  [] bridge:gap ex:a-gap-the-scheme-does-not-hold ."))
+            assert "#a-gap-the-scheme-does-not-hold as a refusal's bridge:gap" in said_of(package)
+
         def test_holds_a_findings_query_to_nothing_a_variable_binds(self, package):
             package.write(FINDINGS_QUERY, A_FINDINGS_QUERY_WHOSE_BODY_SEVERITY_AND_XPATH_ARE_BOUND)
             assert not said_of(package)

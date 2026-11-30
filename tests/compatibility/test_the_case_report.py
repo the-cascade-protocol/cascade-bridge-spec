@@ -19,6 +19,7 @@ PASSING = {
     "example-0003": "earl:passed",
     "example-0005": "earl:passed",
     "example-0008": "earl:passed",
+    "example-0009": "earl:passed",
     "example-0008-names-two-records": "earl:passed",
     "example-0001-with-no-notes-file": "earl:passed",
     "example-release-2026-01": "earl:untested",

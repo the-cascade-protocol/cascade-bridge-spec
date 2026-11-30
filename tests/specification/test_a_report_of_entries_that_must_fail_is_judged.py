@@ -81,6 +81,7 @@ SYNTHETIC_ENTRIES = [
     "example-0003",
     "example-0005",
     "example-0008",
+    "example-0009",
     "example-0008-names-two-records",
     "example-release-2026-01",
     "example-0001-with-no-notes-file",

@@ -17,6 +17,7 @@ EVERY_TEST = (
     "example-0003",
     "example-0005",
     "example-0008",
+    "example-0009",
     "example-0008-names-two-records",
     "example-release-2026-01",
     "example-0001-with-no-notes-file",
@@ -95,6 +96,7 @@ class TestJudgingAnEARLReport:
                             "passed",
                             "passed",
                             "passed",
+                            "passed",
                             "untested",
                             "passed",
                         ),
@@ -104,8 +106,8 @@ class TestJudgingAnEARLReport:
             )
             verdict = judge_report(report, SYNTHETIC_ADAPTER)
             assert verdict.holds
-            assert verdict.tally == {"passed": 7, "cantTell": 1, "untested": 1}
-            assert verdict.describe() == "1 cantTell, 7 passed, 1 untested, covering all 9 of the manifest's tests"
+            assert verdict.tally == {"passed": 8, "cantTell": 1, "untested": 1}
+            assert verdict.describe() == "1 cantTell, 8 passed, 1 untested, covering all 10 of the manifest's tests"
 
     class TestGivenAReportWithAFailingOutcome:
         def test_does_not_hold(self, tmp_path):

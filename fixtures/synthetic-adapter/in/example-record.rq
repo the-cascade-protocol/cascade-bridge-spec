@@ -1,5 +1,6 @@
 PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:     <http://www.w3.org/ns/shacl#>
 PREFIX skos:   <http://www.w3.org/2004/02/skos/core#>
 PREFIX prov:   <http://www.w3.org/ns/prov#>
 PREFIX pav:    <http://purl.org/pav/>
@@ -13,9 +14,11 @@ CONSTRUCT {
   ?record a ex:Record ;
     ex:accession ?accession .
   ?version prov:specializationOf ?record ;
-    rdfs:label ?label .
+    rdfs:label ?label ;
+    ex:curated ?curated .
   [] bridge:arrivedAs ?version ;
     pav:version ?number .
+  ?refusal bridge:gap ?gap ; bridge:at "@Curated" ; sh:value ?curatedText .
 }
 WHERE {
   ?exampleRecord a fx:root, xyz:ExampleRecord ;
@@ -45,6 +48,11 @@ WHERE {
   BIND(IRI(CONCAT("urn:uuid:", ?uuid)) AS ?record)
   BIND(IRI(CONCAT("https://example.org/synthetic-adapter/version/", ?uuid)) AS ?version)
   OPTIONAL { ?exampleRecord ?slot ?element . ?element a xyz:Label ; rdf:_1 ?label }
+  OPTIONAL { ?exampleRecord xyz:Curated ?curatedText }
+  BIND(?curatedText IN ("true", "false") AS ?carried)
+  BIND(IF(?carried, ?curatedText = "true", 1/0) AS ?curated)
+  BIND(IF(?carried, 1/0, ex:a-curated-flag-neither-true-nor-false) AS ?gap)
+  BIND(IF(BOUND(?gap), BNODE(), 1/0) AS ?refusal)
   FILTER NOT EXISTS {
     ?exampleRecord ?statusSlot ?statusElement . ?statusElement a xyz:Status ; rdf:_1 ?status .
     ?statusConcept skos:inScheme ex:statuses ;
