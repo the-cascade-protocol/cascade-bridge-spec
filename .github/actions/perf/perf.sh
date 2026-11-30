@@ -1,6 +1,6 @@
 #!/bin/bash
 # The Bridge's performance file for one run, and what is done with it. Called by action.yml, one
-# command at a time: package, same, packages, run, summary, publish, export, comment. Reads only the environment it is given.
+# command at a time: package, same, packages, run, summary, publish, export, comment, check. Reads only the environment it is given.
 #
 #   REPOSITORY_PATH      the repository under test, a directory named as its repository; its counterparts are beside it
 #   WHICH                pull-requests | all: the inputs of each adapter's bench/manifest.json to measure
@@ -356,27 +356,49 @@ publish() {
 }
 
 newest() {
-  # newest <perf-data checkout> <pathspec>: the newest file it holds, by day and then by run number.
-  (cd "$1" && git ls-files "$2" | sort -V | tail -1)
+  # newest <perf-data checkout> <pathspec> [<file name to leave out>]: the newest file it holds, by day and then by run number.
+  (cd "$1" && git ls-files "$2" | awk -v out="${3:-}" 'out == "" || !index($0, "/" out)' | sort -V | tail -1)
+}
+
+check() {
+  # Fails, in the job summary, where this run's file holds an input that did not finish or whose fallbacks are more than in the newest main run's, which is the newest file of perf-data but the one this run published.
+  local work base said status=0
+  [ -f "$OUT/default/run.json" ] || return 0
+  work=$(mktemp -d)
+  if authenticated ls-remote --exit-code --heads "$(remote)" perf-data >/dev/null 2>&1 \
+    && authenticated clone --quiet --branch perf-data --depth 1 "$(remote)" "$work"; then
+    base=$(newest "$work" 'bridge/*.json' "${GITHUB_RUN_NUMBER:?}-${GITHUB_SHA:0:7}.json")
+  fi
+  said=$($compare check "$OUT/default/run.json" ${base:+--against "$work/$base"}) || status=$?
+  [ "$status" -eq 0 ] && return 0
+  [ "$status" -eq 1 ] || { echo "::error::the run's file could not be checked (exit $status)"; return "$status"; }
+  { echo "## Bridge performance fails"; echo; echo "$said"; } | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  return 1
 }
 
 comment() {
-  local base work verdict body="$OUT/comment.md" marker='<!-- bridge-performance -->'
-  {
-    echo "$marker"
-    echo "## Bridge performance: $repository @ ${PULL_REQUEST_HEAD:0:7}"
-    echo
-    cat "$OUT/package.md"
-    echo
-    echo "Timed on a shared runner, so read a change as a hint. Nothing is thresholded and nothing fails on it."
-    echo
-  } > "$body"
+  local base work verdict problems status=0 body="$OUT/comment.md" marker='<!-- bridge-performance -->'
   work=$(mktemp -d)
   if authenticated ls-remote --exit-code --heads "$(remote)" perf-data >/dev/null 2>&1 \
     && authenticated clone --quiet --branch perf-data --depth 1 "$(remote)" "$work"; then
     base=$(newest "$work" 'bridge/*.json')
     verdict=$(newest "$work" 'bridge-reference/*.md')
   fi
+  problems=$($compare check "$OUT/default/run.json" ${base:+--against "$work/$base"}) || status=$?
+  [ "$status" -le 1 ] || echo "::warning::the run's file could not be checked (exit $status)"
+  {
+    echo "$marker"
+    echo "## Bridge performance: $repository @ ${PULL_REQUEST_HEAD:0:7}"
+    echo
+    if [ "$status" -eq 1 ]; then
+      echo "$problems"
+      echo
+    fi
+    cat "$OUT/package.md"
+    echo
+    echo "Timed on a shared runner, so read a change as a hint. No time fails the job; an input that did not finish, or whose fallbacks are more than in the newest main run, does."
+    echo
+  } > "$body"
   if [ -z "${base:-}" ]; then
     echo "There is no file on \`perf-data\` yet to compare against." >> "$body"
   else
@@ -412,6 +434,7 @@ comment() {
   else
     gh api "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST/comments" -F "body=@$body" --silent || echo "::warning::no comment was posted"
   fi
+  [ "$status" -ne 1 ] || { echo "$problems"; return 1; }
 }
 
 case "${1:-}" in
@@ -423,5 +446,6 @@ case "${1:-}" in
   publish) if [ "$REFERENCE" = true ] && [ ! -f "$OUT/equivalence.md" ]; then equivalence; fi; publish ;;
   export) $compare export "$OUT/default/run.json" > "$OUT/history.json" ;;
   comment) comment ;;
-  *) echo "usage: perf.sh package|same|packages|run|summary|publish|export|comment" >&2; exit 2 ;;
+  check) check ;;
+  *) echo "usage: perf.sh package|same|packages|run|summary|publish|export|comment|check" >&2; exit 2 ;;
 esac
