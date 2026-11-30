@@ -148,6 +148,12 @@ bridge:documentTableQuery a owl:ObjectProperty ;
   rdfs:domain bridge:Adapter ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
+bridge:recordTableQuery a owl:ObjectProperty ;
+  rdfs:label "record table query"@en ;
+  rdfs:comment "A SPARQL 1.1 CONSTRUCT a Bridge runs on each record before any mapping. Its graph is added to that record's dataset alone, its blank nodes the record's own, so the record's mappings and findings queries read a row about a node of the record."@en ;
+  rdfs:domain bridge:Adapter ;
+  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+
 bridge:detectQuery a owl:ObjectProperty ;
   rdfs:label "detect query"@en ;
   rdfs:comment "A SPARQL 1.1 ASK over a document's envelope skeleton, true when the adapter handles the document."@en ;

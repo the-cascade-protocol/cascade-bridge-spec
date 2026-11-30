@@ -198,7 +198,11 @@ For each source record of a document, in document order, a Bridge:
 4. loads into the same default graph the document table: the RDF merge, over
    every record of the document, of the graph each `bridge:documentTableQuery`
    constructs over that record's dataset as the steps before this one leave it;
-5. runs every `bridge:mapping`, a CONSTRUCT, over that dataset. The record's
+5. adds to the same default graph the graph each `bridge:recordTableQuery`
+   constructs over that dataset as the steps before this one leave it, keeping
+   each blank node the dataset holds as that node. No other record's dataset
+   holds it;
+6. runs every `bridge:mapping`, a CONSTRUCT, over that dataset. The record's
    graph is the union of their results, less every refusal: a blank node a
    mapping writes with `bridge:gap`, at most one `bridge:at`, a literal, and
    at most one `sh:value`, and nothing else, and that is the object of no
@@ -211,7 +215,7 @@ For each source record of a document, in document order, a Bridge:
    `bridge:findingsQuery` would construct it: its `bridge:gap` as the body,
    its `bridge:at` as the `rdf:value` of the selector inside the record, or
    none, the record itself, where it has none, and its `sh:value`;
-6. runs, where the caller asks for the findings, every `bridge:findingsQuery`,
+7. runs, where the caller asks for the findings, every `bridge:findingsQuery`,
    a CONSTRUCT, over the same dataset. The
    record's findings are the union of their graphs, with `bridge:thisRecord`
    replaced by the document IRI ([`library.md`](library.md)) — under `test`,
