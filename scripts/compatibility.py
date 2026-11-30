@@ -17,7 +17,7 @@ runs; in a local run every sibling is used as it is on disk.
 record the counterparts, run nothing, exit 0.
 
 Exit status is 1 when the check fails or did not run, 0 otherwise.
-Requires git; the compatibility check also needs pyshacl, rdflib and
+Requires git; the compatibility check also needs rdflib and
 rocrate-validator.
 """
 

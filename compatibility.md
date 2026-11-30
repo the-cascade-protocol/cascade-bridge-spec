@@ -14,8 +14,7 @@ blocks the merge.** An engine under test also runs the library cases of
 they do not hold blocks the merge too, whatever its `mustPassWith` names.
 
 Its keys are [`vocab/compatibility.context.jsonld`](vocab/compatibility.context.jsonld),
-each a `bridge:` term in [`vocab/bridge.ttl`](vocab/bridge.ttl), checked by the
-compatibility shapes in [`shapes/bridge.shapes.ttl`](shapes/bridge.shapes.ttl).
+each a `bridge:` term in [`vocab/bridge.ttl`](vocab/bridge.ttl).
 An engine's file:
 
 ```json

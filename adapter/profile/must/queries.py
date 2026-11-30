@@ -1,18 +1,17 @@
 import sys
-from functools import cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rdflib import BNode, Graph, URIRef, Variable
-from rdflib.namespace import DCTERMS, RDF, SH
+from rdflib import BNode, URIRef, Variable
+from rdflib.namespace import DCTERMS, RDF
 from rdflib.plugins.sparql import prepareQuery
 from rocrate_validator.models import ValidationContext
 from rocrate_validator.requirements.python import PyFunctionCheck, check, requirement
 
 from _codes import gaps_of
 from _crate import file_name_of
-from _findings import SHAPES, report_findings, unmet
+from _findings import report_findings
 from _json_source import RFC_6901, syntax_of
 from _terms import BRIDGE, OA
 
@@ -30,35 +29,6 @@ def targets_of(template):
 
 def listed(terms):
     return ", ".join(term.n3() for term in sorted(terms))
-
-
-def constructs(template):
-    """The graph a query constructs, each variable standing for the node or value it binds."""
-    graph = Graph()
-    standing_for = {}
-
-    def term(node):
-        return standing_for.setdefault(node, BNode()) if isinstance(node, Variable) else node
-
-    for triple in template:
-        graph.add(tuple(term(node) for node in triple))
-    return graph, set(standing_for.values())
-
-
-@cache
-def shapes_less_the_selector_and_the_severity_a_bridge_supplies():
-    """A finding whose query constructs no selector is about the record itself, and the selector one
-    does construct is the refinement a Bridge moves under the record's. A finding whose query
-    constructs no severity takes the one its gap concept declares."""
-    shapes = Graph().parse(SHAPES, format="turtle")
-    refinement = URIRef(f"{SHAPES.as_uri()}#RefinedSelector")
-    for constraint in shapes.subjects(SH.path, OA.hasSelector):
-        shapes.remove((constraint, SH.minCount, None))
-        shapes.remove((constraint, SH.node, None))
-        shapes.add((constraint, SH.node, refinement))
-    for constraint in shapes.subjects(SH.path, SH.resultSeverity):
-        shapes.remove((constraint, SH.minCount, None))
-    return shapes
 
 
 def selectors_of_the_wrong_kind(name, template, json):
@@ -119,6 +89,14 @@ def malformed(crate):
                 "written for that one finding: a variable is bound to a node the lift already holds, so two "
                 "solutions binding it alike stand every finding of both on one node"
             )
+        if any(
+            not any(isinstance(body, (URIRef, Variable)) for body in constructed(template, annotation, OA.hasBody))
+            for annotation in targeted
+        ):
+            yield (
+                f"{name} constructs a finding with no oa:hasBody that is an IRI or a variable, "
+                "where a finding's body is the code it is an instance of, never a sentence"
+            )
         for body in sorted({triple[2] for triple in template if triple[1] == OA.hasBody}):
             if isinstance(body, URIRef) and body not in gaps:
                 yield (
@@ -126,10 +104,6 @@ def malformed(crate):
                     "constructs as a constant is a gap of the adapter's bridge:gapScheme"
                 )
         yield from selectors_of_the_wrong_kind(name, template, json)
-        shapes = shapes_less_the_selector_and_the_severity_a_bridge_supplies()
-        constructed_graph, standing_for = constructs(template)
-        for message in unmet(constructed_graph, shapes, standing_for):
-            yield f"{name}: {message}"
         every = [(annotation, target) for annotation, targets in targeted.items() for target in targets]
         named = {target for _, target in every if not isinstance(target, (BNode, Variable))}
         if named:

@@ -2,9 +2,8 @@
 
 An adapter declares its cases as a W3C test manifest (`mf:`) in Turtle, named by
 the crate's `bridge:testManifest`, and a Bridge executes it
-([`../../engine/executing.md`](../../engine/executing.md)). What it carries is
-`<#Manifest>` in [`../../shapes/bridge.shapes.ttl`](../../shapes/bridge.shapes.ttl);
-how each entry type is judged is that type's `rdfs:comment` in
+([`../../engine/executing.md`](../../engine/executing.md)). How each entry type
+is judged is that type's `rdfs:comment` in
 [`../../vocab/bridge.ttl`](../../vocab/bridge.ttl).
 [`../../fixtures/synthetic-adapter/fixtures/manifest.ttl`](../../fixtures/synthetic-adapter/fixtures/manifest.ttl)
 is one that passes.
