@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -63,7 +64,8 @@ class TestComparingAndMergingResultFiles:
     """Comparing and merging result files · bench/compare.mjs
 
     `compare` sets two result files side by side with the change and the multiple of each row, and reads the output
-    digests first: an input whose digests differ is not equivalent, and is given no speed-up.
+    digests first: an input whose digests differ is not equivalent, and is given no speed-up. `check` fails a run in
+    which an input did not finish, or ran more records through the general evaluator than the file it is checked against.
     """
 
     class TestCompare:
@@ -104,6 +106,37 @@ class TestComparingAndMergingResultFiles:
         def test_exits_2_on_a_file_that_is_not_a_result_file(self, tmp_path):
             junk = written(tmp_path, "junk.json", {"hello": 1})
             assert run("compare", junk, junk).returncode == 2
+
+    class TestCheck:
+        """`check`"""
+
+        @staticmethod
+        def with_fallbacks(document, count):
+            document["results"].append({"name": "x10/fallbacks", "unit": "{count}", "value": count, "kind": "output"})
+            return document
+
+        def test_exits_1_naming_the_input_and_both_counts_where_the_fallbacks_rose(self, tmp_path):
+            before = written(tmp_path, "a.json", self.with_fallbacks(result(10.0), 0))
+            after = written(tmp_path, "b.json", self.with_fallbacks(result(10.0), 600))
+            run_ = run("check", after, "--against", before)
+            assert run_.returncode == 1
+            assert re.search(r"x10\b.*\b0\b.*\b600\b", run_.stdout)
+
+        def test_exits_1_saying_an_input_did_not_finish_where_the_file_holds_a_timeout_in_place_of_its_results(
+            self, tmp_path
+        ):
+            before = written(tmp_path, "a.json", result(10.0))
+            timeout = {"name": "x10/timeout/convert", "unit": "s", "value": 120, "kind": "output"}
+            after = written(tmp_path, "b.json", {**result(10.0), "results": [timeout]})
+            run_ = run("check", after, "--against", before)
+            assert run_.returncode == 1
+            assert re.search(r"x10\b.*did not finish in 120 s", run_.stdout)
+
+        def test_exits_0_and_says_nothing_where_the_fallbacks_are_as_many_as_before(self, tmp_path):
+            before = written(tmp_path, "a.json", self.with_fallbacks(result(10.0), 600))
+            after = written(tmp_path, "b.json", self.with_fallbacks(result(4.0), 600))
+            run_ = run("check", after, "--against", before)
+            assert (run_.returncode, run_.stdout) == (0, "")
 
     class TestMerge:
         """`merge`"""
