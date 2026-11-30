@@ -199,9 +199,14 @@ For each source record of a document, in document order, a Bridge:
    every record of the document, of the graph each `bridge:documentTableQuery`
    constructs over that record's dataset as the steps before this one leave it;
 5. runs every `bridge:mapping`, a CONSTRUCT, over that dataset. The record's
-   graph is the union of their results, less every refusal: a node they
-   write with `bridge:gap`, and every triple whose subject it is. A refusal
-   is taken out before versions are named and never reaches the graph.
+   graph is the union of their results, less every refusal: a blank node a
+   mapping writes with `bridge:gap`, at most one `bridge:at`, a literal, and
+   at most one `sh:value`, and nothing else, and that is the object of no
+   triple. A refusal is taken out before versions are named and never
+   reaches the graph. A mapping that writes `bridge:gap` on a named node,
+   any other triple on a refusal, a refusal as the object of a triple, or
+   `bridge:at` on a node with no `bridge:gap` is an adapter error: the
+   conversion stops with a message naming the mapping.
    Where the caller asks for the findings, each refusal is one, as a
    `bridge:findingsQuery` would construct it: its `bridge:gap` as the body,
    its `bridge:at` as the `rdf:value` of the selector inside the record, or
@@ -217,8 +222,9 @@ For each source record of a document, in document order, a Bridge:
    record itself: its target carries the record's selector and no
    `oa:refinedBy`.
 
-A finding a `bridge:findingsQuery` constructs carries as its `sh:resultSeverity`
-the one the gap concept its body names declares, and `sh:Info` where that
+A finding a `bridge:findingsQuery` constructs, and a refusal's, whose body is
+its `bridge:gap`, carries as its `sh:resultSeverity` the one the gap concept
+its body names declares, and `sh:Info` where that
 concept declares none, where its body is no concept of the adapter's
 `bridge:gapScheme`, or where it carries no body.
 

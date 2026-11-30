@@ -14,8 +14,13 @@ class TestAnAdaptersGapScheme:
             crate.graph.remove((crate.root, BRIDGE.gapScheme, None))
             assert "names a bridge:findingsQuery and no bridge:gapScheme" in "\n".join(gap_scheme.faulty(crate))
 
-    class TestGivenAnAdapterNeedingNoGapScheme:
-        def test_reports_nothing_for_an_adapter_that_names_neither_a_findings_query_nor_a_gap_scheme(self, crate):
+        def test_reports_an_adapter_whose_mapping_refuses_and_that_names_no_gap_scheme(self, crate):
             crate.graph.remove((crate.root, BRIDGE.findingsQuery, None))
             crate.graph.remove((crate.root, BRIDGE.gapScheme, None))
+            assert "writes bridge:gap and no bridge:gapScheme" in "\n".join(gap_scheme.faulty(crate))
+
+    class TestGivenAnAdapterNeedingNoGapScheme:
+        def test_reports_nothing_for_an_adapter_with_no_findings_query_refusing_mapping_or_gap_scheme(self, crate):
+            for named in (BRIDGE.findingsQuery, BRIDGE.mapping, BRIDGE.gapScheme):
+                crate.graph.remove((crate.root, named, None))
             assert not list(gap_scheme.faulty(crate))

@@ -52,21 +52,37 @@ def selectors_of_the_wrong_kind(name, template, json):
         )
 
 
+def template_of(crate, query, naming=""):
+    """The query's CONSTRUCT template, None where it is no CONSTRUCT the check reads or its text does not name that."""
+    path = crate.file_at(query)
+    if path is None:
+        return None
+    text = path.read_text(encoding="utf-8")
+    if naming not in text:
+        return None
+    try:
+        parsed = prepareQuery(text)
+    except Exception:
+        return None
+    return parsed.algebra.get("template") or () if parsed.algebra.name == "ConstructQuery" else None
+
+
 def malformed(crate):
     gaps = gaps_of(crate)
     json = syntax_of(crate) == "json"
+    for mapping in sorted(crate.graph.objects(crate.root, BRIDGE.mapping)):
+        template = template_of(crate, mapping, "bridge:gap") or ()
+        for gap in sorted({triple[2] for triple in template if triple[1] == BRIDGE.gap}):
+            if isinstance(gap, URIRef) and gap not in gaps:
+                yield (
+                    f"{file_name_of(mapping)} writes {gap} as a refusal's bridge:gap, where a gap a mapping "
+                    "writes as a constant is a gap of the adapter's bridge:gapScheme"
+                )
     for query in sorted(crate.graph.objects(crate.root, BRIDGE.findingsQuery)):
         name = file_name_of(query)
-        path = crate.file_at(query)
-        if path is None:
+        template = template_of(crate, query)
+        if template is None:
             continue
-        try:
-            parsed = prepareQuery(path.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if parsed.algebra.name != "ConstructQuery":
-            continue
-        template = parsed.algebra.get("template") or ()
         targeted = dict(targets_of(template))
         if not targeted:
             yield (
