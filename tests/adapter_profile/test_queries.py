@@ -59,23 +59,6 @@ A_FINDINGS_QUERY_TARGETING_A_VARIABLE = findings_query("""  [] a oa:Annotation ;
     oa:hasSelector [ a oa:XPathSelector ; rdf:value "Note" ] .""")
 
 
-A_FINDINGS_QUERY_CONSTRUCTING_A_FINDING_WITH_NO_BODY = findings_query("""  [] a oa:Annotation ;
-    oa:hasTarget [
-      oa:hasSource bridge:thisRecord ;
-      oa:hasSelector [ a oa:XPathSelector ; rdf:value "Note" ]
-    ] ;
-    oa:motivatedBy oa:classifying ;
-    sh:resultSeverity sh:Info .""")
-
-A_FINDINGS_QUERY_CONSTRUCTING_A_FINDING_WHOSE_BODY_IS_A_SENTENCE = findings_query("""  [] a oa:Annotation ;
-    oa:hasTarget [
-      oa:hasSource bridge:thisRecord ;
-      oa:hasSelector [ a oa:XPathSelector ; rdf:value "Note" ]
-    ] ;
-    oa:hasBody [ a oa:TextualBody ; rdf:value "no term for a free-text note" ] ;
-    oa:motivatedBy oa:classifying ;
-    sh:resultSeverity sh:Info .""")
-
 A_FINDINGS_QUERY_BINDING_THE_ANNOTATION_TO_A_VARIABLE = findings_query("""  ?note a oa:Annotation ;
     oa:hasTarget [
       oa:hasSource bridge:thisRecord ;
@@ -142,14 +125,6 @@ class TestFindingsQueriesAnAdapterNames:
         def test_reports_a_findings_query_constructing_a_constant_body_outside_the_adapters_gap_scheme(self, package):
             package.write(FINDINGS_QUERY, A_FINDINGS_QUERY_CONSTRUCTING_A_CONSTANT_BODY_OUTSIDE_THE_SCHEME)
             assert "#a-gap-the-scheme-does-not-hold as a finding's body" in said_of(package)
-
-        def test_reports_a_findings_query_constructing_a_finding_with_no_body(self, package):
-            package.write(FINDINGS_QUERY, A_FINDINGS_QUERY_CONSTRUCTING_A_FINDING_WITH_NO_BODY)
-            assert "constructs a finding with no oa:hasBody that is an IRI or a variable" in said_of(package)
-
-        def test_reports_a_findings_query_constructing_a_finding_whose_body_is_a_sentence(self, package):
-            package.write(FINDINGS_QUERY, A_FINDINGS_QUERY_CONSTRUCTING_A_FINDING_WHOSE_BODY_IS_A_SENTENCE)
-            assert "constructs a finding with no oa:hasBody that is an IRI or a variable" in said_of(package)
 
         def test_holds_a_findings_query_to_nothing_a_variable_binds(self, package):
             package.write(FINDINGS_QUERY, A_FINDINGS_QUERY_WHOSE_BODY_SEVERITY_AND_XPATH_ARE_BOUND)

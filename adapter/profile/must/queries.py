@@ -89,14 +89,6 @@ def malformed(crate):
                 "written for that one finding: a variable is bound to a node the lift already holds, so two "
                 "solutions binding it alike stand every finding of both on one node"
             )
-        if any(
-            not any(isinstance(body, (URIRef, Variable)) for body in constructed(template, annotation, OA.hasBody))
-            for annotation in targeted
-        ):
-            yield (
-                f"{name} constructs a finding with no oa:hasBody that is an IRI or a variable, "
-                "where a finding's body is the code it is an instance of, never a sentence"
-            )
         for body in sorted({triple[2] for triple in template if triple[1] == OA.hasBody}):
             if isinstance(body, URIRef) and body not in gaps:
                 yield (

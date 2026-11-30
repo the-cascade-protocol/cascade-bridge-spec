@@ -32,7 +32,6 @@ These are the commands CI runs.
 python3 -m ruff check .
 python3 -m ruff format --check .
 python3 -m pytest
-rocrate-validator validate adapter/profile/ --profile-identifier ro-crate-1.2 --no-paging
 ```
 
 `pytest` takes its options from `pyproject.toml` and runs in parallel and in random order. A run prints its seed; pass
@@ -49,7 +48,6 @@ request.
 
 - **`ruff and pytest: the specification's files, the adapter profile and the compatibility tool`**: ruff lint and
   format, and the tests, as above. Name a test to read as behaviour; nothing checks the grammar of a name.
-- **`RO-Crate 1.2: the adapter profile's own crate`**: the profile's crate validates against RO-Crate 1.2.
 - **`Published GitHub Actions, run on a synthetic adapter (not pytest)`**: the published GitHub Actions run on the
   synthetic adapters.
 - **`ready-to-merge`**: holds a pull request until every pull request it depends on can merge (see "A change that

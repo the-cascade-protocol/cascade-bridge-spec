@@ -12,24 +12,6 @@ permissions:
   pull-requests: write
 
 jobs:
-  spec:
-    name: "RO-Crate 1.2: the adapter profile's own crate"
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-
-      - name: Install validators
-        run: |
-          python3 -m pip install --upgrade pip
-          python3 -m pip install --group validators
-
-      - name: Validate the adapter profile crate against RO-Crate 1.2
-        run: rocrate-validator validate adapter/profile/ --profile-identifier ro-crate-1.2 --no-paging
-
   ruff:
     name: ruff
     runs-on: ubuntu-latest

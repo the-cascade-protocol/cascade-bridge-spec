@@ -2,7 +2,6 @@
   "about": "The Bridge specification's own tests: what the vectors an engine must reproduce, an adapter package, and the compatibility tool are held to. Each heading names the files it is about.",
   "build": [
     "Files of the specification that parse · **/*.ttl, **/*.nt, shapes/, bench/result.schema.json",
-    "Checks of the check on a manifest's files · tests/specification/test_vector_manifests.py",
     "Checks of the reference versioning · tests/specification/versioning.py",
     "Repeating a document's entries for a benchmark input · bench/generate/repeat_entries.py",
     "Making a Synthea person's record safe to commit · bench/generate/synthea_person.py",
