@@ -4,7 +4,9 @@ description: >-
   result file of bench/result.schema.json, and either keep it on the
   repository's perf-data branch (a push to the default branch, a nightly or a
   manual run) or comment its comparison with the newest main run on the pull
-  request. Nothing is thresholded, and a slow run is no failure. The caller
+  request. No time is thresholded and a slow run is no failure; an input that
+  did not finish, or whose count of records answered by the general evaluator
+  is higher than in the newest main run, fails the job. The caller
   checks the repository out, runs the specification's start action with
   checkout-only, and calls this action by its local path, so that the
   specification it runs is the one a Depends-On: line picks.
@@ -181,6 +183,16 @@ runs:
       run: |
         [ -f "${OUT}/default/run.json" ] || exit 0
         bash "${GITHUB_ACTION_PATH}/perf.sh" comment
+
+    - name: fail where an input did not finish or its fallbacks rose
+      if: ${{ !cancelled() && inputs.publish == 'true' && inputs.reference != 'true' }}
+      shell: bash
+      env:
+        REPOSITORY_PATH: ${{ inputs.path }}
+        OUT: ${{ runner.temp }}/perf
+        SPECIFICATION: ${{ github.action_path }}/../../..
+        GH_TOKEN: ${{ inputs.token }}
+      run: bash "${GITHUB_ACTION_PATH}/perf.sh" check
 
     - uses: actions/upload-artifact@v7
       if: always()
