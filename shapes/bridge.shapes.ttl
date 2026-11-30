@@ -9,8 +9,15 @@
 <#IsomorphicConversionTest> a sh:NodeShape ;
   sh:targetClass bridge:IsomorphicConversionTest ;
   sh:property [
+    sh:path mf:action ;
+    sh:maxCount 1 ;
+    sh:message "A conversion test carries at most one mf:action: a Bridge reads one of them, and which one is not fixed."
+  ] ;
+  sh:property [
     sh:path mf:result ;
-    sh:node <#ConversionResult>
+    sh:maxCount 1 ;
+    sh:node <#ConversionResult> ;
+    sh:message "A conversion test carries at most one mf:result: a Bridge reads one of them, and which one is not fixed."
   ] .
 
 <#ConversionResult> a sh:NodeShape ;

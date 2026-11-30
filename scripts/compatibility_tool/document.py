@@ -99,7 +99,7 @@ def vector_problems(node):
     ]
 
 
-def problems_json_ld_hides_from_shacl(document):
+def problems_of_keys_and_shapes(document):
     problems = [f"{key} is not a key the context defines" for key in document if key not in TOP_KEYS]
     problems += vector_problems(document)
     listed = document.get("host", [])
@@ -173,13 +173,13 @@ def form_problem(directory, document):
 
 
 def problems(directory, document):
-    """What the JSON-LD context hides from SHACL, read with the standard library alone."""
+    """The keys the JSON-LD context does not define and the values written in the wrong shape, read with the standard library alone."""
     if document is None:
         return []
     if not isinstance(document, dict) or document.get("@context") != CONTEXT_IRI:
         found = document.get("@context") if isinstance(document, dict) else document
         return [f"its @context is {found!r}, where a {FILE} names {CONTEXT_IRI}"]
-    found = problems_json_ld_hides_from_shacl(document) + name_clashes(directory, counterparts(document))
+    found = problems_of_keys_and_shapes(document) + name_clashes(directory, counterparts(document))
     if is_runtime(directory):
         found += name_clashes(directory, [url for _, url in named_repositories(directory)], RUNTIME)
     form = form_problem(directory, document)

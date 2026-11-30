@@ -19,6 +19,8 @@ def violations(crate):
         inplace=False,
     )
     for found in report.subjects(RDF.type, SH.ValidationResult):
+        if report.value(found, SH.sourceConstraintComponent) == SH.NodeConstraintComponent:
+            continue  # the shape named by sh:node reports its own result
         path = report.value(found, SH.resultPath)
         message = str(report.value(found, SH.resultMessage) or "").strip()
         yield f"{named(report.value(found, SH.focusNode), crate.graph)}: {path or '-'}: {message}"

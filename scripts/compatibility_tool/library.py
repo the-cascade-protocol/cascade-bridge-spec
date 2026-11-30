@@ -229,6 +229,8 @@ def failed_as_expected(call, failure):
         return f"returned, where it must fail with {call.failure}"
     if failure["kind"] != call.failure:
         return f"failed with {failure['kind']}, where {call.failure} was expected"
+    if call.failure == "fileMissingFailure" and call.missing is None:
+        return "is expected to fail with fileMissingFailure and the case names no bridge:missingFile"
     if call.missing is not None:
         named = call.maps.get(failure["map"], {}).get("iri", "") + failure["path"]
         if named != call.missing:
