@@ -8,4 +8,3 @@ Holds for every shapes file here and for the shapes in `../adapter/profile/must/
 - **No `sh:description` or `#` comment restating a constraint.**
 - **A changed shape is run by hand against a real adapter checkout**, and the
   commit message names which, at which commit. Never in CI.
-- The `compatibility.json` shapes target only compatibility terms.
