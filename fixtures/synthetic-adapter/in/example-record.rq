@@ -15,6 +15,7 @@ CONSTRUCT {
     ex:accession ?accession .
   ?version prov:specializationOf ?record ;
     rdfs:label ?label ;
+    ex:novelty ?novelty ;
     ex:curated ?curated .
   [] bridge:arrivedAs ?version ;
     pav:version ?number .
@@ -47,7 +48,8 @@ WHERE {
               "-", ?variant, SUBSTR(?hash, 18, 3), "-", SUBSTR(?hash, 21, 12)) AS ?uuid)
   BIND(IRI(CONCAT("urn:uuid:", ?uuid)) AS ?record)
   BIND(IRI(CONCAT("https://example.org/synthetic-adapter/version/", ?uuid)) AS ?version)
-  OPTIONAL { ?exampleRecord ex:labelElement ?element . ?element rdf:_1 ?label }
+  OPTIONAL { ?exampleRecord ?slot ?element . ?element a xyz:Label ; rdf:_1 ?label }
+  OPTIONAL { ?row ex:novelty ?novelty }
   OPTIONAL { ?exampleRecord xyz:Curated ?curatedText }
   BIND(?curatedText IN ("true", "false") AS ?carried)
   BIND(IF(?carried, ?curatedText = "true", 1/0) AS ?curated)

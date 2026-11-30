@@ -94,7 +94,7 @@
 
 <#example-0010> a bridge:IsomorphicConversionTest ;
   mf:name "example-0010" ;
-  rdfs:comment "A record whose label the mapping reads through the row its record table writes about the record's Label element: the label is in the graph, the row is not." ;
+  rdfs:comment "Two records, each with its own Novelty, which the mapping reads only through the row its record's table writes: each version holds its own record's novelty and not the other's, and no row is in the graph." ;
   mf:action [
     bridge:input <in/example-0010.xml> ;
     bridge:envelope <../ro-crate-metadata.json#envelope-set> ;
