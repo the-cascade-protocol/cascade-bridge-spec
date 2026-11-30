@@ -3,17 +3,14 @@ from rdflib.plugins.sparql.algebra import translateQuery
 from rdflib.plugins.sparql.parser import parseQuery
 from rdflib.plugins.sparql.processor import SPARQLProcessor
 
-from page import page_properties
-
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_collection_modifyitems(items):
     """Puts each case that names no xdist_group with the rest of its module, so what a module builds and caches is
-    built on one worker, once, and gives each case what the tests page shows of it."""
+    built on one worker, once."""
     for item in items:
         if item.get_closest_marker("xdist_group") is None:
             item.add_marker(pytest.mark.xdist_group(item.module.__name__))
-        item.user_properties.extend(page_properties(item))
 
 
 @pytest.fixture(scope="session", autouse=True)
