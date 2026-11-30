@@ -1,0 +1,14 @@
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX fx:     <http://sparql.xyz/facade-x/ns/>
+PREFIX xyz:    <http://sparql.xyz/facade-x/data/>
+PREFIX ex:     <https://example.org/synthetic-adapter/v1#>
+
+CONSTRUCT {
+  [] ex:novelty ?novelty .
+}
+WHERE {
+  ?exampleRecord a fx:root, xyz:ExampleRecord ;
+    ?slot ?element .
+  ?element a xyz:Novelty ;
+    rdf:_1 ?novelty .
+}

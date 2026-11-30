@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExampleRecordSet>
+  <ExampleRecord Accession="EX000011" Version="1">
+    <Label>a record whose novelty its mapping reads from its record table</Label>
+    <Novelty>first</Novelty>
+  </ExampleRecord>
+  <ExampleRecord Accession="EX000012" Version="1">
+    <Label>a second record, whose record table holds its own novelty alone</Label>
+    <Novelty>second</Novelty>
+  </ExampleRecord>
+</ExampleRecordSet>

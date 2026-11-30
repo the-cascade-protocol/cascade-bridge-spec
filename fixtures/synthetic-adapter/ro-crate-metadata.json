@@ -16,6 +16,7 @@
       "bridge:mapping": "bridge:mapping",
       "bridge:findingsQuery": "bridge:findingsQuery",
       "bridge:documentTableQuery": "bridge:documentTableQuery",
+      "bridge:recordTableQuery": "bridge:recordTableQuery",
       "bridge:gapScheme": "bridge:gapScheme",
       "bridge:table": "bridge:table",
       "bridge:detectQuery": "bridge:detectQuery",
@@ -98,6 +99,9 @@
       "bridge:documentTableQuery": {
         "@id": "in/example-table.rq"
       },
+      "bridge:recordTableQuery": {
+        "@id": "in/example-record-table.rq"
+      },
       "bridge:gapScheme": {
         "@id": "vocab/example-gaps.ttl"
       },
@@ -142,6 +146,9 @@
         },
         {
           "@id": "in/example-table.rq"
+        },
+        {
+          "@id": "in/example-record-table.rq"
         },
         {
           "@id": "in/example-repeated-accession.rq"
@@ -207,6 +214,11 @@
     },
     {
       "@id": "in/example-table.rq",
+      "@type": "File",
+      "encodingFormat": "application/sparql-query"
+    },
+    {
+      "@id": "in/example-record-table.rq",
       "@type": "File",
       "encodingFormat": "application/sparql-query"
     },
