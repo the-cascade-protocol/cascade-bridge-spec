@@ -140,23 +140,42 @@ not_fed() {
   done
 }
 
+has_build() {
+  # The build-<commit> release exists and holds the package: publish makes the release before it uploads the file.
+  gh release view "build-$1" -R "$owner/cascade-bridge-rs" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx cascade-bridge.tgz
+}
+
 release_commit() {
   # The engine checkout's head where it has a build, else the newest of the last 30 commits of the engine's default branch that has one.
   local sha
   for sha in "$1" $(gh api "repos/$owner/cascade-bridge-rs/commits?sha=main&per_page=30" --jq '.[].sha' 2>/dev/null || true); do
-    if gh release view "build-$sha" -R "$owner/cascade-bridge-rs" >/dev/null 2>&1; then echo "$sha"; return 0; fi
+    if has_build "$sha"; then echo "$sha"; return 0; fi
   done
   return 1
+}
+
+download_package() {
+  # download_package <commit> <directory>: up to 4 tries, 5 then 10 then 20 seconds apart; one line says what failed.
+  local tries=0 wait=5 answer
+  until answer=$(gh release download "build-$1" -R "$owner/cascade-bridge-rs" -p cascade-bridge.tgz -D "$2" 2>&1); do
+    tries=$((tries + 1))
+    if [ "$tries" -ge 4 ]; then
+      echo "::error::asked for cascade-bridge.tgz of the build-$1 release of $owner/cascade-bridge-rs; gh answered \"$(echo "$answer" | tr '\n' ' ')\"; $tries tries"
+      exit 1
+    fi
+    sleep "$wait"
+    wait=$((wait * 2))
+  done
 }
 
 package() {
   local wanted waited=0 found
   if [ "$repository" = cascade-bridge-rs ]; then
     wanted="${PULL_REQUEST_HEAD:-${GITHUB_SHA:?}}"
-    # The engine's publish workflow builds this commit; it is waited for, up to 15 minutes.
-    until gh release view "build-$wanted" -R "$owner/cascade-bridge-rs" >/dev/null 2>&1; do
+    # The engine's publish workflow builds this commit (35 seconds on recent pushes); the release and its file are waited for, up to 15 minutes.
+    until has_build "$wanted"; do
       if [ "$waited" -ge 900 ]; then
-        echo "::error::no build-$wanted release of $owner/cascade-bridge-rs after 15 minutes"
+        echo "::error::asked for cascade-bridge.tgz in the build-$wanted release of $owner/cascade-bridge-rs; none after 15 minutes ($((waited / 20)) tries)"
         exit 1
       fi
       sleep 20
@@ -177,7 +196,7 @@ package() {
   fi
   local temp
   temp=$(mktemp -d)
-  gh release download "build-$found" -R "$owner/cascade-bridge-rs" -p cascade-bridge.tgz -D "$temp"
+  download_package "$found" "$temp"
   local digest expected
   digest=$(sha256sum "$temp/cascade-bridge.tgz" | cut -d' ' -f1)
   expected=$(gh release view "build-$found" -R "$owner/cascade-bridge-rs" --json assets --jq '[.assets[] | select(.name == "cascade-bridge.tgz") | .digest][0]')
