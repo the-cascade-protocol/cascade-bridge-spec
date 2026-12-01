@@ -3,6 +3,19 @@
 The Cascade Bridge Specification: the contract every Cascade Bridge Adapter and
 every Bridge follows. DRAFT; no compatibility is promised before a numbered v1.
 
+## Documentation is a defect until proven otherwise
+
+Anything that restates something else goes stale, so the default is to write
+nothing. What something is and what it must do is carried, in this order, by:
+
+1. **A name** that makes a comment unnecessary: a term, a field, a function, a file.
+2. **Structure**: the crate, the directory layout, a shape's constraints.
+3. **A test** whose name is the sentence and whose assertion is the specification.
+4. **A shape's `sh:message`**, because a failing run prints it.
+5. **Prose**, only for what none of the above can hold, and as short as it goes.
+
+So:
+
 - **No comment, docstring, `rdfs:comment` or `sh:description` that restates a
   name, a signature, a constraint or another file.** Rename instead. A term
   whose name says what it is needs no `rdfs:comment`; cardinality is the shape's.
