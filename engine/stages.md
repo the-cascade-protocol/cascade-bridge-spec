@@ -1,20 +1,19 @@
 # Engine stages
 
-The stages a Bridge runs around an adapter's mapping, named by their Enterprise
-Integration Pattern (Hohpe and Woolf, 2003). The Bridge owns the stages; the
+The stages a Bridge runs around an adapter's mapping. The Bridge owns the stages; the
 adapter contributes data to them through these terms.
 
-| stage | Enterprise Integration Pattern | the adapter contributes |
-|---|---|---|
-| read and chunk | **Splitter** | `bridge:elementNameOfEachRecord`, `bridge:jsonPathOfEachRecord`, `bridge:elementNameBreakingText`, `bridge:liftsPositionAmongSameNamedSiblings` |
-| transform | **Message Translator** | `bridge:mapping`, `bridge:table`, `bridge:recordTableQuery` |
-| Cascade RDF as target | **Canonical Data Model** | `bridge:vocabulary`, `bridge:cascadeVocabularyRepository`, `bridge:vocabularyFile` |
-| link records | **Aggregator** | `bridge:documentTableQuery`: a link within one source record is a name the mapping mints, and to any other record, in the document or not, that record's computed name |
-| name versions, write arrivals | **Message History** | each version, linked to its record by `prov:specializationOf`, and the source's version metadata on its arrival |
-| check, validate | **Message Validator** | `bridge:sourceSchema`, `bridge:documentSchema` |
-| findings | **Invalid Message Channel** | `bridge:findingsQuery`, and a mapping's refusals: `bridge:gap`, `bridge:at` |
-| re-import as no-op | **Idempotent Receiver** | nothing: a pod writer's re-import checks (the same document, the same source version, the same version as the current one) make it one |
-| vendor quirks | **Normalizer** | a normalising pass per vendor, where the format has vendors |
+| stage | the adapter contributes |
+|---|---|
+| read and chunk | `bridge:elementNameOfEachRecord`, `bridge:jsonPathOfEachRecord`, `bridge:elementNameBreakingText`, `bridge:liftsPositionAmongSameNamedSiblings` |
+| transform | `bridge:mapping`, `bridge:table`, `bridge:recordTableQuery` |
+| Cascade RDF as target | `bridge:vocabulary`, `bridge:cascadeVocabularyRepository`, `bridge:vocabularyFile` |
+| link records | `bridge:documentTableQuery`: a link within one source record is a name the mapping mints, and to any other record, in the document or not, that record's computed name |
+| name versions, write arrivals | each version, linked to its record by `prov:specializationOf`, and the source's version metadata on its arrival |
+| check, validate | `bridge:sourceSchema`, `bridge:documentSchema` |
+| findings | `bridge:findingsQuery`, and a mapping's refusals: `bridge:gap`, `bridge:at` |
+| re-import as no-op | nothing: a pod writer's re-import checks (the same document, the same source version, the same version as the current one) make it one |
+| vendor quirks | a normalising pass per vendor, where the format has vendors |
 
 - **Validation reports; it never refuses.** A source record that fails its
   schema is a finding, and the record still goes through.

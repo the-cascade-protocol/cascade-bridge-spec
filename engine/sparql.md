@@ -59,9 +59,7 @@ lift to `application/json` and a media type with the `+json` suffix
   order, joined by one line feed (U+000A): no line feed stands at either end,
   and two never stand together. With `td` and `tr` named,
   `<tr><td>A</td> <td>B</td></tr>` holds `"A\nB"`; with `sup` not named,
-  `m<sup>2</sup>` holds `"m2"`. An element's text content and its text with
-  element breaks are both written, the one for reading a single element's text
-  exactly, the other for reading a passage of many.
+  `m<sup>2</sup>` holds `"m2"`.
 - **An attachment in base64**, an element whose `representation` attribute is
   `B64`, as HL7 V3's `ED` writes one, also carries
   `bridge:textDecodedFromBase64`, a plain string literal of its octets decoded,

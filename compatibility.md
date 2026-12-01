@@ -73,9 +73,7 @@ used as it is instead.
 
 ## Which version of each repository a run uses
 
-Picked when the run starts, as Zuul checks out a job's required projects
-([project gating](https://zuul-ci.org/docs/zuul/latest/gating.html),
-[job configuration](https://zuul-ci.org/docs/zuul/latest/config/job.html)):
+Picked when the run starts:
 
 - the open pull requests reached by `Depends-On:` lines, from the description of
   the pull request under test and then from each named pull request's own, each
@@ -102,8 +100,7 @@ The repository under test is the checkout of the pull request under test, with
 the head of each pull request of that repository it names on a `Depends-On:`
 line, and each one those name there in turn, merged into it in the order of
 their numbers, at the head the run read: open, or merged since the run's event.
-So a cycle within one repository is tested as the set that will land, as Zuul
-tests a change with those ahead of it. A pull request of that repository reached
+A pull request of that repository reached
 only through another repository's is not merged in and is listed as not used,
 so a vocabulary pull request two runtime pull requests both follow does not
 bundle them: to test pull requests of one repository together, name each other
@@ -119,10 +116,7 @@ A pull request merges only once every pull request it names directly has merged,
 or names it back, directly or through others, and has passed every check but its
 own merge gate. A cycle merges only once every pull request it names outside
 itself has merged. While a member's checks are still running and none has failed,
-the gate waits for them. Pull requests naming each other are how a breaking change
-across an engine and an adapter lands, as Zuul's
-[circular dependencies](https://zuul-ci.org/docs/zuul/latest/config/queue.html)
-allow.
+the gate waits for them.
 
 ## A repository that installs another's package or reads its files
 

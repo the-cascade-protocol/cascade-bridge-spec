@@ -5,10 +5,7 @@ An adapter is a package of data for one XML or JSON source format, with no code 
 | to find out | look at |
 |---|---|
 | what a working package looks like, to copy | [`../fixtures/synthetic-adapter/`](../fixtures/synthetic-adapter/) for XML, [`../fixtures/synthetic-json-adapter/`](../fixtures/synthetic-json-adapter/) for JSON |
-| what is checked, one requirement per file | [`profile/must/`](profile/must/) |
-| how each requirement behaves, one test per rule | [`../tests/adapter_profile/`](../tests/adapter_profile/), `test_<requirement>.py` |
 | whether your package passes | [`validation.md`](validation.md) |
-| what a term means | [`../vocab/bridge.ttl`](../vocab/bridge.ttl) |
 | what your queries run over | [`../engine/sparql.md`](../engine/sparql.md) |
 
 A failing run prints what was wanted. The rest of this directory is what none of
@@ -100,9 +97,3 @@ How a document's nodes match the lines, and what a Bridge counts of the rest, is
 [`../scripts/adapter_explorer.py`](../scripts/adapter_explorer.py) builds a page from a git checkout of an adapter: a page
 for each type its list of carried fields names, with the lines of the list that begin with the type, and its gaps. It
 reads only the files the crate names, so what the page lacks is fixed in the adapter's list.
-
-    python3 scripts/adapter_explorer.py <adapter> --repository https://github.com/<owner>/<adapter> \
-        --report <conformance report URL> --out <empty folder>
-
-Under a line, the page shows what the names of the adapter's tests (`tests/**/*.test.*js`) that begin
-with the line say after it.
