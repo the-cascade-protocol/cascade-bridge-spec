@@ -105,18 +105,26 @@ A row:
 
 | member | what it says |
 |---|---|
-| `path` | where the value is: a JSONPath ([RFC 9535](https://www.rfc-editor.org/rfc/rfc9535)), or for XML a path of element names with slashes, `@name` an attribute, `text()` an element's text, and `name[]` the children of that name together as one list. A list of paths reads the first that reaches a value. Without it, the record itself. |
+| `path` | where the value is: a JSONPath ([RFC 9535](https://www.rfc-editor.org/rfc/rfc9535)), or for XML a path of element names with slashes, `@name` an attribute, `text()` an element's text, `name[]` the children of that name together as one list, and `name[path=value]` the children of that name that have that value at that path, as `observation[templateId/@root=1.2.3]`. A list of paths reads the first that reaches a value. Without it, the record itself. |
 | `predicate` | the predicate the value is written with |
 | `rule` | the rule that reads the value, by name |
 | `with` | what the rule is given |
 | `gap` | the gap a value the rule refuses is reported under |
 | `gaps` | for a rule that reports several things, the gap of each, by the name the rule reports it under |
 | `on` | what the statement is about: `version` (the default), `record` or `arrival` |
+| `together` | `true` where the rule reads everything the path reaches at once, as one list, in place of each value in turn |
 
 A row with a gap and no predicate writes nothing and only reports. Every gap an adapter reports is named in its
-tables. The rules both adapters use, each with its vectors, are in the
-[converter](https://github.com/the-cascade-protocol/cascade-bridge-rs); a rule one format alone needs is in its
-adapter.
+tables.
+
+The rules every adapter has, each with its vectors, are in the
+[converter](https://github.com/the-cascade-protocol/cascade-bridge-rs): `text`, `said`, `first`, `whole-number`,
+`boolean`, `one-of`, `read-as`, `stated` and `not-carried`. `read-as` reads a written word as another, by the row's
+`values`: `INT=prescribed EVN=reportedUse`. A rule one format alone needs is in its adapter.
+
+A rule says which members of the value it reads, each a path of member names with slashes; a number in one is a
+place in the list before it, from 0, so `value/0/originalText` is the first value's alone. From that and the rows'
+paths the converter works out the places of a document nothing carries.
 
 ## Findings
 
