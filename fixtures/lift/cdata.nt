@@ -1,4 +1,0 @@
-_:t <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://sparql.xyz/facade-x/ns/root> .
-_:t <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://sparql.xyz/facade-x/data/t> .
-_:t <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> "a<b> & </b>c" .
-_:t <https://dom.spec.whatwg.org/#dom-node-textcontent> "a<b> & </b>c" .

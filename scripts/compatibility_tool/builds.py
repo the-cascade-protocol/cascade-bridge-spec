@@ -1,6 +1,8 @@
 """A producer's package build, picked for a repository that installs it: the newest build of the producer's default
 branch, or the build of the pull request a Depends-On: line names."""
 
+import base64
+import binascii
 import fnmatch
 import hashlib
 import io
@@ -13,13 +15,17 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from compatibility_tool import git, github, picking, releases
+from compatibility_tool import git, github, picking
 from compatibility_tool.console import Stop, note
 
+TAG = "build-{commit}"
 TAGS = "refs/tags/build-"
 PACKAGE_BUILDS = "package-builds"
 COMMIT_IN_A_NAME = re.compile(r"-commit-([0-9a-f]{40})\b")
 GITHUB_DIGEST = re.compile(r"^(sha256|sha384|sha512):([0-9a-f]+)$")
+SUBRESOURCE_INTEGRITY = re.compile(r"\b(sha256|sha384|sha512)-([A-Za-z0-9+/]+={0,2})")
+HEX_SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
+DOWNLOAD_TIMEOUT_SECONDS = 60
 HISTORY = 100
 ARTIFACT = "package"
 POLL_SECONDS = 30
@@ -35,6 +41,28 @@ class Picked:
     path: Path
     commit: str
     how: str
+
+
+def digests(notes):
+    """Each integrity the notes give, wherever in a line, and each SHA-256 in hex given as a line's value. A value
+    whose length is not its algorithm's, as hex read as base64 is, is no integrity."""
+    for line in (notes or "").splitlines():
+        for algorithm, encoded in SUBRESOURCE_INTEGRITY.findall(line):
+            try:
+                digest = base64.b64decode(encoded, validate=True)
+            except binascii.Error:
+                continue
+            if len(digest) == hashlib.new(algorithm).digest_size:
+                yield algorithm, digest
+        _, _, value = line.partition(":")
+        if HEX_SHA256.match(value.strip()):
+            yield "sha256", bytes.fromhex(value.strip())
+
+
+def download(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "cascade-compatibility"})
+    with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as answer:
+        return answer.read()
 
 
 def matching(names, pattern):
@@ -70,7 +98,7 @@ def github_digest_checked(data, name, digest, uploaded):
 
 def integrity_checked(data, asset, notes, tag):
     name = asset["name"]
-    given = list(releases.digests(notes))
+    given = list(digests(notes))
     noted = None
     if given:
         noted = next(
@@ -151,7 +179,7 @@ def build_of(api, path, commit, tagged, shelf, shelved, pattern):
     """The tag, release, asset and where it is, of the commit's build holding a file of that name; None where its
     build holds none."""
     if commit in tagged:
-        tag = releases.TAG.format(commit=commit)
+        tag = TAG.format(commit=commit)
         release = api.read(f"repos/{path}/releases/tags/{tag}", f"{path}'s release {tag}")
         assets = {str(asset.get("name")): asset for asset in release.get("assets") or []}
         if matching(assets, pattern):
@@ -186,7 +214,7 @@ def of_the_default_branch(api, url, path, pattern, into):
         tag, release, asset, where = found
         if steps:
             where = f"{where}, {behind(steps, head, lacking, pattern)}"
-        data = releases.download(asset["browser_download_url"])
+        data = download(asset["browser_download_url"])
         checked = integrity_checked(data, asset, release.get("body"), tag)
         return Picked(
             saved(data, asset["name"], into), commit, f"the newest build of its default branch, {where}; {checked}"
@@ -211,11 +239,11 @@ def without_a_token_past_github(api, url):
         },
     )
     try:
-        with urllib.request.build_opener(Unfollowed).open(request, timeout=releases.DOWNLOAD_TIMEOUT_SECONDS) as answer:
+        with urllib.request.build_opener(Unfollowed).open(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as answer:
             return answer.read()
     except urllib.error.HTTPError as error:
         if error.code in (301, 302, 303, 307, 308) and error.headers.get("Location"):
-            return releases.download(error.headers["Location"])
+            return download(error.headers["Location"])
         raise Stop(f"{url} could not be downloaded: {github.unreadable(error).said}") from error
 
 

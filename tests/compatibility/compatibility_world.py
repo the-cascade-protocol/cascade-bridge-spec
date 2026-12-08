@@ -2,7 +2,6 @@ import contextlib
 import io
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -14,32 +13,21 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from compatibility_tool import bootstrap, cli, library, validate
+from compatibility_tool import bootstrap, cli
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOL = ROOT / "scripts" / "compatibility.py"
-SYNTHETIC_ADAPTER = ROOT / "fixtures" / "synthetic-adapter"
-SYNTHETIC_VOCABULARIES = ROOT / "fixtures" / "synthetic-vocabularies"
-FAKE_ENGINE = ROOT / "fixtures" / "fake-engine"
 FAKE_RUNTIME = ROOT / "fixtures" / "fake-runtime"
-BRIDGE = "example-bridge"
 CONTEXT_IRI = "https://ns.cascadeprotocol.org/bridge/v1-draft/compatibility.jsonld"
 OWNER = "the-cascade-protocol"
 TOKEN = "the job's token"
 ADAPTER_URL = f"https://github.com/{OWNER}/adapter"
-CRATE = "ro-crate-metadata.json"
 MATCHING = "main, the branch matching the pull request's target"
 NOWHERE = "https://example.invalid/gone.git"
-VECTORS_ONLY_THESE_TESTS_READ = ("lift", "naming", "versioning")
 
 VOCABULARY = "spec"
-VOCABULARY_OWNER = "the-cascade-protocol"
-VOCABULARY_PATH = f"{VOCABULARY_OWNER}/{VOCABULARY}"
+VOCABULARY_PATH = f"{OWNER}/{VOCABULARY}"
 VOCABULARY_URL = f"https://github.com/{VOCABULARY_PATH}"
-AN_ONTOLOGY = "ontologies/example/v1/example.ttl"
-ITS_SHAPES = "ontologies/example/v1/example.shapes.ttl"
-VOCABULARY_FILES = (AN_ONTOLOGY, ITS_SHAPES)
-CRATES_NAMING_THE_VOCABULARY = (("adapter", "."), ("cascade-bridge-spec", "fixtures/synthetic-adapter"))
 
 SETTINGS = (
     "user.name=compatibility tests",
@@ -70,83 +58,25 @@ def publish(origins, name, fill, owner=OWNER):
 
 def specification(path):
     """What a run fetches and runs the checks from: this working tree, uncommitted edits included."""
-
-    def ignored(directory, names):
-        unread = VECTORS_ONLY_THESE_TESTS_READ if Path(directory) == ROOT / "fixtures" else ()
-        return {name for name in names if name == "__pycache__" or name in unread}
-
-    for directory in ("scripts", "vocab", "shapes", "adapter", "engine", "fixtures"):
-        shutil.copytree(ROOT / directory, path / directory, ignore=ignored)
+    shutil.copytree(ROOT / "scripts", path / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy(ROOT / "pyproject.toml", path / "pyproject.toml")
 
 
-def vocabulary(path):
-    """the-cascade-protocol/spec as this world serves it: the ontologies and shapes an adapter names files of."""
-    shutil.copytree(SYNTHETIC_VOCABULARIES, path, dirs_exist_ok=True)
-
-
-def name_vocabulary(crate_file, url, files=VOCABULARY_FILES):
-    """An adapter's crate, naming a vocabulary repository and the files it reads there."""
-    document = json.loads(crate_file.read_text(encoding="utf-8"))
-    document["@context"][1]["bridge:vocabularyFile"] = "bridge:vocabularyFile"
-    root = next(entity for entity in document["@graph"] if entity["@id"] == "./")
-    named = url
-    was = root["bridge:cascadeVocabularyRepository"]["@id"]
-    root["bridge:cascadeVocabularyRepository"] = {"@id": named}
-    root["bridge:vocabularyFile"] = list(files)
-    root["hasPart"] = [{"@id": named} if part == {"@id": was} else part for part in root["hasPart"]]
-    for entity in document["@graph"]:
-        if entity["@id"] == was:
-            entity["@id"] = named
-    crate_file.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8", newline="")
+def readme(path):
+    (path / "README.md").write_text(f"{path.name}\n", encoding="utf-8")
 
 
 def publish_origins(origins):
     origins.mkdir(parents=True)
-    commits = {}
-    commits["cascade-bridge-spec"] = publish(origins, "cascade-bridge-spec", specification)
-    commits[VOCABULARY] = publish(origins, VOCABULARY, vocabulary, owner=VOCABULARY_OWNER)
-    commits["adapter"] = publish(
-        origins, "adapter", lambda path: shutil.copytree(SYNTHETIC_ADAPTER, path, dirs_exist_ok=True)
-    )
-
-    def engine(path):
-        shutil.copytree(FAKE_ENGINE, path, dirs_exist_ok=True)
-        write_compatibility(path, engine_document([]))
-
-    commits["engine"] = publish(origins, "engine", engine)
-    commits.update(name_the_vocabulary(origins))
+    commits = {
+        "cascade-bridge-spec": publish(origins, "cascade-bridge-spec", specification),
+        VOCABULARY: publish(origins, VOCABULARY, readme),
+        "adapter": publish(origins, "adapter", readme),
+    }
     for name in commits:
         # Every world copies these origins, and one pack copies faster than a file per object.
-        git("repack", "-a", "-d", "-q", cwd=origin_of(origins, name))
+        git("repack", "-a", "-d", "-q", cwd=origins / OWNER / name)
     return commits
-
-
-def origin_of(origins, name):
-    return origins / (VOCABULARY_OWNER if name == VOCABULARY else OWNER) / name
-
-
-def name_the_vocabulary(origins):
-    """Every adapter crate in these origins names this world's the-cascade-protocol/spec."""
-    heads = {}
-    for name, relative in CRATES_NAMING_THE_VOCABULARY:
-        origin = origin_of(origins, name)
-        name_vocabulary(origin / relative / CRATE, VOCABULARY_URL)
-        if name == "cascade-bridge-spec":
-            describe_the_repository(origin, VOCABULARY_URL)
-        git("add", "-A", cwd=origin)
-        git("commit", "-q", "--allow-empty", "-m", "the vocabulary this adapter reads", cwd=origin)
-        heads[name] = git("rev-parse", "HEAD", cwd=origin)
-    return heads
-
-
-def describe_the_repository(specification, url):
-    """The library's description of the synthetic adapter follows the crate the world rewrote."""
-    described = specification / "fixtures" / "library" / "synthetic-adapter.described.ttl"
-    named = re.compile(r"bridge:cascadeVocabularyRepository <[^>]*>")
-    text = described.read_text(encoding="utf-8")
-    assert named.search(text), text
-    described.write_text(named.sub(f"bridge:cascadeVocabularyRepository <{url}>", text), encoding="utf-8", newline="")
 
 
 def depends_on(repository, number, owner=OWNER):
@@ -158,35 +88,14 @@ def write_compatibility(directory, document):
     (directory / "compatibility.json").write_text(json.dumps(body, indent=2) + "\n", encoding="utf-8", newline="")
 
 
-def a_host(name="native", canned="passed", **overrides):
+def a_host(name="node", canned="passed", **overrides):
     host = {
         "name": name,
         "setup": [sys.executable, "-c", "pass"],
-        "command": [sys.executable, "engine.py", "--canned", canned],
+        "command": [sys.executable, "runtime.py", "--canned", canned],
     }
     host.update(overrides)
     return {key: value for key, value in host.items() if value is not None}
-
-
-def engine_document(must_pass_with, canned="passed", host=(), **overrides):
-    """One host, native, unless hosts are given; a setup or command override is that one host's."""
-    if host == ():
-        in_the_host = {key: overrides.pop(key) for key in ("setup", "command") if key in overrides}
-        host = [a_host(canned=canned, **in_the_host)]
-    document = {"host": host, "mustPassWith": must_pass_with}
-    document.update(overrides)
-    return {key: value for key, value in document.items() if value is not None}
-
-
-def writing(directory, report):
-    """A host's command that writes this report wherever its `--earl` says."""
-    script = directory / "write_report.py"
-    script.write_text(
-        "import pathlib, sys\n"
-        f"pathlib.Path(sys.argv[sys.argv.index('--earl') + 1]).write_text({report!r}, encoding='utf-8')\n",
-        encoding="utf-8",
-    )
-    return [sys.executable, str(script)]
 
 
 class PullRequests:
@@ -403,7 +312,7 @@ class World:
         return self.origin(name).as_uri()
 
     def origin(self, name):
-        return origin_of(self.origins, name)
+        return self.origins / OWNER / name
 
     def clone(self, name):
         path = self.workspace / name
@@ -438,60 +347,43 @@ class World:
         self.pull_requests.open(name, number, body=body, base=base, head=head, state=state, merged=merged, fork=fork)
         return head
 
-    def engine(self, must_pass_with, canned="passed", **overrides):
-        engine = self.clone("engine")
-        write_compatibility(engine, engine_document(must_pass_with, canned, **overrides))
-        return engine
-
-    def engine_under_test(self, body="Some description.\n", base="main", **overrides):
-        self.pull_request("engine", 1, body=body, base=base)
-        return self.engine([self.url("adapter")], **overrides), self.event(1)
-
     def offline(self):
         """Every clone's origin points nowhere: a local run reaches no network."""
         for clone in self.workspace.iterdir():
-            git("remote", "set-url", "origin", NOWHERE, cwd=clone)
+            if (clone / ".git" / "config").is_file() and "origin" in git("remote", cwd=clone).split():
+                git("remote", "set-url", "origin", NOWHERE, cwd=clone)
 
-    def engine_beside_adapter(self, canned="passed", **overrides):
-        engine = self.engine([self.url("adapter")], canned, **overrides)
-        self.clone("adapter")
-        self.clone(VOCABULARY)
-        self.offline()
-        return engine
-
-    def adapter_beside_engine(self, engine_document=None):
-        adapter = self.clone("adapter")
-        write_compatibility(adapter, {"mustPassWith": [self.url("engine")]})
-        engine = self.clone("engine")
-        if engine_document is not None:
-            write_compatibility(engine, engine_document)
-        self.clone(VOCABULARY)
-        self.offline()
-        return adapter
-
-    def runtime(self, canned="passed"):
+    def runtime(self, canned="passed", **host):
         """A runtime naming this world's vocabulary and adapter."""
         runtime = self.workspace / "runtime"
         shutil.copytree(FAKE_RUNTIME, runtime)
-        write_compatibility(
-            runtime, {"host": [a_host("node", command=[sys.executable, "runtime.py", "--canned", canned])]}
-        )
+        write_compatibility(runtime, {"host": [a_host(canned=canned, **host)]})
         named = {"vocabulary": {"repository": VOCABULARY_URL}, "adapters": [{"repository": ADAPTER_URL}]}
         (runtime / "cascade-runtime.json").write_text(json.dumps(named, indent=2) + "\n", encoding="utf-8", newline="")
         git("init", "-q", "-b", "main", str(runtime))
         git("add", "-A", cwd=runtime)
         git("commit", "-q", "-m", "runtime: first", cwd=runtime)
+        git("config", "uploadpack.allowAnySHA1InWant", "true", cwd=runtime)
         return runtime
 
     def runtime_origin(self):
         """The runtime as a repository a run clones, rather than a checkout beside the one under test."""
         shutil.move(self.runtime(), self.origin("runtime"))
 
-    def runtime_under_test(self, body="", canned="passed"):
-        self.pull_request("runtime", 1, body=body)
-        return self.runtime(canned), self.ci(repository="runtime", event=self.event(1, repository="runtime"))
+    def runtime_under_test(self, body="Some description.\n", canned="passed", base="main", **host):
+        """Pull request #1 of the runtime, checked out, and its event."""
+        self.pull_request("runtime", 1, body=body, base=base)
+        return self.runtime(canned, **host), self.event(1)
 
-    def event(self, number, repository="engine"):
+    def runtime_beside_what_it_names(self, canned="passed", **host):
+        """A runtime with a clone of each repository it names beside it, for a local run."""
+        runtime = self.runtime(canned, **host)
+        self.clone("adapter")
+        self.clone(VOCABULARY)
+        self.offline()
+        return runtime
+
+    def event(self, number, repository="runtime"):
         pull = self.pull_requests.get(repository, number)
         path = self.root / "event.json"
         body = {"pull_request": {"number": number, "base": {"ref": pull["base"]["ref"]}}}
@@ -506,7 +398,6 @@ class World:
             TEMP=temporary,
             TMP=temporary,
             PYTHONIOENCODING="utf-8",
-            # A digested fixture is bytes: a checkout that rewrote its line endings is a different file.
             GIT_CONFIG_COUNT="1",
             GIT_CONFIG_KEY_0="core.autocrlf",
             GIT_CONFIG_VALUE_0="false",
@@ -522,14 +413,13 @@ class World:
             "CASCADE_GITHUB_TOKEN",
             "CASCADE_CHECK_RUN_ID",
             "CASCADE_CHECKOUT_ONLY",
-            "CASCADE_REPORT_ARTIFACT",
             "GITHUB_RUN_ID",
         ):
             environment.pop(name, None)
         environment.update({key: str(value) for key, value in extra.items()})
         return environment
 
-    def ci(self, repository="engine", event=None, branch="main", gate=None, ref_type="branch", names_default=True):
+    def ci(self, repository="runtime", event=None, branch="main", gate=None, ref_type="branch", names_default=True):
         """The variables a workflow run gives the tooling; a run with no pull request event has the repository in its
         event, and with it the default branch, unless it is a scheduled one (names_default=False)."""
         if event is None and names_default:
@@ -554,21 +444,12 @@ class World:
         return variables
 
     def tool(
-        self,
-        subject,
-        expected=0,
-        check=None,
-        interpreter=None,
-        in_a_process=False,
-        library_cases=False,
-        checkout_only=False,
-        **variables,
+        self, subject, expected=0, check=None, interpreter=None, in_a_process=False, checkout_only=False, **variables
     ):
         """The tool's run, in this Python unless the test is about a process: then as a caller's workflow starts it.
 
-        In this Python the run does not hop to the version it picks, which holds this checkout's code, does not
-        lint an adapter with rocrate-validator, and runs the library cases only where the test asks; a run in a
-        process does all three.
+        In this Python the run does not hop to the version it picks, which holds this checkout's code; a run in a
+        process does.
         """
         argv = [str(subject), "--results", str(self.results)]
         if check:
@@ -588,11 +469,11 @@ class World:
             )
             status, said = run.returncode, run.stdout + run.stderr
         else:
-            status, said = self.in_this_python(argv, environment, library_cases)
+            status, said = self.in_this_python(argv, environment)
         assert status == expected, f"exited {status}, {expected} expected\n{said}"
         return said
 
-    def in_this_python(self, argv, environment, library_cases):
+    def in_this_python(self, argv, environment):
         printed = io.TextIOWrapper(io.BytesIO(), encoding="utf-8", errors="replace")
         was = dict(os.environ)
         try:
@@ -602,9 +483,6 @@ class World:
                 patch.setattr(sys, "stderr", printed)
                 patch.setattr(tempfile, "tempdir", None)
                 patch.setattr(bootstrap, "hop", lambda spec, directory, options: None)
-                patch.setattr(validate, "lint_adapter", lambda directory, spec: True)
-                if not library_cases:
-                    patch.setattr(library, "run", lambda directory, record, options, set_up: None)
                 status = cli.main("", argv)
         finally:
             os.environ.clear()

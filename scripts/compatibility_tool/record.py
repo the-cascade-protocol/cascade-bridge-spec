@@ -17,9 +17,7 @@ class Role(Enum):
     UNDER_TEST = "under test"
     SPECIFICATION = "specification"
     VOCABULARY = "vocabulary"
-    COUNTERPART = "counterpart"
     NOT_USED = "not used"
-    LIBRARY = "library"
     ADAPTER = "adapter"
     CONFORMANCE = "conformance"
 
@@ -30,15 +28,6 @@ def optional_path(value):
 
 def optional_text(value):
     return None if value is None else str(value)
-
-
-@dataclass(frozen=True)
-class MergedHead:
-    """A named pull request's head, as the run fetched and merged it."""
-
-    commit: str
-    label: str
-    base: str
 
 
 @dataclass
@@ -52,16 +41,12 @@ class Row:
     role: Role
     uncommitted_edits: bool = False
     path: Path | None = None
-    adapter: Path | None = None
     report: Path | None = None
     result: str | None = None
     holds: bool | None = None
     from_named_pull_requests: bool = False
-    merged_heads: tuple[MergedHead, ...] = ()
     pull_request: str | None = None
     host: str | None = None
-    vocabularies: Path | None = None
-    verdict: object = field(default=None, repr=False, compare=False)
 
     @property
     def on_host(self):
@@ -80,14 +65,12 @@ class Row:
             "role": self.role.value,
             "uncommittedEdits": self.uncommitted_edits,
             "path": optional_text(self.path),
-            "adapter": optional_text(self.adapter),
             "report": optional_text(self.report),
             "result": self.result,
             "holds": self.holds,
             "fromNamedPullRequests": self.from_named_pull_requests,
             "pullRequest": self.pull_request,
             "host": self.host,
-            "vocabularies": optional_text(self.vocabularies),
         }
 
     @classmethod
@@ -100,7 +83,6 @@ class Row:
             role=Role(data["role"]),
             uncommitted_edits=data["uncommittedEdits"],
             path=optional_path(data["path"]),
-            adapter=optional_path(data["adapter"]),
             report=optional_path(data["report"]),
             result=data["result"],
             holds=data["holds"],
@@ -108,7 +90,6 @@ class Row:
             from_named_pull_requests=data.get("fromNamedPullRequests", False),
             pull_request=data.get("pullRequest"),
             host=data.get("host"),
-            vocabularies=optional_path(data.get("vocabularies")),
         )
 
 
@@ -117,21 +98,10 @@ class Record:
     directory: Path
     mode: str
     used: list[Row] = field(default_factory=list)
-    started: int | None = None
-    stopped: int | None = None
-
-    @property
-    def counterparts(self):
-        return [entry for entry in self.used if entry.role is Role.COUNTERPART]
-
-    @property
-    def libraries(self):
-        """The engine under test's library, a row for each of its hosts."""
-        return [entry for entry in self.used if entry.role is Role.LIBRARY]
 
     @property
     def conformance(self):
-        """The runtime under test's conformance command, a row for each of its hosts."""
+        """Each runtime's conformance command, a row for each of its hosts."""
         return [entry for entry in self.used if entry.role is Role.CONFORMANCE]
 
     def on_each_host(self, entry, hosts):

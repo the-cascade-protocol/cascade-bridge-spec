@@ -1,0 +1,6 @@
+{
+  "@context": "https://ns.cascadeprotocol.org/bridge/v1-draft/compatibility.jsonld",
+  "host": [
+    { "name": "python", "setup": ["python3", "-c", "pass"], "command": ["python3", "runtime.py"] }
+  ]
+}

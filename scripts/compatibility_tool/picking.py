@@ -169,14 +169,11 @@ def remove(path):
 
 
 def place(url, choice, into):
-    """The repository at its chosen branch, with every named pull request merged in; the heads merged, in order."""
+    """The repository at its chosen branch, with every named pull request merged in."""
     remove(into)  # an earlier run's checkout is not this run's version
     git.clone_branch(url, into, choice.branch, history=bool(choice.merging))
-    heads = []
     for entry in choice.merging:
         head = git.fetch(url, f"refs/pull/{entry.named.number}/head", into)
         conflict = git.merge(into, head, entry.named.label)
         if conflict:
             raise Stop(conflict)
-        heads.append(head)
-    return heads

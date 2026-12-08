@@ -11,15 +11,16 @@ class TestRunningOnADevelopersMachine:
 
     class TestGivenASiblingOnAnotherBranchWithUncommittedEdits:
         def test_is_used_as_it_is(self, world):
-            engine = world.engine_beside_adapter()
+            runtime = world.runtime_beside_what_it_names()
             adapter = world.workspace / "adapter"
             git("checkout", "-q", "-b", "feat/next", cwd=adapter)
             (adapter / "README.md").write_text("an uncommitted edit\n", encoding="utf-8")
 
-            said = world.tool(engine)
+            said = world.tool(runtime)
 
             assert "feat/next" in said
-            assert "uncommitted edits): holds" in said
             assert "a result produced from uncommitted edits is feedback, never evidence" in said
             assert git("symbolic-ref", "--short", "HEAD", cwd=adapter) == "feat/next"
-            assert world.record()["repositories"]["adapter"]["how"] == "the sibling's working tree, on feat/next"
+            row = world.record()["repositories"]["adapter"]
+            assert row["how"] == "the sibling's working tree, on feat/next"
+            assert row["uncommittedEdits"] is True

@@ -1,5 +1,0 @@
-<urn:example:mapping:version> <http://www.w3.org/ns/prov#specializationOf> <urn:uuid:7435b3b8-2d93-8912-9d48-940c5870dc81> .
-<urn:example:mapping:version> <http://example.org/clinical#doseQuantity> "2.00"^^<http://www.w3.org/2001/XMLSchema#decimal> .
-<urn:example:mapping:version> <http://example.org/clinical#doseNumber> "007"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:example:mapping:version> <http://example.org/clinical#primarySource> "1"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:example:mapping:version> <http://example.org/clinical#seriesDoses> "3"^^<http://www.w3.org/2001/XMLSchema#positiveInteger> .

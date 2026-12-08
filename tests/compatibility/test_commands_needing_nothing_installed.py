@@ -17,10 +17,10 @@ class TestRunningTheChecksFromTheVersionARunPicked:
     class TestGivenTheMergeGate:
         def test_runs_with_no_package_installed(self, world):
             world.pull_request("adapter", 7, state="closed", merged=True)
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7))
+            runtime, event = world.runtime_under_test(body=depends_on("adapter", 7))
 
             said = world.tool(
-                engine, check="ready-to-merge", interpreter=WITHOUT_SITE_PACKAGES, **world.ci(event=event)
+                runtime, check="ready-to-merge", interpreter=WITHOUT_SITE_PACKAGES, **world.ci(event=event)
             )
 
             assert "Traceback" not in said

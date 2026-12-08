@@ -1,5 +1,0 @@
-_:record <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://sparql.xyz/facade-x/ns/root> .
-_:record <http://sparql.xyz/facade-x/data/resourceType> "Example" .
-_:record <http://sparql.xyz/facade-x/data/id> "r1" .
-_:record <http://sparql.xyz/facade-x/data/active> "true" .
-_:record <http://sparql.xyz/facade-x/data/count> "2E0" .

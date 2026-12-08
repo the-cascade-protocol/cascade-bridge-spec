@@ -1,9 +1,8 @@
 name: Cascade Bridge start
 description: >-
-  Run the Cascade Bridge Specification's checks on the repository: the adapter
-  lint where it holds a crate, then its compatibility.json's counterparts, or
-  the merge gate. Which version of every repository the run uses is picked
-  when it runs.
+  Run the Cascade Bridge Specification's checks on the repository: the
+  compatibility check its compatibility.json states, or the merge gate. Which
+  version of every repository the run uses is picked when it runs.
 
 inputs:
   path:
@@ -15,9 +14,10 @@ inputs:
     default: ${{ github.event.repository.name }}
   check:
     description: >-
-      compatibility: the adapter lint when the repository holds a crate, then
-      its compatibility.json's counterparts. ready-to-merge: the merge gate,
-      meant to be a required status check.
+      compatibility: in a runtime, its conformance command on the repositories
+      it names; in a repository a runtime reads, each runtime its
+      compatibility.json names. ready-to-merge: the merge gate, meant to be a
+      required status check.
     required: false
     default: compatibility
   checkout-only:
@@ -45,18 +45,6 @@ outputs:
       The path of the EARL report the check wrote, when it wrote exactly one;
       empty when it wrote none or several.
     value: ${{ steps.report.outputs.path }}
-  cases:
-    description: >-
-      The path of report.ctrf.json, the report of each case on each engine
-      host in CTRF, when the check wrote one; empty when it wrote none. It is
-      uploaded as the artifact report-artifact names.
-    value: ${{ steps.report.outputs.cases }}
-  report-artifact:
-    description: >-
-      The name of the artifact that holds report.ctrf.json and the
-      EARL reports: report- and the directory under test. It is not uploaded
-      when the check wrote no report.ctrf.json.
-    value: ${{ steps.artifact.outputs.report }}
 
 runs:
   using: composite
@@ -132,11 +120,9 @@ runs:
       env:
         JOB: ${{ github.job }}
         CHECK: ${{ inputs.check }}
-        REPOSITORY_PATH: ${{ inputs.path }}
       run: |
         set -euo pipefail
         echo "name=${CHECK}-${JOB}-${RANDOM}${RANDOM}" >> "$GITHUB_OUTPUT"
-        echo "report=report-$(basename "${REPOSITORY_PATH}")" >> "$GITHUB_OUTPUT"
 
     - name: place the counterparts to key the install cache
       id: placed
@@ -150,7 +136,6 @@ runs:
         SPEC_REPOSITORY: ${{ steps.specification.outputs.repository }}
         RESULTS: ${{ runner.temp }}/compatibility-placed
         CASCADE_CHECK_RUN_ID: ${{ job.check_run_id }}
-        CASCADE_REPORT_ARTIFACT: ${{ steps.artifact.outputs.report }}
         CASCADE_GITHUB_TOKEN: ${{ inputs.token }}
         GITHUB_TOKEN: ''
         GH_TOKEN: ''
@@ -199,10 +184,9 @@ runs:
         SPEC_REPOSITORY: ${{ steps.specification.outputs.repository }}
         RESULTS: ${{ runner.temp }}/compatibility-${{ inputs.check }}
         CASCADE_CHECK_RUN_ID: ${{ job.check_run_id }}
-        CASCADE_REPORT_ARTIFACT: ${{ steps.artifact.outputs.report }}
         CASCADE_GITHUB_TOKEN: ${{ inputs.token }}
         # Emptied, not omitted: a caller that sets either at workflow or job level
-        # would otherwise hand it to the engines and adapters the run starts.
+        # would otherwise hand it to the runtimes the run starts.
         GITHUB_TOKEN: ''
         GH_TOKEN: ''
       run: |
@@ -248,7 +232,6 @@ runs:
         shopt -s nullglob
         reports=("${RESULTS}/earl"/*.ttl)
         if [ "${#reports[@]}" -eq 1 ]; then echo "path=${reports[0]}" >> "$GITHUB_OUTPUT"; fi
-        if [ -f "${RESULTS}/report.ctrf.json" ]; then echo "cases=${RESULTS}/report.ctrf.json" >> "$GITHUB_OUTPUT"; fi
 
     - name: comment the table the check wrote
       if: always() && github.event.pull_request.number && inputs.checkout-only != 'true'
@@ -283,16 +266,4 @@ runs:
       with:
         name: ${{ steps.artifact.outputs.name }}
         path: ${{ runner.temp }}/compatibility-${{ inputs.check }}
-        if-no-files-found: ignore
-
-    # Under a name of its own, with report.ctrf.json at its root where the hub's fetch looks, and kept to what a reader
-    # of a case wants: the whole results folder, uploaded above, stays for the one who debugs the run.
-    - name: keep the case report
-      if: always() && steps.report.outputs.cases != ''
-      uses: actions/upload-artifact@v7
-      with:
-        name: ${{ steps.artifact.outputs.report }}
-        path: |
-          ${{ runner.temp }}/compatibility-${{ inputs.check }}/report.ctrf.json
-          ${{ runner.temp }}/compatibility-${{ inputs.check }}/earl/
         if-no-files-found: ignore

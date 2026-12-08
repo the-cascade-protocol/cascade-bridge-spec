@@ -1,21 +1,14 @@
 """A runtime: the repositories its cascade-runtime.json names, each picked as a counterpart is, and its conformance
-command run on each host with a folder for each. A vocabulary or an adapter under test is handed in for the one it names."""
+command run on each host with a folder for each. A repository under test that a runtime reads is handed in for the one
+of its name."""
 
 import json
 from dataclasses import replace
 
-from compatibility_tool import engines, picking, placing
+from compatibility_tool import hosts, picking, placing
 from compatibility_tool.console import Stop, report
-from compatibility_tool.document import (
-    FILE,
-    RUNTIME,
-    hosts,
-    is_runtime,
-    is_vocabulary,
-    name_clashes,
-    named_repositories,
-    read_file,
-)
+from compatibility_tool.document import FILE, RUNTIME, is_runtime, name_clashes, named_repositories, read_file
+from compatibility_tool.document import hosts as hosts_of
 from compatibility_tool.github import Unreadable, repository_name, repository_path, url_on_this_server
 from compatibility_tool.record import Role
 
@@ -41,6 +34,7 @@ def place(directory, url, role, options, event, reached):
 
 
 def placed(directory, options, event, api):
+    """Each repository the runtime under test names."""
     listed = counterparts(directory)
     reached = (
         picking.follow(api, event, [url for _, url, _ in listed], options.spec_repository)
@@ -52,52 +46,26 @@ def placed(directory, options, event, api):
 
 
 def named_by(directory, listed, options, event, api):
-    """Each runtime a vocabulary under test names, and each adapter one names, each picked as a counterpart is."""
+    """Each runtime the repository under test names, and each repository one of them names but the one under test."""
     reached = picking.follow(api, event, listed, options.spec_repository) if options.mode == "ci" else []
     rows = []
     for url in listed:
         row = place(directory, url, Role.CONFORMANCE, options, event, reached)
         if not is_runtime(row.path):
-            raise Stop(f"{url} holds no {RUNTIME}, and a vocabulary's {FILE} names runtimes alone")
+            raise Stop(f"{url} holds no {RUNTIME}, and {FILE} names runtimes alone")
         rows.append(row)
-    adapters = list(
-        dict.fromkeys(url for row in rows for _, url, role in counterparts(row.path) if role is Role.ADAPTER)
-    )
-    clashes = name_clashes(directory, [*listed, *adapters], f"{FILE} and the {RUNTIME} of each runtime it names")
+    read = {}
+    for row in rows:
+        for _, url, role in counterparts(row.path):
+            if repository_name(url).casefold() != directory.name.casefold():
+                read.setdefault(url, role)
+    clashes = name_clashes(directory, [*listed, *read], f"{FILE} and the {RUNTIME} of each runtime it names")
     if clashes:
         raise Stop("; ".join(clashes))
     if options.mode == "ci":
-        reached = picking.follow(api, event, [*listed, *adapters], options.spec_repository)
-    rows += [place(directory, url, Role.ADAPTER, options, event, reached) for url in adapters]
+        reached = picking.follow(api, event, [*listed, *read], options.spec_repository)
+    rows += [place(directory, url, role, options, event, reached) for url, role in read.items()]
     return [*rows, *placing.not_used(reached)]
-
-
-def beside_adapter(directory, found, options, event, api):
-    """Each counterpart of an adapter under test that is a runtime, made a runtime to run, with the repositories it
-    names that the run has not placed picked as a counterpart is; the adapter under test is the one it is handed."""
-    runtimes = [row for row in found if row.role is Role.COUNTERPART and row.path is not None and is_runtime(row.path)]
-    if not runtimes:
-        return found
-    placed = [row for row in found if row.path is not None]
-    taken = {directory.name, *(row.name for row in placed)}
-    wanted = {}
-    for row in runtimes:
-        for _, url, role in counterparts(row.path):
-            if repository_name(url) not in taken:
-                wanted.setdefault(url, role)
-    reached = (
-        picking.follow(api, event, [*(row.repository for row in placed), *wanted], options.spec_repository)
-        if options.mode == "ci"
-        else []
-    )
-    rows = [place(directory, url, role, options, event, reached) for url, role in wanted.items()]
-    kept = [
-        replace(row, role=Role.CONFORMANCE, adapter=None, vocabularies=None)
-        if any(row is each for each in runtimes)
-        else row
-        for row in found
-    ]
-    return [*kept, *rows, *placing.not_used(reached)]
 
 
 def folders(runtime, paths):
@@ -118,7 +86,7 @@ def side(pull, name):
 
 def pull_requests(api, into):
     """Every pull request the run read, as it read them with its token, keyed owner/repository/pull/N: null where it
-    could not. A runtime picks what it reads from no checkout by them, as the Bridge's build, with no token of its own."""
+    could not. A runtime picks what it reads from no checkout by them, as an adapter's build, with no token of its own."""
     read = {
         named.label: None
         if isinstance(pull, Unreadable)
@@ -135,7 +103,7 @@ def pull_requests(api, into):
     return into
 
 
-def run(directory, record, options, set_up, api):
+def run(directory, record, options, api):
     """Each host of each runtime the run checks, its conformance command run: a row of its own per host."""
     print("The runtime's conformance command on each host")
     handed = {PULL_REQUESTS: str(pull_requests(api, options.results / "pull-requests.json"))}
@@ -145,6 +113,7 @@ def run(directory, record, options, set_up, api):
     if is_runtime(directory):
         under_test = next(entry for entry in record.used if entry.role is Role.UNDER_TEST)
         record.used.append(replace(under_test, how="its conformance command", role=Role.CONFORMANCE, path=directory))
+    set_up = {}
     index = 0
     for runtime in record.conformance:
         under_test = (
@@ -152,8 +121,8 @@ def run(directory, record, options, set_up, api):
             if is_runtime(directory)
             else {
                 url: directory
-                for _, url, role in counterparts(runtime.path)
-                if (role is Role.VOCABULARY if is_vocabulary(directory) else repository_name(url) == directory.name)
+                for _, url, _ in counterparts(runtime.path)
+                if repository_name(url).casefold() == directory.name.casefold()
             }
         )
         if not under_test and not is_runtime(directory):
@@ -162,8 +131,8 @@ def run(directory, record, options, set_up, api):
                 f"without what is under test"
             )
         folders_handed = folders(runtime.path, {**paths, **under_test})
-        listed = hosts(read_file(runtime.path))
-        problem = engines.unrunnable(listed)
+        listed = hosts_of(read_file(runtime.path))
+        problem = hosts.unrunnable(listed)
         if problem:
             report(False, f"{runtime.path} {problem}, so its conformance command was not run")
             continue
@@ -173,12 +142,12 @@ def run(directory, record, options, set_up, api):
 
 
 def run_on_host(row, host, handed, set_up, earl, env=None):
-    command = engines.prepared(row.path, row.host, host, set_up, "the conformance command")
+    command = hosts.prepared(row.path, row.host, host, set_up)
     if command is None:
         return
     argv = [*command, "--report", str(earl), *handed]
     print(f"  run   {' '.join(argv)}   (in {row.path}, on {row.host})")
-    status = engines.execute(argv, row.path, env)
+    status = hosts.execute(argv, row.path, env)
     if status is None:
         return
     row.report = earl

@@ -11,9 +11,9 @@ class TestRunningTheChecksFromTheVersionARunPicked:
     class TestGivenAVersionPicked:
         def test_runs_the_checks_not_the_version_fetched_to_start(self, world):
             """runs the checks, not the version fetched to start"""
-            engine, event = world.engine_under_test()
+            runtime, event = world.runtime_under_test()
 
-            said = world.tool(engine, in_a_process=True, **world.ci(event=event))
+            said = world.tool(runtime, in_a_process=True, **world.ci(event=event))
 
             assert "the checks run from" in said
             assert str(world.workspace / "cascade-bridge-spec") in said

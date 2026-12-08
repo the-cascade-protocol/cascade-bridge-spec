@@ -4,15 +4,12 @@ from compatibility_tool.console import Stop
 from compatibility_tool.github import repository_name
 
 FILE = "compatibility.json"
-CRATE = "ro-crate-metadata.json"
 RUNTIME = "cascade-runtime.json"
 CONTEXT_IRI = "https://ns.cascadeprotocol.org/bridge/v1-draft/compatibility.jsonld"
-ADAPTER_TYPE = "bridge:Adapter"
 
 VECTORS = ("setup", "command")
-HOST_KEYS = {"name", "release", *VECTORS}
-RELEASE_KEYS = {"asset", "path", "command"}
-TOP_KEYS = {"@context", "host", "mustPassWith", *VECTORS}
+HOST_KEYS = {"name", *VECTORS}
+TOP_KEYS = {"@context", "host", "mustPassWith"}
 PICKED_WHEN_THE_CHECK_RUNS = "which version of it is picked when the check runs"
 
 
@@ -28,25 +25,8 @@ def read_file(directory):
     return read_json(path) if path.is_file() else None
 
 
-def is_vocabulary(directory):
-    """A crate whose root is typed, and not bridge:Adapter: the terms and queries adapters and runtimes read."""
-    if not (directory / CRATE).is_file():
-        return False
-    _, root = crate_root(directory)
-    types = root.get("@type")
-    return bool(types) and ADAPTER_TYPE not in (types if isinstance(types, list) else [types])
-
-
-def is_adapter(directory):
-    return (directory / CRATE).is_file() and not is_vocabulary(directory)
-
-
 def is_runtime(directory):
-    return not (directory / CRATE).is_file() and (directory / RUNTIME).is_file()
-
-
-def kind(directory):
-    return "an adapter" if is_adapter(directory) else "a runtime" if is_runtime(directory) else "an engine"
+    return (directory / RUNTIME).is_file()
 
 
 def named_repositories(directory):
@@ -68,19 +48,6 @@ def named_repositories(directory):
     return named
 
 
-def crate_root(directory):
-    crate = read_json(directory / CRATE)
-    nodes = {node.get("@id"): node for node in crate.get("@graph", [])}
-    return nodes, nodes.get("./") or {}
-
-
-def referenced_id(node, key):
-    value = node.get(key)
-    if isinstance(value, list) and len(value) == 1:
-        value = value[0]
-    return value.get("@id") if isinstance(value, dict) else None
-
-
 def counterparts(document):
     listed = (document or {}).get("mustPassWith")
     return [entry for entry in listed if isinstance(entry, str)] if isinstance(listed, list) else []
@@ -91,30 +58,19 @@ def hosts(document):
     return listed if isinstance(listed, list) else []
 
 
-def vector_problems(node):
-    return [
-        f"{key} is an argument vector, written as a JSON array of strings"
-        for key in VECTORS
-        if key in node and not isinstance(node[key], list)
-    ]
-
-
 def problems_of_keys_and_shapes(document):
     problems = [f"{key} is not a key the context defines" for key in document if key not in TOP_KEYS]
-    problems += vector_problems(document)
     listed = document.get("host", [])
     if not isinstance(listed, list) or not all(isinstance(host, dict) for host in listed):
         problems.append("host is a list of hosts, written as a JSON array of objects, even of one")
     for host in hosts(document):
         if isinstance(host, dict):
             problems += [f"{key} is not a key a host carries" for key in host if key not in HOST_KEYS]
-            problems += vector_problems(host)
-            release = host.get("release", {})
-            if not isinstance(release, dict):
-                problems.append("a host's release is a JSON object")
-                continue
-            problems += [f"{key} is not a key a host's release carries" for key in release if key not in RELEASE_KEYS]
-            problems += vector_problems(release)
+            problems += [
+                f"{key} is an argument vector, written as a JSON array of strings"
+                for key in VECTORS
+                if key in host and not isinstance(host[key], list)
+            ]
     listed = document.get("mustPassWith")
     if "mustPassWith" in document and not isinstance(listed, list):
         problems.append("mustPassWith is a list of repositories, written as a JSON array, even of one")
@@ -146,30 +102,19 @@ def name_clashes(directory, urls, listing="mustPassWith"):
 
 
 def form_problem(directory, document):
-    carried = [key for key in ("host", *VECTORS) if key in document]
-    if is_vocabulary(directory):
-        found = f"{directory} holds a {CRATE} whose root is no {ADAPTER_TYPE}, so it is a vocabulary"
-        if carried:
-            return f"{found}, and a vocabulary's {FILE} carries no {', '.join(carried)}: the runtimes it names are run"
-        return None if counterparts(document) else f"{found}, and a vocabulary's {FILE} names a runtime in mustPassWith"
-    if is_adapter(directory) and carried:
-        return (
-            f"{directory} holds {CRATE}, so it is an adapter, and an adapter's "
-            f"{FILE} carries no {', '.join(carried)}: it is run rather than running anything"
-        )
-    if is_adapter(directory):
-        return None
     if is_runtime(directory):
         found = f"{directory} holds {RUNTIME}, so it is a runtime"
         if "mustPassWith" in document:
             return f"{found}, and a runtime's {FILE} names no mustPassWith: its counterparts are what {RUNTIME} names"
-    else:
-        found = f"{directory} holds no {CRATE}, so it is an engine"
-    if not hosts(document):
-        return f"{found}, and {kind(directory)}'s {FILE} names at least one host"
-    if not all(isinstance(host, dict) and all(key in host for key in VECTORS) for host in hosts(document)):
-        return f"{found}, and each host of it carries setup and command"
-    return None
+        if not hosts(document):
+            return f"{found}, and a runtime's {FILE} names at least one host"
+        if not all(isinstance(host, dict) and all(key in host for key in VECTORS) for host in hosts(document)):
+            return f"{found}, and each host of it carries setup and command"
+        return None
+    found = f"{directory} holds no {RUNTIME}, so it is a repository a runtime reads"
+    if "host" in document:
+        return f"{found}, and its {FILE} carries no host: the runtimes it names are run"
+    return None if counterparts(document) else f"{found}, and its {FILE} names a runtime in mustPassWith"
 
 
 def problems(directory, document):

@@ -1,15 +1,13 @@
-"""The validators a check reads the shapes and the reports with, installed once the version is picked."""
+"""What the compatibility check reads a report with, installed once the version is picked."""
 
 import os
-import shutil
 import subprocess
 import sys
 
 from compatibility_tool.bootstrap import SPEC_ROOT
 from compatibility_tool.console import Stop
 
-VALIDATOR = "rocrate-validator"
-BY_HAND = "python3 -m pip install --group <cascade-bridge-spec>/pyproject.toml:validators"
+BY_HAND = "python3 -m pip install --group <cascade-bridge-spec>/pyproject.toml:tool"
 
 
 def install():
@@ -25,7 +23,7 @@ def install():
             "--disable-pip-version-check",
             "--no-compile",
             "--group",
-            f"{SPEC_ROOT / 'pyproject.toml'}:validators",
+            f"{SPEC_ROOT / 'pyproject.toml'}:tool",
         ],
         check=False,
     )
@@ -39,14 +37,4 @@ def installed(name):
     try:
         return __import__(name)
     except ImportError as error:
-        raise Stop(f"{name} is not installed, and the checks read the shapes with it: {BY_HAND}") from error
-
-
-def validator():
-    found = shutil.which(VALIDATOR)
-    if found is None:
-        install()
-        found = shutil.which(VALIDATOR)
-    if found is None:
-        raise Stop(f"{VALIDATOR} is not installed, and it is what lints an adapter's crate: {BY_HAND}")
-    return found
+        raise Stop(f"{name} is not installed, and the check reads a report with it: {BY_HAND}") from error

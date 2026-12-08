@@ -108,17 +108,6 @@ def deepen(url, path):
         raise unreachable(url, run)
 
 
-def blob(path, commit, relative):
-    """The bytes one file stands as at a commit, or None where the commit or the file is not there."""
-    run = subprocess.run(
-        ["git", "cat-file", "blob", f"{commit}:{relative}"],
-        cwd=path,
-        capture_output=True,
-        env=dict(os.environ, GIT_TERMINAL_PROMPT="0", **IDENTITY),
-    )
-    return run.stdout if run.returncode == 0 else None
-
-
 def merge(path, commit, name, *options):
     run = git("merge", "--no-edit", "--quiet", *options, commit, cwd=path)
     if run.returncode != 0:

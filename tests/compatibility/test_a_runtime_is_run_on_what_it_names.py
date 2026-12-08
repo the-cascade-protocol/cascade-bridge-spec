@@ -3,13 +3,7 @@
 import json
 from pathlib import Path
 
-from compatibility_world import (
-    ADAPTER_URL,
-    VOCABULARY,
-    VOCABULARY_URL,
-    git,
-    write_compatibility,
-)
+from compatibility_world import ADAPTER_URL, VOCABULARY, VOCABULARY_URL, depends_on, git, write_compatibility
 
 HANDED = "fake runtime: folder "
 
@@ -23,6 +17,15 @@ def handed(said):
     )
 
 
+def under_test_beside_the_runtime(world, name):
+    """A repository the runtime reads, naming it in `mustPassWith`, with the runtime and what else it names beside."""
+    under_test = world.clone(name)
+    write_compatibility(under_test, {"mustPassWith": [world.url("runtime")]})
+    world.clone("adapter" if name == VOCABULARY else VOCABULARY)
+    world.offline()
+    return under_test, world.runtime()
+
+
 class TestRunningARuntimeOnTheRepositoriesItNames:
     """Running a runtime on the repositories it names · cascade-runtime.json, --folder, --checkout-only
 
@@ -33,25 +36,33 @@ class TestRunningARuntimeOnTheRepositoriesItNames:
     class TestGivenARuntimeWhoseReportHolds:
         def test_is_handed_each_repository_it_names_at_the_head_of_its_default_branch(self, world):
             """is handed each repository it names, at the head of its default branch"""
-            runtime, ci = world.runtime_under_test()
+            runtime, event = world.runtime_under_test()
 
-            said = world.tool(runtime, **ci)
+            said = world.tool(runtime, **world.ci(event=event))
 
             folders = handed(said)
             assert git("rev-parse", "HEAD", cwd=folders[VOCABULARY_URL]) == world.commits[VOCABULARY]
             assert git("rev-parse", "HEAD", cwd=folders[ADAPTER_URL]) == world.commits["adapter"]
             assert "the runtime on 1 host: 1 hold, 0 do not" in said
+            assert "fake runtime: pull requests " in said
 
-    class TestGivenAnAdapterUnderTestThatNamesARuntime:
-        """given an adapter under test that names a runtime in `mustPassWith`"""
+    class TestGivenARuntimeAskedOnlyToCheckOut:
+        def test_places_what_it_names_and_runs_nothing(self, world):
+            runtime, event = world.runtime_under_test(body=depends_on("adapter", 7))
+            world.pull_request("adapter", 7)
 
-        def test_is_handed_in_to_the_runtime_with_the_vocabulary_it_names(self, world):
-            """is handed in to the runtime in the place of the adapter it names, with the vocabulary it names"""
-            adapter = world.clone("adapter")
-            write_compatibility(adapter, {"mustPassWith": [world.url("runtime")]})
-            world.clone(VOCABULARY)
-            world.offline()
-            world.runtime()
+            said = world.tool(runtime, checkout_only=True, **world.ci(event=event))
+
+            assert HANDED not in said
+            assert world.record()["repositories"]["adapter"]["how"] == "pull request #7 merged into main"
+            assert not (world.results / "table.md").exists()
+
+    class TestGivenARepositoryUnderTestThatNamesARuntime:
+        """given a repository under test that names a runtime in `mustPassWith`"""
+
+        def test_is_handed_in_for_the_adapter_of_its_name_with_the_vocabulary_the_runtime_names(self, world):
+            """is handed in for the adapter of its name, with the vocabulary the runtime names"""
+            adapter, _ = under_test_beside_the_runtime(world, "adapter")
 
             said = world.tool(adapter)
 
@@ -60,16 +71,38 @@ class TestRunningARuntimeOnTheRepositoriesItNames:
             assert folders[VOCABULARY_URL] == adapter.parent / VOCABULARY
             assert "the runtime on 1 host: 1 hold, 0 do not" in said
 
-    class TestGivenAnAdapterUnderTestThatItsRuntimeDoesNotName:
-        """given an adapter under test that the runtime it names in `mustPassWith` does not name"""
+        def test_is_handed_in_for_the_vocabulary_of_its_name_with_the_adapters_the_runtime_names(self, world):
+            """is handed in for the vocabulary of its name, with the adapters the runtime names"""
+            vocabulary, _ = under_test_beside_the_runtime(world, VOCABULARY)
 
-        def test_fails_rather_than_run_the_runtime_without_the_adapter(self, world):
-            """fails rather than run the runtime without the adapter under test"""
-            adapter = world.clone("adapter")
-            write_compatibility(adapter, {"mustPassWith": [world.url("runtime")]})
-            world.clone(VOCABULARY)
-            world.offline()
-            runtime = world.runtime()
+            said = world.tool(vocabulary)
+
+            folders = handed(said)
+            assert folders[VOCABULARY_URL] == vocabulary
+            assert folders[ADAPTER_URL] == vocabulary.parent / "adapter"
+
+        def test_is_run_in_ci_with_the_runtime_at_the_head_of_its_default_branch(self, world):
+            """is run in CI with the runtime at the head of its default branch"""
+            world.runtime_origin()
+            world.pull_request(VOCABULARY, 1)
+            vocabulary = world.clone(VOCABULARY)
+            write_compatibility(vocabulary, {"mustPassWith": [world.url("runtime")]})
+
+            said = world.tool(
+                vocabulary, **world.ci(repository=VOCABULARY, event=world.event(1, repository=VOCABULARY))
+            )
+
+            folders = handed(said)
+            assert folders[VOCABULARY_URL] == vocabulary
+            assert folders[ADAPTER_URL] == world.workspace / "adapter"
+            assert "the runtime on 1 host: 1 hold, 0 do not" in said
+
+    class TestGivenARepositoryUnderTestThatItsRuntimeDoesNotName:
+        """given a repository under test that the runtime it names in `mustPassWith` does not name"""
+
+        def test_fails_rather_than_run_the_runtime_without_it(self, world):
+            """fails rather than run the runtime without the repository under test"""
+            adapter, runtime = under_test_beside_the_runtime(world, "adapter")
             (runtime / "cascade-runtime.json").write_text(
                 json.dumps({"vocabulary": {"repository": VOCABULARY_URL}, "adapters": []}) + "\n", encoding="utf-8"
             )
@@ -79,3 +112,15 @@ class TestRunningARuntimeOnTheRepositoriesItNames:
 
             assert "does not name" in said
             assert HANDED not in said
+
+    class TestGivenARepositoryNamedInMustPassWithThatIsNoRuntime:
+        """given a repository named in `mustPassWith` that is no runtime"""
+
+        def test_is_refused(self, world):
+            vocabulary = world.clone(VOCABULARY)
+            write_compatibility(vocabulary, {"mustPassWith": [world.url("adapter")]})
+            world.clone("adapter")
+
+            said = world.tool(vocabulary, 1)
+
+            assert "holds no cascade-runtime.json" in said
