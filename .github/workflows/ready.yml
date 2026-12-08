@@ -22,10 +22,9 @@ jobs:
         with:
           path: cascade-bridge-spec
 
-      - name: start action (merge gate) on the synthetic adapter
+      - name: start action (merge gate), by local path
         uses: ./cascade-bridge-spec/.github/actions/start
         with:
-          path: cascade-bridge-spec/fixtures/synthetic-adapter
           check: ready-to-merge
 
   rerun-when-edited:

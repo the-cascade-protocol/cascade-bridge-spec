@@ -8,22 +8,15 @@
       "@container": "@set",
       "@context": {
         "name": "http://schema.org/name",
-        "release": {
-          "@id": "bridge:release",
-          "@context": {
-            "asset": "bridge:asset",
-            "path": "bridge:path"
-          }
+        "setup": {
+          "@id": "bridge:setup",
+          "@container": "@list"
+        },
+        "command": {
+          "@id": "bridge:command",
+          "@container": "@list"
         }
       }
-    },
-    "setup": {
-      "@id": "bridge:setup",
-      "@container": "@list"
-    },
-    "command": {
-      "@id": "bridge:command",
-      "@container": "@list"
     },
     "mustPassWith": {
       "@id": "bridge:mustPassWith",

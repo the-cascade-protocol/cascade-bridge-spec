@@ -6,10 +6,6 @@
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix dct:    <http://purl.org/dc/terms/> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
-@prefix prov:   <http://www.w3.org/ns/prov#> .
-@prefix pav:    <http://purl.org/pav/> .
-@prefix oa:     <http://www.w3.org/ns/oa#> .
-@prefix earl:   <http://www.w3.org/ns/earl#> .
 
 <https://ns.cascadeprotocol.org/bridge/v1-draft#> a owl:Ontology ;
   dct:title "Cascade Bridge Vocabulary"@en ;
@@ -18,189 +14,24 @@
   rdfs:comment "DRAFT. No compatibility is promised before a numbered release."@en ;
   rdfs:seeAlso <https://github.com/the-cascade-protocol/cascade-bridge-spec> .
 
-# Adapter terms
-
-bridge:Adapter a owl:Class ;
-  rdfs:label "Adapter"@en ;
-  rdfs:comment "The root entity of an adapter package's RO-Crate."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:Envelope a owl:Class ;
-  rdfs:label "Envelope"@en ;
-  rdfs:comment "A document root the source format arrives in. A Bridge accepts any of the adapter's envelopes and splits each into records."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:Profile a owl:Class ;
-  rdfs:label "Profile"@en ;
-  rdfs:comment "A capability beyond Core that a Bridge may offer and an adapter may require."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:sparql-1.1 a bridge:Profile ;
-  rdfs:label "sparql-1.1"@en ;
-  rdfs:comment "Specified by engine/sparql.md in the cascade-bridge-spec repository."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:requiresProfile a owl:ObjectProperty ;
-  rdfs:label "requires profile"@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:range bridge:Profile ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:cascadeVocabularyRepository a owl:ObjectProperty ;
-  rdfs:label "Cascade vocabulary repository"@en ;
-  rdfs:comment "The Cascade vocabulary repository the adapter's vocabularies are read from, by its IRI; a run reads it at the version it picks, never at a commit the adapter names."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:vocabulary a owl:ObjectProperty ;
-  rdfs:label "vocabulary"@en ;
-  rdfs:comment "A Cascade vocabulary the adapter writes, by namespace IRI, whose schema:version is the vocabulary's version in the Cascade vocabulary repository."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:vocabularyFile a owl:DatatypeProperty ;
-  rdfs:label "vocabulary file"@en ;
-  rdfs:comment "The path, in the Cascade vocabulary repository, of an ontology or shapes file the adapter is read against."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:sourceMediaType a owl:DatatypeProperty ;
-  rdfs:label "source media type"@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:sourceSchema a owl:ObjectProperty ;
-  rdfs:label "source schema"@en ;
-  rdfs:comment "The schema a Bridge validates every record against, the adapter's or, for the records read in an envelope naming one, the envelope's: XSD 1.0 for an XML source, JSON Schema for a JSON one."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:schemaImport a owl:ObjectProperty ;
-  rdfs:label "schema import"@en ;
-  rdfs:comment "A file inside the adapter that a schema the adapter names includes or imports, directly or through another schema, so that describe lists it among the files to load."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:envelope a owl:ObjectProperty ;
-  rdfs:label "envelope"@en ;
-  rdfs:range bridge:Envelope ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:elementNameOfEachRecord a owl:DatatypeProperty ;
-  rdfs:label "element name of each record"@en ;
-  rdfs:comment "A Bridge hands each record to the mapping on its own, and preserves its raw bytes."@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:elementNameBreakingText a owl:DatatypeProperty ;
-  rdfs:label "element name breaking text"@en ;
-  rdfs:comment "The local name of an XML element whose start and end tags break the text around it into lines in bridge:textWithElementBreaks."@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:liftsPositionAmongSameNamedSiblings a owl:DatatypeProperty ;
-  rdfs:label "lifts position among same-named siblings"@en ;
-  rdfs:comment "Whether the XML lift writes bridge:positionFromOneAmongSameNamedSiblings on each element of a record."@en ;
-  rdfs:range xsd:boolean ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:jsonPathOfEachRecord a owl:DatatypeProperty ;
-  rdfs:label "JSON path of each record"@en ;
-  rdfs:comment "The RFC 9535 JSONPath selecting the records of a JSON document read in the envelope. A Bridge hands each record to the mapping on its own."@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:mapping a owl:ObjectProperty ;
-  rdfs:label "mapping"@en ;
-  rdfs:comment "A SPARQL 1.1 CONSTRUCT a Bridge runs on each record. A record's graph is the union of every mapping's results, less their refusals."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:gap a owl:ObjectProperty ;
-  rdfs:label "gap"@en ;
-  rdfs:comment "The gap concept a mapping refuses a value under. A node a mapping writes with it is a refusal: a Bridge reports it as a finding, where the findings are asked for, and never writes it in the record's graph."@en ;
-  rdfs:range skos:Concept ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:at a owl:DatatypeProperty ;
-  rdfs:label "at"@en ;
-  rdfs:comment "Where in the record a refused value stands, as the rdf:value of a selector refining the record's."@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:findingsQuery a owl:ObjectProperty ;
-  rdfs:label "findings query"@en ;
-  rdfs:comment "A SPARQL 1.1 CONSTRUCT over the same dataset as the mappings, producing a record's findings about the source document as Web Annotations."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:thisRecord a owl:NamedIndividual ;
-  rdfs:label "this record"@en ;
-  rdfs:comment "The record a query is running on, as its dataset and a findings query name it. In a finding, a Bridge replaces it with the IRI of the document that record was read from, and expresses the record itself as the target's selector."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+# What a caller says of a document, and what a conversion writes (adapter/README.md)
 
 bridge:thisDocument a owl:NamedIndividual ;
   rdfs:label "this document"@en ;
-  rdfs:comment "The document being converted, as supplied facts and a record's dataset name it. A Bridge's graph names it by its SHA-256 instead."@en ;
+  rdfs:comment "The document being converted, as the facts supplied with it name it. The graph names it by the SHA-256 of its octets instead."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:thisImport a owl:NamedIndividual ;
   rdfs:label "this import"@en ;
-  rdfs:comment "The run converting the document, as supplied facts name it. A Bridge's graph names it by a blank node instead."@en ;
+  rdfs:comment "The run converting the document, as the facts supplied with it name it. The graph names it by a blank node instead."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:documentTableQuery a owl:ObjectProperty ;
-  rdfs:label "document table query"@en ;
-  rdfs:comment "A SPARQL 1.1 CONSTRUCT a Bridge runs on each record of a document before any mapping. The union of its graphs over the whole document is loaded beside each record's lift, so a record's mapping reads what other records of its document hold."@en ;
-  rdfs:domain bridge:Adapter ;
+bridge:arrivedAs a owl:ObjectProperty ;
+  rdfs:label "arrived as"@en ;
+  rdfs:comment "From a record's arrival in a document to the version it arrived as."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:recordTableQuery a owl:ObjectProperty ;
-  rdfs:label "record table query"@en ;
-  rdfs:comment "A SPARQL 1.1 CONSTRUCT a Bridge runs on each record before any mapping. Its graph is added to that record's dataset alone, a blank node of the dataset that the query copies staying that node, so the record's mappings and findings queries read a row about a node of the record."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:detectQuery a owl:ObjectProperty ;
-  rdfs:label "detect query"@en ;
-  rdfs:comment "A SPARQL 1.1 ASK over a document's envelope skeleton, true when the adapter handles the document."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:table a owl:ObjectProperty ;
-  rdfs:label "table"@en ;
-  rdfs:comment "A lookup table the mapping reads. One declared text/turtle is loaded beside each record's lift before the mappings run; no other table format is specified."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:extensionVocabulary a owl:ObjectProperty ;
-  rdfs:label "extension vocabulary"@en ;
-  rdfs:comment "The adapter's own namespace for values that have no Cascade term."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:gapScheme a owl:ObjectProperty ;
-  rdfs:label "gap scheme"@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:carriedFields a owl:ObjectProperty ;
-  rdfs:label "carried fields"@en ;
-  rdfs:comment "The adapter's plain-text list of the places of its source it carries, one per line; a place it does not list it does not carry."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:pathOfTypeIdBelowNode a owl:DatatypeProperty ;
-  rdfs:label "path of type id below node"@en ;
-  rdfs:comment "Where a node states what it is, written as a line of the list of carried fields: a type, or * for any, then the path to the member stating it (*/resourceType, Extension/url, */templateId/@root). An adapter may give more than one. The list may then name an id on a Name = id line."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:closedBy a owl:ObjectProperty ;
-  rdfs:label "closed by"@en ;
-  rdfs:comment "The Cascade term whose declaration would let the adapter carry what the gap says it cannot."@en ;
-  rdfs:domain skos:Concept ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+# Gaps: what a finding is reported under (adapter/README.md)
 
 bridge:gapKinds a skos:ConceptScheme ;
   skos:prefLabel "Kinds of gap"@en ;
@@ -216,11 +47,6 @@ bridge:valueNotMapped a skos:Concept ;
   skos:inScheme bridge:gapKinds ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:sourceLacksRequired a skos:Concept ;
-  skos:prefLabel "a source path a shape requires and a record lacks"@en ;
-  skos:inScheme bridge:gapKinds ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
 bridge:carriedWithLoss a skos:Concept ;
   skos:prefLabel "what a record holds at a source path, carried but not wholly"@en ;
   skos:inScheme bridge:gapKinds ;
@@ -231,264 +57,47 @@ bridge:elementNotCarried a skos:Concept ;
   skos:inScheme bridge:gapKinds ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:schemaRuleUnnamed a skos:Concept ;
-  skos:prefLabel "a value at a source path failing a schema rule its specification names no anchor for"@en ;
-  skos:inScheme bridge:gapKinds ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
 bridge:idRepeated a skos:Concept ;
   skos:prefLabel "an id the source repeats within its document"@en ;
   skos:inScheme bridge:gapKinds ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:predicateNotDeclared a skos:Concept ;
-  skos:prefLabel "a predicate of the produced graph, other than rdf:type and one the Cascade Bridge vocabulary declares, that no ontology the adapter is read against declares"@en ;
-  skos:inScheme bridge:gapKinds ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:addressNotOneNode a skos:Concept ;
-  skos:prefLabel "an address the Bridge wrote that selects no node, or more than one, of what it is read against"@en ;
+bridge:schemaRuleUnnamed a skos:Concept ;
+  skos:prefLabel "a value at a source path breaking a rule of the schema its format publishes"@en ;
+  rdfs:comment "The gap of every finding of the source schema's check. The finding's value is what the library that checked the document says of it."@en ;
   skos:inScheme bridge:gapKinds ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:versionNotKept a skos:Concept ;
-  skos:prefLabel "a version of a record the Bridge dropped, its source record's graph holding another version of that record it kept"@en ;
+  skos:prefLabel "a version of a record the document states and the graph does not hold, the graph holding another version of that record"@en ;
+  rdfs:comment "The finding's value is the version kept."@en ;
   skos:inScheme bridge:gapKinds ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:testManifest a owl:ObjectProperty ;
-  rdfs:label "test manifest"@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:range mf:Manifest ;
+bridge:closedBy a owl:ObjectProperty ;
+  rdfs:label "closed by"@en ;
+  rdfs:comment "The Cascade term whose declaration would let the adapter carry what the gap says it cannot."@en ;
+  rdfs:domain skos:Concept ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:docRootElementName a owl:DatatypeProperty ;
-  rdfs:label "document root element name"@en ;
-  rdfs:domain bridge:Envelope ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:docRootMemberName a owl:DatatypeProperty ;
-  rdfs:label "document root member name"@en ;
-  rdfs:comment "A member the object at the root of a JSON document in this envelope carries, by its name."@en ;
-  rdfs:domain bridge:Envelope ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:docRootMemberValue a owl:DatatypeProperty ;
-  rdfs:label "document root member value"@en ;
-  rdfs:comment "The value, as the JSON lift writes it, of the member bridge:docRootMemberName names."@en ;
-  rdfs:domain bridge:Envelope ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:documentSchema a owl:ObjectProperty ;
-  rdfs:label "document schema"@en ;
-  rdfs:comment "The schema a Bridge validates a whole document in this envelope against, in the source schema's language, where the source schema does not declare its root."@en ;
-  rdfs:domain bridge:Envelope ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-# Terms the lift writes (engine/sparql.md)
-
-bridge:textWithElementBreaks a owl:DatatypeProperty ;
-  rdfs:label "text with element breaks"@en ;
-  rdfs:comment "An element's text in document order, a line feed at each start and end tag of an element the adapter's bridge:elementNameBreakingText names, each line's whitespace normalised and empty lines dropped."@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:positionFromOneAmongSameNamedSiblings a owl:DatatypeProperty ;
-  rdfs:label "position from one among same-named siblings"@en ;
-  rdfs:comment "An element's position as a step of a record's selector writes it in its [n] (engine/sparql.md)."@en ;
-  rdfs:range xsd:integer ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:textDecodedFromBase64 a owl:DatatypeProperty ;
-  rdfs:label "text decoded from base64"@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-# Facts about a document, supplied with it or computed from it
-
-bridge:sha256 a owl:DatatypeProperty ;
-  rdfs:label "SHA-256"@en ;
-  rdfs:comment "The document's bytes' SHA-256, as the text of its ni: name."@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:selector a owl:DatatypeProperty ;
-  rdfs:label "selector"@en ;
-  rdfs:comment "Where a record stood in its document, as the rdf:value of the selector selecting it: of bridge:thisRecord in the record's dataset, and of a conversion of an identity relation test."@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:arrivedAs a owl:ObjectProperty ;
-  rdfs:label "arrived as"@en ;
-  rdfs:comment "From a record's arrival in a document to the version it arrived as."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-# Terms of other vocabularies a mapping or a Bridge writes, declared as the Bridge's own
-
-prov:specializationOf a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:Entity a owl:Class ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:Activity a owl:Class ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:Plan a owl:Class ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:SoftwareAgent a owl:Class ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:wasDerivedFrom a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:wasGeneratedBy a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:used a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:startedAtTime a owl:DatatypeProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:qualifiedAssociation a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:wasAttributedTo a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:agent a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:hadPlan a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-prov:hadRole a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
-
-pav:retrievedFrom a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://purl.org/pav/> .
-
-pav:retrievedOn a owl:DatatypeProperty ;
-  rdfs:isDefinedBy <http://purl.org/pav/> .
-
-pav:version a owl:DatatypeProperty ;
-  rdfs:isDefinedBy <http://purl.org/pav/> .
-
-pav:lastUpdateOn a owl:DatatypeProperty ;
-  rdfs:isDefinedBy <http://purl.org/pav/> .
-
-rdfs:label a owl:AnnotationProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/2000/01/rdf-schema#> .
-
-oa:hasSelector a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/oa#> .
-
-oa:hasSource a owl:ObjectProperty ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/oa#> .
-
-oa:XPathSelector a owl:Class ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/oa#> .
-
-oa:FragmentSelector a owl:Class ;
-  rdfs:comment "Its rdf:value is the fragment identifier, without the #, in the URI fragment form of RFC 6901 section 6 for a selector conforming to JSON Pointer: the pointer with each character a fragment does not allow percent-encoded, as Web Annotation defines oa:FragmentSelector."@en ;
-  rdfs:isDefinedBy <http://www.w3.org/ns/oa#> .
-
-rdf:value a rdf:Property ;
-  rdfs:isDefinedBy <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-
-dct:conformsTo a rdf:Property ;
-  rdfs:isDefinedBy <http://purl.org/dc/terms/> .
-
-# Test terms, used with W3C's mf: test-manifest vocabulary
-
-bridge:IsomorphicConversionTest a owl:Class ;
-  rdfs:subClassOf mf:ManifestEntry ;
-  rdfs:label "Isomorphic conversion test"@en ;
-  rdfs:comment "Convert bridge:input, supplied with the facts bridge:facts names where the action names them. Naming bridge:expectedGraph, the produced graph must be isomorphic to it (blank nodes relabelled, IRIs and literals exact) after every triple whose subject is the prov:agent of a prov:qualifiedAssociation that has a prov:hadPlan, the Bridge's release, is removed from both sides; naming none, none is compared. The produced findings are held to what the result names. Naming bridge:expectedFindingRows, they must be, as a multiset, the rows of that file: a row is a finding's body, its record's address, the address inside the record where it has one, and its sh:value as the term it is. Naming no rows file, none is compared. Two addresses of one kind, oa:XPathSelector or an oa:FragmentSelector conforming to JSON Pointer, are equal when they select the same one node: a record's address evaluated against bridge:input, the address inside it against the record the first selects, read as a document of its own. An address selecting no node, or more than one, fails the entry. A finding produced twice counts twice. A finding a row cannot say fails an entry naming a rows file: one with a predicate other than rdf:type, oa:hasTarget, oa:hasBody, oa:motivatedBy, sh:resultSeverity, sh:value, sh:resultPath and sh:focusNode, one at a severity other than the one its body declares, one with more than one body, address or value. Naming no rows file, the entry also fails when the conversion writes a finding of a broken source schema rule, a finding of the produced graph at sh:Violation, bridge:predicateNotDeclared or bridge:addressNotOneNode: a test whose input breaks one of these on purpose names the findings that say so."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:InputOnlyTest a owl:Class ;
-  rdfs:subClassOf mf:ManifestEntry ;
-  rdfs:label "Input-only test"@en ;
-  rdfs:comment "Parse and validate bridge:input; record the produced graph and findings; judge nothing, and report earl:cantTell."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:DatasetCompletionTest a owl:Class ;
-  rdfs:subClassOf mf:ManifestEntry ;
-  rdfs:label "Dataset completion test"@en ;
-  rdfs:comment "Stream bridge:dataset in its envelope; the run must complete without rejection. Where bridge:recordsProcessedCount and bridge:outputDigest are present they must match; where absent the harness records them. A Bridge that does not stream the dataset reports earl:untested."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:LiftTest a owl:Class ;
-  rdfs:subClassOf mf:ManifestEntry ;
-  rdfs:label "Lift test"@en ;
-  rdfs:comment "A test of a Bridge offering bridge:sparql-1.1: lift bridge:input by the lift the action's bridge:sourceMediaType selects, with its document element, or its JSON value, as the lift root. The produced graph must be isomorphic to bridge:expectedGraph, blank nodes relabelled and IRIs and literals exact. No mapping runs, and nothing is removed from either side."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:SkeletonTest a owl:Class ;
-  rdfs:subClassOf mf:ManifestEntry ;
-  rdfs:label "Envelope skeleton test"@en ;
-  rdfs:comment "A test of a Bridge offering bridge:sparql-1.1: build the envelope skeleton of bridge:input by the lift the action's bridge:sourceMediaType selects, its records named by the action's bridge:elementNameOfEachRecord or bridge:jsonPathOfEachRecord. The produced graph must be isomorphic to bridge:expectedGraph, blank nodes relabelled and IRIs and literals exact. Nothing is removed from either side."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
+# Test terms, used with W3C's mf: test-manifest vocabulary by the Cascade vocabulary's naming vectors
 
 bridge:NamingTest a owl:Class ;
   rdfs:subClassOf mf:ManifestEntry ;
   rdfs:label "Naming test"@en ;
-  rdfs:comment "A test of a Bridge offering bridge:sparql-1.1, where the action names a qt:query: evaluate it with ?input1 substituted by the first member of bridge:nameInputs, ?input2 by the second, and so on, each a simple literal, every ?inputN past the last member left unbound. It must have exactly one solution, whose ?name is bridge:expectedName, the same IRI or literal. An entry whose action names no qt:query is earl:inapplicable to a Bridge."@en ;
+  rdfs:comment "Name what the action gives under the entry's bridge:namingRule: its bridge:nameInputs, or the content of its bridge:input. The name must be the result's bridge:expectedName, the same IRI or literal. Where the result gives a bridge:canonicalContent, the content as it is hashed must be that file, byte for byte."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:BaseUrlNormalisationTest a owl:Class ;
   rdfs:subClassOf mf:ManifestEntry ;
   rdfs:label "Base URL normalisation test"@en ;
-  rdfs:comment "A test of a Bridge: normalise the action's cascade:serverBaseUrl as a Bridge normalises a supplied one. It must equal the result's cascade:serverBaseUrl, character for character."@en ;
+  rdfs:comment "Normalise the action's cascade:serverBaseUrl as a supplied one is normalised. It must equal the result's cascade:serverBaseUrl, character for character."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:BaseUrlRefusalTest a owl:Class ;
   rdfs:subClassOf mf:ManifestEntry ;
   rdfs:label "Base URL refusal test"@en ;
-  rdfs:comment "A test of a Bridge: normalise the action's cascade:serverBaseUrl as a Bridge normalises a supplied one. It must be refused."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:VersioningTest a owl:Class ;
-  rdfs:subClassOf mf:ManifestEntry ;
-  rdfs:label "Versioning test"@en ;
-  rdfs:comment "A test of a Bridge: name the versions in bridge:input, read as the graph a mapping constructed, its literals as written. The produced graph must be isomorphic to bridge:expectedGraph, blank nodes relabelled and IRIs and literals exact. Each bridge:expectedVersion's bridge:expectedName must name a version whose content, with the placeholder in place, has bridge:canonicalContent as its canonical N-Quads, byte for byte, and no other version may be named."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:IdentityRelationTest a owl:Class ;
-  rdfs:subClassOf mf:ManifestEntry ;
-  rdfs:label "Identity relation test"@en ;
-  rdfs:comment "Convert each bridge:conversion of the action on its own: its bridge:input, in its bridge:envelope, supplied with the facts its bridge:facts names. Each conversion names one record: the record of the version whose arrival's oa:hasSelector has the conversion's bridge:selector as its rdf:value or, where the conversion carries none, the one record of its graph a version arrived for. Where the result's bridge:sameRecord is true the two records' names must be equal, and where it is false they must differ. A conversion naming no record, or more than one, fails the entry."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:findingsAreWhatTheTestNames a earl:TestRequirement ;
-  rdfs:label "the findings are what the test names"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:expectedFailedCheck a owl:ObjectProperty ;
-  rdfs:label "expected failed check"@en ;
-  rdfs:domain mf:ManifestEntry ;
-  rdfs:range earl:TestRequirement ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:failedCheck a owl:ObjectProperty ;
-  rdfs:label "failed check"@en ;
-  rdfs:domain earl:TestResult ;
-  rdfs:range earl:TestRequirement ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:conversion a owl:ObjectProperty ;
-  rdfs:label "conversion"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:sameRecord a owl:DatatypeProperty ;
-  rdfs:label "same record"@en ;
-  rdfs:range xsd:boolean ;
+  rdfs:comment "Normalise the action's cascade:serverBaseUrl as a supplied one is normalised. It must be refused."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:namingRule a owl:ObjectProperty ;
@@ -501,236 +110,36 @@ bridge:nameInputs a owl:ObjectProperty ;
   rdfs:range rdf:List ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:expectedName a rdf:Property ;
-  rdfs:label "expected name"@en ;
+bridge:input a owl:ObjectProperty ;
+  rdfs:label "input"@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:expectedVersion a owl:ObjectProperty ;
-  rdfs:label "expected version"@en ;
+bridge:expectedName a rdf:Property ;
+  rdfs:label "expected name"@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:canonicalContent a owl:ObjectProperty ;
   rdfs:label "canonical content"@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:adapter a owl:ObjectProperty ;
-  rdfs:label "adapter"@en ;
-  rdfs:domain mf:Manifest ;
-  rdfs:range bridge:Adapter ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:input a owl:ObjectProperty ;
-  rdfs:label "input"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:facts a owl:ObjectProperty ;
-  rdfs:label "facts"@en ;
-  rdfs:comment "The Turtle file of facts supplied with bridge:input, in the form convert's --facts takes."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:dataset a owl:ObjectProperty ;
-  rdfs:label "dataset"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:expectedGraph a owl:ObjectProperty ;
-  rdfs:label "expected graph"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:expectedFindings a owl:ObjectProperty ;
-  rdfs:label "expected findings"@en ;
-  rdfs:comment "The Turtle graph of the findings a convert call of a library test must return."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:expectedFindingRows a owl:ObjectProperty ;
-  rdfs:label "expected finding rows"@en ;
-  rdfs:comment "A tab-separated file of the findings a conversion of the test's input must write, one line each; adapter/fixtures/README.md says how it is written."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:recordsProcessedCount a owl:DatatypeProperty ;
-  rdfs:label "records processed count"@en ;
-  rdfs:range xsd:integer ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:outputDigest a owl:DatatypeProperty ;
-  rdfs:label "output digest"@en ;
-  rdfs:comment "The sha256 of the canonical N-Quads output, the Bridge's release removed as an isomorphic conversion test removes it."@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-# Library terms (engine/library.md)
-
-bridge:loadFile a owl:DatatypeProperty ;
-  rdfs:label "load file"@en ;
-  rdfs:comment "The path, keyed as the adapter's map of files keys it, of a file loading the adapter reads."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:crateFile a owl:DatatypeProperty ;
-  rdfs:label "crate file"@en ;
-  rdfs:comment "The path, keyed as the adapter's map of files keys it, of a file the adapter's crate describes."@en ;
-  rdfs:domain bridge:Adapter ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:FailureKind a owl:Class ;
-  rdfs:label "Failure kind"@en ;
-  rdfs:comment "What a call of a Bridge's library failed on."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:documentFailure a bridge:FailureKind ;
-  rdfs:label "the document"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:factsFailure a bridge:FailureKind ;
-  rdfs:label "the facts supplied with the document"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:adapterFailure a bridge:FailureKind ;
-  rdfs:label "the adapter"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:vocabularyFailure a bridge:FailureKind ;
-  rdfs:label "the vocabulary"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:fileMissingFailure a bridge:FailureKind ;
-  rdfs:label "a file missing from a map"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:bridgeFailure a bridge:FailureKind ;
-  rdfs:label "a fault in the Bridge itself"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:LibraryTest a owl:Class ;
-  rdfs:subClassOf mf:ManifestEntry ;
-  rdfs:label "Library test"@en ;
-  rdfs:comment "A test of a Bridge's library: make each call the mf:action lists, in order, a bridge:AskCall or bridge:ConvertCall on the adapter the latest successful bridge:LoadCall before it returned. A call naming a bridge:failure must fail with that kind; one naming a bridge:missingFile must name the map it is missing from and its path, that map's bridge:iri followed by the path being the bridge:missingFile. Any other call must not fail, and: a graph must be isomorphic to bridge:expectedGraph (blank nodes relabelled, IRIs and literals exact), a converted one after every triple whose subject is the prov:agent of a prov:qualifiedAssociation that has a prov:hadPlan, the Bridge's release, is removed from both sides; a conversion's findings must hold, for each finding of bridge:expectedFindings, one finding of its oa:hasSource and oa:hasBody, and no other, and none where the call names no bridge:expectedFindings; an answer must be bridge:expectedAnswer; a report, with the adapter's test manifest read at the adapter map's bridge:iri, must have no fault engine/faults-of-a-report.rq finds and name every entry under that IRI. An expected file inside an adapter map's bridge:directory is read at that map's bridge:iri followed by its path there. Nothing a call returns names a file: IRI."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:DescribeCall a owl:Class ;
-  rdfs:label "Describe call"@en ;
-  rdfs:comment "Describe the adapter from the ro-crate-metadata.json of bridge:adapterFiles alone, read at that map's bridge:iri."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:LoadCall a owl:Class ;
-  rdfs:label "Load call"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:AskCall a owl:Class ;
-  rdfs:label "Ask call"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:ConvertCall a owl:Class ;
-  rdfs:label "Convert call"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:TestCall a owl:Class ;
-  rdfs:label "Test call"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:adapterFiles a owl:ObjectProperty ;
-  rdfs:label "adapter files"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:vocabularyFiles a owl:ObjectProperty ;
-  rdfs:label "vocabulary files"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:iri a owl:ObjectProperty ;
-  rdfs:label "IRI"@en ;
-  rdfs:comment "The IRI the caller gives a map of files or a file."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:directory a owl:ObjectProperty ;
-  rdfs:label "directory"@en ;
-  rdfs:comment "The directory whose regular files a map holds, each keyed by its path from the directory, its segments joined by /."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:withholds a owl:DatatypeProperty ;
-  rdfs:label "withholds"@en ;
-  rdfs:comment "A key the map does not hold; one ending in / withholds every key it begins."@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:substitute a owl:ObjectProperty ;
-  rdfs:label "substitute"@en ;
-  rdfs:comment "A file the map holds under bridge:key instead of the directory's."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:key a owl:DatatypeProperty ;
-  rdfs:label "key"@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:file a owl:ObjectProperty ;
-  rdfs:label "file"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:document a owl:ObjectProperty ;
-  rdfs:label "document"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:suppliedFacts a owl:ObjectProperty ;
-  rdfs:label "supplied facts"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:graphFormat a owl:DatatypeProperty ;
-  rdfs:label "graph format"@en ;
-  rdfs:range xsd:string ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:asksForFindings a owl:DatatypeProperty ;
-  rdfs:label "asks for findings"@en ;
-  rdfs:range xsd:boolean ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:expectedAnswer a owl:DatatypeProperty ;
-  rdfs:label "expected answer"@en ;
-  rdfs:range xsd:boolean ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:failure a owl:ObjectProperty ;
-  rdfs:label "failure"@en ;
-  rdfs:range bridge:FailureKind ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:missingFile a owl:ObjectProperty ;
-  rdfs:label "missing file"@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-# Compatibility terms, the keys of a compatibility.json
+# Compatibility terms, the keys of a compatibility.json (compatibility.md)
 
 bridge:host a owl:ObjectProperty ;
   rdfs:label "host"@en ;
-  rdfs:comment "One way an engine ships and is run, such as natively or in a JavaScript runtime."@en ;
+  rdfs:comment "One way a runtime is set up and run."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:setup a owl:ObjectProperty ;
   rdfs:label "setup"@en ;
-  rdfs:comment "The argument vector that prepares a host of an engine to run, run without a shell in the engine's checkout."@en ;
+  rdfs:comment "The argument vector that prepares a host to run, run without a shell in the runtime's checkout."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:command a owl:ObjectProperty ;
   rdfs:label "command"@en ;
-  rdfs:comment "The argument vector that runs an engine's commands (engine/command.md) on a host, run without a shell in the engine's checkout."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:release a owl:ObjectProperty ;
-  rdfs:label "release"@en ;
-  rdfs:comment "Where a host's build is had from the release tagged build-<commit> of the engine's repository, in place of its setup."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:asset a owl:DatatypeProperty ;
-  rdfs:label "asset"@en ;
-  rdfs:comment "A glob naming one asset of the release."@en ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
-bridge:path a owl:DatatypeProperty ;
-  rdfs:label "path"@en ;
-  rdfs:comment "Where in the engine's checkout the asset is placed; an archive is unpacked there from its package/ folder."@en ;
+  rdfs:comment "The argument vector of a runtime's conformance command on a host, run without a shell in the runtime's checkout."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
 bridge:mustPassWith a owl:ObjectProperty ;
   rdfs:label "must pass with"@en ;
+  rdfs:comment "A runtime that reads the repository, and whose conformance report must hold with it."@en ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .

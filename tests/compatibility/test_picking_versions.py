@@ -14,9 +14,9 @@ class TestPickingTheVersionOfEachRepositoryARunUses:
         def test_is_merged_into_the_branch_it_targets(self, world):
             head = world.pull_request("adapter", 7, fill=lambda path: (path / "NOTICE").write_text("named\n"))
             world.commit_on_main("adapter", "AFTER")
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7))
+            runtime, event = world.runtime_under_test(body=depends_on("adapter", 7))
 
-            world.tool(engine, **world.ci(event=event))
+            world.tool(runtime, **world.ci(event=event))
 
             adapter = world.record()["repositories"]["adapter"]
             assert adapter["how"] == "pull request #7 merged into main"
@@ -28,9 +28,9 @@ class TestPickingTheVersionOfEachRepositoryARunUses:
         def test_is_followed(self, world):
             world.pull_request("cascade-bridge-spec", 3)
             world.pull_request("adapter", 7, body=depends_on("cascade-bridge-spec", 3))
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7))
+            runtime, event = world.runtime_under_test(body=depends_on("adapter", 7))
 
-            world.tool(engine, **world.ci(event=event))
+            world.tool(runtime, **world.ci(event=event))
 
             specification = world.record()["repositories"]["cascade-bridge-spec"]
             assert specification["how"] == "pull request #3 merged into main"
@@ -41,9 +41,9 @@ class TestPickingTheVersionOfEachRepositoryARunUses:
             world.branch("adapter", "stable/x")
             world.pull_request("adapter", 7)
             world.pull_request("adapter", 8, base="stable/x")
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7) + depends_on("adapter", 8))
+            runtime, event = world.runtime_under_test(body=depends_on("adapter", 7) + depends_on("adapter", 8))
 
-            said = world.tool(engine, 1, **world.ci(event=event))
+            said = world.tool(runtime, 1, **world.ci(event=event))
 
             assert "adapter/pull/7" in said and "adapter/pull/8" in said
             assert "target one branch" in said
@@ -53,9 +53,9 @@ class TestPickingTheVersionOfEachRepositoryARunUses:
             """fails the check, naming it"""
             world.pull_request("adapter", 7, fill=lambda path: (path / "README.md").write_text("seven\n"))
             world.pull_request("adapter", 8, fill=lambda path: (path / "README.md").write_text("eight\n"))
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7) + depends_on("adapter", 8))
+            runtime, event = world.runtime_under_test(body=depends_on("adapter", 7) + depends_on("adapter", 8))
 
-            said = world.tool(engine, 1, **world.ci(event=event))
+            said = world.tool(runtime, 1, **world.ci(event=event))
 
             assert "adapter/pull/8" in said
             assert "conflict" in said
@@ -64,9 +64,9 @@ class TestPickingTheVersionOfEachRepositoryARunUses:
         def test_fails_the_check_naming_it(self, world):
             """fails the check, naming it"""
             world.pull_request("adapter", 7, state="closed")
-            engine, event = world.engine_under_test(body=depends_on("adapter", 7))
+            runtime, event = world.runtime_under_test(body=depends_on("adapter", 7))
 
-            said = world.tool(engine, 1, **world.ci(event=event))
+            said = world.tool(runtime, 1, **world.ci(event=event))
 
             assert "adapter/pull/7" in said
             assert "closed without merging" in said

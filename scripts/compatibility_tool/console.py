@@ -24,9 +24,5 @@ def note(line):
     print("  note  " + line)
 
 
-def detail(line):
-    print("        " + line)
-
-
 def first_line(text):
     return next((line.strip() for line in text.splitlines() if line.strip()), "")

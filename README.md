@@ -1,25 +1,21 @@
 # cascade-bridge-spec
 
-The **Cascade Bridge Specification**: the contract every Cascade Bridge Adapter
-(a data package for one source format) and every Cascade Bridge (an
-implementation that runs adapters, one per language) follows.
+What is the same for every Cascade adapter and every runtime that loads one, and the checks that test them together.
 
-**DRAFT: no compatibility is promised before a numbered v1.** Every namespace is
-`v1-draft`, and the profile IRI does not dereference yet.
+**DRAFT: no compatibility is promised before a numbered v1.** Every namespace is `v1-draft`.
 
-Normative: [`vocab/`](vocab/), [`shapes/`](shapes/),
-[`adapter/profile/`](adapter/profile/), [`engine/sparql.md`](engine/sparql.md),
-[`engine/library.md`](engine/library.md), [`engine/command.md`](engine/command.md)
-and [`compatibility.md`](compatibility.md).
+An adapter turns documents of one source format into Cascade records. It is tables and rules, built with the converter
+[cascade-bridge-rs](https://github.com/the-cascade-protocol/cascade-bridge-rs) into one WebAssembly module that a
+runtime loads.
 
-| you are building | start at |
+| to find out | look at |
 |---|---|
-| an adapter | [`adapter/`](adapter/) |
-| an engine | [`engine/`](engine/) |
-
-## Docs
-
-- [The Cascade hub](https://reference.cascadeprotocol.org/): where to go for each thing, and every repository.
-- [Adapters](https://reference.cascadeprotocol.org/adapters/): each adapter's crosswalk, built from the list of carried fields each adapter keeps.
+| what an adapter is, its module, its tables, its findings and what it publishes | [`adapter/`](adapter/) |
+| how repositories are tested together, and how paired pull requests land | [`compatibility.md`](compatibility.md) |
+| the terms facts, findings and `compatibility.json` are written in | [`vocab/bridge.ttl`](vocab/bridge.ttl) |
+| the format of a benchmark result file | [`bench/result.schema.json`](bench/result.schema.json) |
+| the converter and its shared rules | [cascade-bridge-rs](https://github.com/the-cascade-protocol/cascade-bridge-rs) |
+| the adapters | [FHIR R4](https://github.com/the-cascade-protocol/cascade-bridge-adapter-fhir-r4), [C-CDA](https://github.com/the-cascade-protocol/cascade-bridge-adapter-ccda) |
+| each adapter's crosswalk | [reference.cascadeprotocol.org/adapters](https://reference.cascadeprotocol.org/adapters/) |
 
 Apache-2.0.

@@ -1,48 +1,57 @@
-"""Each engine on each adapter, judged by its EARL report."""
+"""A runtime on each of its hosts, judged by its EARL report."""
 
 import sys
 
 import pytest
 
+from compatibility_world import a_host, write_compatibility
 
-class TestRunningAnAdapterOnEveryHostOfAnEngine:
-    """Running an adapter on every host of an engine · host, mustPassWith
 
-    A host is one way an engine is built and run, such as natively or under Node. A counterpart is run and judged on
-    every host, and one host on which it does not hold fails the run.
+class TestRunningARuntimeOnEveryHostItNames:
+    """Running a runtime on every host it names · host
+
+    A host is one way a runtime is set up and run. Its conformance command is run and judged on every host, and one
+    host on which its report does not hold fails the run.
     """
 
-    class TestGivenAnEntryWhoseEnginePassesItsAdapter:
+    class TestGivenARuntimeWhoseReportHolds:
         def test_holds(self, world):
-            said = world.tool(world.engine_beside_adapter())
-            assert "fake engine: testing" in said
-            assert "holds; 1 cantTell, 9 passed, 1 untested" in said
+            said = world.tool(world.runtime_beside_what_it_names())
+            assert "holds; 2 passed" in said
             assert "does not hold" not in said
-            assert "1 counterpart: 1 hold" in said
+            assert "the runtime on 1 host: 1 hold, 0 do not" in said
             assert "a result produced from uncommitted edits is feedback, never evidence" not in said
 
-    class TestGivenAnEntryWhoseReportDoesNotHold:
+    class TestGivenARuntimeWhoseReportDoesNotHold:
         @pytest.mark.parametrize(
             "canned, says",
             [
+                pytest.param("none", ["does not hold; it wrote no report"], id="a run that wrote no report"),
                 pytest.param(
-                    "none",
-                    ["it wrote no report", "does not hold; it wrote no report"],
-                    id="a run that wrote no report",
+                    "failed",
+                    ["rule-2 is reported failed: a report that holds gives only passed, cantTell or untested"],
+                    id="a test reported failed",
                 ),
             ],
         )
         def test_does_not_hold_saying_what_its_report_says(self, world, canned, says):
             """does not hold, saying what its report says"""
-            said = world.tool(world.engine_beside_adapter(canned), 1)
+            said = world.tool(world.runtime_beside_what_it_names(canned), 1)
             for fragment in says:
                 assert fragment in said
 
-    class TestGivenAnEntryWhoseEnginesSetupFailed:
-        """given an entry whose engine's setup failed"""
+    class TestGivenARuntimeWhoseSetupFailed:
+        """given a runtime whose setup failed"""
 
         def test_says_so_rather_than_that_it_wrote_no_report(self, world):
-            engine = world.engine_beside_adapter(setup=[sys.executable, "-c", "raise SystemExit(1)"])
-            said = world.tool(engine, 1)
+            runtime = world.runtime_beside_what_it_names(setup=[sys.executable, "-c", "raise SystemExit(1)"])
+            said = world.tool(runtime, 1)
             assert "does not hold; it was not run" in said
             assert "it wrote no report" not in said
+
+    class TestGivenARuntimeNamingTwoHosts:
+        def test_is_run_and_judged_on_each(self, world):
+            runtime = world.runtime_beside_what_it_names()
+            write_compatibility(runtime, {"host": [a_host("node"), a_host("browser", canned="failed")]})
+            said = world.tool(runtime, 1)
+            assert "the runtime on 2 hosts: 1 hold, 1 do not" in said

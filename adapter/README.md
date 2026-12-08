@@ -1,99 +1,117 @@
-# Building an adapter
+# An adapter
 
-An adapter is a package of data for one XML or JSON source format, with no code in it.
+An adapter turns documents of one source format into Cascade records. It is a repository holding:
 
-| to find out | look at |
+- **tables**, `tables/*.yaml`: one for each kind of record, each row a path in the source, a predicate and a rule;
+- **rules** its format alone needs, in Rust, beside the shared rules of the converter,
+  [cascade-bridge-rs](https://github.com/the-cascade-protocol/cascade-bridge-rs);
+- its own namespace under `vocab/`: its gaps and its lookup tables.
+
+It is built with the converter into one WebAssembly module. A format has one adapter. An adapter is judged by its own
+check, `sh check.sh`, which is also what the converter's CI runs on it.
+
+This page holds only what every adapter and every runtime must agree on. How a table is read is the converter's to
+say, and what a mapping carries is each adapter's.
+
+## The module
+
+The build writes `dist/adapter.js`, `dist/adapter_bg.wasm` and `dist/adapter.d.ts`. The module exports one class,
+`Adapter`, the same name in every adapter:
+
+| member | what it is |
 |---|---|
-| what a working package looks like, to copy | [`../fixtures/synthetic-adapter/`](../fixtures/synthetic-adapter/) for XML, [`../fixtures/synthetic-json-adapter/`](../fixtures/synthetic-json-adapter/) for JSON |
-| whether your package passes | [`validation.md`](validation.md) |
-| what your queries run over | [`../engine/sparql.md`](../engine/sparql.md) |
+| `Adapter.mediaType()` | the media type of the documents the adapter reads |
+| `Adapter.files()` | the files of its repository it is made from: each a path, or a folder ending `/` for every file in it |
+| `Adapter.schemaFiles()` | the files a caller also gives it to have a document checked against its format's schema |
+| `new Adapter(files)` | makes the adapter; `files` is a `Map` from each file's path to its text |
+| `accepts(document)` | whether the adapter reads these bytes |
+| `convert(document, facts?, factsIri?, notCarried?, sourceSchema?)` | converts one document |
 
-A failing run prints what was wanted. The rest of this directory is what none of
-the above can show: [`ro-crate-metadata.md`](ro-crate-metadata.md),
-[`fixtures/README.md`](fixtures/README.md), [`fixtures/manifest.md`](fixtures/manifest.md).
+`convert` returns:
 
-## What the crate lists
+| member | what it is |
+|---|---|
+| `graph` | the graph, as N-Triples bytes |
+| `triples`, `records` | how many of each |
+| `findings` | what was not carried: see [findings](#findings) |
+| `notCarried` | where asked for and offered: each place of the document no row carries, as `place`, `count` and `first` |
+| `notBuilt` | behaviour the converter does not have yet that the document called for, and how often |
+| `timings` | each stage and the seconds it took |
 
-An entry in `ro-crate-metadata.json` is for a file the Bridge or a runtime finds by its role, a file copied from
-elsewhere, or a dataset the adapter references. Nothing else is listed.
+A failure is thrown as an `Error` named `BridgeError`. Its `kind` is `document` where the adapter does not read the
+document, and `facts` otherwise.
 
-- **A role** is a property of the root entity or an envelope that names the file: `bridge:mapping`, `bridge:findingsQuery`,
-  `bridge:documentTableQuery`, `bridge:recordTableQuery`, `bridge:detectQuery`, `bridge:gapScheme`, `bridge:carriedFields`,
-  `bridge:table`, `bridge:sourceSchema`, `bridge:schemaImport`, `bridge:documentSchema`, `bridge:testManifest`. The entry is the file's
-  `@id` and, for a table, where its rows came from and `text/turtle`; no name, size, digest or licence of an own file.
-- **A file copied from elsewhere** says where from (`isBasedOn`), its `license`, its `sha256` and the publisher's digest
-  where the publisher gave one.
-- **A dataset the adapter references** (`bridge:dataset`) is a `Dataset` with a `contentUrl`, where a Bridge fetches it.
-- **A test's files** (its input, expected graph, findings, facts) are named by the test in the test manifest and are not
-  listed. A test's description is the test's `rdfs:comment` there.
+The graph depends on the document and the facts alone, never on what a pod holds.
 
-In [`../fixtures/synthetic-adapter/`](../fixtures/synthetic-adapter/ro-crate-metadata.json), `in/example-record.rq` is
-listed because `bridge:mapping` names it, and `fixtures/in/example-0002.xml` because it is a copy of
-`https://example.org/synthetic-adapter/records/example-0002.xml`, with that publisher's `md5`. `fixtures/in/example-0001.xml`
-is in no entry: the manifest's test `example-0001` names it.
+## Facts supplied with a document
 
-## Saying which issue tracks a gap
+A caller says what it knows of a document beside its bytes as Turtle, about
+[`bridge:thisDocument`](../vocab/bridge.ttl) and `bridge:thisImport`. The Turtle is read against `factsIri`, by
+default `urn:cascade:facts`. The graph names the document by the SHA-256 of its bytes, as an `ni:` name
+([RFC 6920](https://www.rfc-editor.org/rfc/rfc6920)), in place of `bridge:thisDocument`.
 
-Link the issue or pull request that tracks a gap from the gap with `rdfs:seeAlso`. It is optional, and a gap may carry
-more than one. It is not `bridge:closedBy`, which names the Cascade term that would let the adapter carry the gap.
+## Names
 
-## Saying what the adapter carries
+A record and a version are named by the Cascade vocabulary's naming rules. Their vectors are the vocabulary's
+[`tests/vectors/naming/`](https://github.com/the-cascade-protocol/cascade-vocabulary/tree/main/tests/vectors/naming),
+written with the test terms of [`vocab/bridge.ttl`](../vocab/bridge.ttl).
 
-An adapter never carries everything in a document. One plain file says what it does carry, named in the crate by
-`bridge:carriedFields`, a `File`; FHIR's would be `vocab/fhir-carried.txt`.
+## A table
 
-**The list.** One line per place, the type first, then the path, as the standard names them:
+A table file is YAML. The converter refuses a member it does not know.
 
-```
-AllergyIntolerance/criticality
-AllergyIntolerance/code/**
-AllergyIntolerance/reaction/note/text
-Annotation/text
-```
+| member | what it says |
+|---|---|
+| `kind` | the kind of record the rows are for; `all` holds the rows every kind has |
+| `from` | which parts of a document are of this kind, as `resourceType` and `when` |
+| `becomes` | the class a record of this kind is; a kind with none is no record, and its rows only report |
+| `told_by` | what the adapter reads to tell that a part is of this kind |
+| `alone` | `true` for a kind that takes none of the rows of `all` |
+| `gaps` | by rule name, the gap a rule's refusals are reported under where a row names none |
+| `rows` | the rows |
 
-The type is the source schema's name for the structure (a JSON Schema's `definitions` key, an XML Schema's named
-type), and these are the schema's names, not the ones a FHIR reader would guess: a reaction is
-`AllergyIntolerance_Reaction`, not `AllergyIntolerance.reaction`, and a C-CDA act is `POCD_MT000040.Act`. A step is a
-member's name as the document spells it, never an array index, and an XML attribute is `@name`. `/**` means the field
-and everything inside it. A line on a data type, `Annotation/text`, applies to every note the other lines read into,
-and to no other.
+A row:
 
-A node that says what it is (a FHIR resource by its `resourceType`, an extension by its `url`, a C-CDA element by its
-`templateId`) is read by the lines of what it says, whichever field holds it. The crate's one or more
-`bridge:pathOfTypeIdBelowNode` say where a node says it: for FHIR `*/resourceType` and `Extension/url`, for C-CDA
-`*/templateId/@root`. An extension or a template is named on a line of its own, by its id, and then has lines:
+| member | what it says |
+|---|---|
+| `path` | where the value is: a JSONPath ([RFC 9535](https://www.rfc-editor.org/rfc/rfc9535)), or for XML a path of element names. A list reads the first path that reaches a value. Without it, the record itself. |
+| `predicate` | the predicate the value is written with |
+| `rule` | the rule that reads the value, by name |
+| `with` | what the rule is given |
+| `gap` | the gap a value the rule refuses is reported under |
+| `on` | what the statement is about: `version` (the default), `record` or `arrival` |
 
-```
-Patient/_birthDate/extension
-DataAbsentReason = http://hl7.org/fhir/StructureDefinition/data-absent-reason
-DataAbsentReason/valueCode
-```
+A row with a gap and no predicate writes nothing and only reports. The shared rules, each with its vectors, are in the
+converter's [`crates/convert`](https://github.com/the-cascade-protocol/cascade-bridge-rs/tree/main/crates/convert).
 
-The first line leads the Patient's `_birthDate` to its extensions, and the extension that says it is a
-`data-absent-reason` is read by the two lines under its name, so its `valueCode` is carried. An extension or a
-template the list does not name is one counted row, named by its id.
+## Findings
 
-**Where to write a line.** A field that some parents carry and others do not is listed under the parents that carry it:
-`AllergyIntolerance/code/text`. A data type line (`CodeableConcept/text`) is written only when the field is carried
-everywhere the other lines read into that type.
+A finding is a value of the source that was not carried, or not wholly:
 
-**Not listed means not carried.** `AllergyIntolerance/onsetString` is not carried because it is not there. Nobody
-writes anything for it.
+| member | what it is |
+|---|---|
+| `gap` | the gap the value fell in, an IRI |
+| `record` | the record's selector in the document |
+| `at` | where the value is, from the record |
+| `value` | what was found there, as an N-Triples term, where there is one |
 
-**You keep it true.** A change that makes the adapter carry a field adds its line and a test whose expected result
-shows the value arriving: the mapping starts reading `onsetString`, so the change adds `AllergyIntolerance/onsetString`
-and an input and expected result holding "since childhood". No tool compares the list with the mappings; a wrong line
-is a bug, fixed with a test. A change that removes triples from an expected result says in its pull request
-description which field stopped being carried, and its line leaves the list.
+An adapter declares its gaps in a SKOS scheme of its own under `vocab/`. Each is `skos:broader` than one of the kinds
+of [`bridge:gapKinds`](../vocab/bridge.ttl), and may name with `bridge:closedBy` the Cascade term whose declaration
+would close it. Two gaps are the converter's own: `bridge:versionNotKept`, and `bridge:schemaRuleUnnamed` for
+everything the source schema's check finds.
 
-**What fails a build.** A test whose conversion no longer matches its expected result: that is how a carried field
-that stops being carried is caught. Nothing about an unlisted field ever fails.
+## What an adapter publishes
 
-How a document's nodes match the lines, and what a Bridge counts of the rest, is
-[`../engine/carried.md`](../engine/carried.md).
+For every commit of its default branch, and every head of a pull request from the repository itself, an adapter
+publishes a pre-release tagged `build-<commit>`. It holds one asset, `adapter.tgz`, with one folder, `adapter/`: the
+three files of `dist/`, and the files `Adapter.files()` and `Adapter.schemaFiles()` name. A runtime needs nothing
+else, and no Rust.
 
-## Showing an adapter to a reader
+## How a runtime picks a build
 
-[`../scripts/adapter_explorer.py`](../scripts/adapter_explorer.py) builds a page from a git checkout of an adapter: a page
-for each type its list of carried fields names, with the lines of the list that begin with the type, and its gaps. It
-reads only the files the crate names, so what the page lacks is fixed in the adapter's list.
+- With a checkout of the adapter beside it: the module in the checkout's `dist/` where it is built; else the build of
+  the checkout's commit.
+- With no checkout: the build of the head of the adapter pull request that the runtime's own pull request names on a
+  `Depends-On:` line; else the newest build among the last 100 commits of the adapter's default branch.
+
+Nothing pins a runtime to one build. See [`../compatibility.md`](../compatibility.md).

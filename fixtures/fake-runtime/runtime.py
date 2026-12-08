@@ -20,6 +20,7 @@ ASSERTION = """
 CANNED = {
     "passed": {"rule-1": "passed", "rule-2": "passed"},
     "failed": {"rule-1": "passed", "rule-2": "failed"},
+    "none": None,
 }
 
 
@@ -37,6 +38,8 @@ def main():
         print(f"fake runtime: folder {repository} {folder}")
     if os.environ.get("CASCADE_PULL_REQUESTS"):
         print(f"fake runtime: pull requests {os.environ['CASCADE_PULL_REQUESTS']}")
+    if CANNED[args.canned] is None:
+        return 0
     body = EARL + "".join(ASSERTION.format(test=test, outcome=outcome) for test, outcome in CANNED[args.canned].items())
     args.report.write_text(body, encoding="utf-8")
     return 0

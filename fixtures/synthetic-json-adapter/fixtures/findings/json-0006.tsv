@@ -1,3 +1,0 @@
-?body	?record	?at	?value
-<https://example.org/synthetic-adapter/v1#a-last-update-with-no-time-zone>	"/records/1"	"/lastUpdated"	"2026-07-15"
-<https://example.org/synthetic-adapter/v1#no-term-for-a-free-text-note>	"/records/0"	"/note"	

@@ -56,13 +56,6 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install --group dev
 
-      # Beside the workspace, where two specification files read it: actions/checkout refuses a path outside it.
-      - name: cascade-vocabulary beside this repository
-        uses: ./.github/actions/pick
-        with:
-          repository: the-cascade-protocol/cascade-vocabulary
-          checkout: ../cascade-vocabulary
-
       - name: Run pytest
         run: python3 -m pytest ${{ matrix.tests }}
 
@@ -80,6 +73,7 @@ jobs:
           echo "ruff: $RUFF; pytest slices: $SLICES"
           test "$RUFF" = success && test "$SLICES" = success
 
+  # The name is a required status check: a renamed job leaves every merge waiting on a check that never reports.
   actions:
     name: Published GitHub Actions, run on a synthetic adapter (not pytest)
     runs-on: ubuntu-latest
@@ -88,27 +82,27 @@ jobs:
         with:
           path: cascade-bridge-spec
 
-      # By local path: the start action in this commit, not the default branch.
-      - name: start action (compatibility) on the synthetic adapter
-        id: synthetic
+      # By local path: the actions in this commit, not the default branch's.
+      - name: start action (compatibility) on the fixture runtime
+        id: runtime
         uses: ./cascade-bridge-spec/.github/actions/start
         with:
-          path: cascade-bridge-spec/fixtures/synthetic-adapter
+          path: cascade-bridge-spec/fixtures/fake-runtime
 
-      - name: start action (compatibility) on the synthetic JSON adapter
-        id: synthetic-json
-        uses: ./cascade-bridge-spec/.github/actions/start
+      - name: pick action, checking a repository's files out
+        id: picked
+        uses: ./cascade-bridge-spec/.github/actions/pick
         with:
-          path: cascade-bridge-spec/fixtures/synthetic-json-adapter
+          repository: the-cascade-protocol/cascade-vocabulary
+          checkout: picked/cascade-vocabulary
 
-      # Neither adapter lists an engine, so no engine runs and no case report is written to be named or uploaded.
-      - name: the start action names the artifact of each adapter's case report, and a case report none wrote
+      - name: the start action names the report the runtime wrote, and the pick action the folder it placed
         env:
-          SYNTHETIC: ${{ steps.synthetic.outputs.report-artifact }}
-          SYNTHETIC_JSON: ${{ steps.synthetic-json.outputs.report-artifact }}
-          CASES: ${{ steps.synthetic.outputs.cases }}${{ steps.synthetic-json.outputs.cases }}
+          REPORT: ${{ steps.runtime.outputs.report }}
+          PICKED: ${{ steps.picked.outputs.path }}
+          COMMIT: ${{ steps.picked.outputs.commit }}
         run: |
           set -euo pipefail
-          test "${SYNTHETIC}" = report-synthetic-adapter
-          test "${SYNTHETIC_JSON}" = report-synthetic-json-adapter
-          test -z "${CASES}"
+          test -f "${REPORT}"
+          test -f "$(dirname "$(dirname "${REPORT}")")/table.md"
+          test "$(git -C "${PICKED}" rev-parse HEAD)" = "${COMMIT}"

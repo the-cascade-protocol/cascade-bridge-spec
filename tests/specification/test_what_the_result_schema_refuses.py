@@ -205,28 +205,13 @@ REFUSED = {
 
 
 class TestResultsABenchmarkHarnessWrites:
-    """Results a benchmark harness writes · bench/result.schema.json, bench/glossary.json, fixtures/bench/result.json
+    """Results a benchmark harness writes · bench/result.schema.json, fixtures/bench/result.json
 
-    A benchmark harness times an engine on the benchmark inputs and writes one JSON file: each result with its name,
+    A benchmark harness times a program on the benchmark inputs and writes one JSON file: each result with its name,
     kind, unit and value, the commit of each repository measured, and the machine, its CPU model included. An output may carry the SHA-256
-    of its canonical form, which is how two engines are shown to have written the same thing. The schema refuses a file a reader
+    of its canonical form, which is how two programs are shown to have written the same thing. The schema refuses a file a reader
     could misread, and the example beside it is a file that passes.
     """
-
-    class TestGivenTheSchemasPatternForTheNameOfARefusedInputsResult:
-        """given the schema's pattern for the name of a refused input's result"""
-
-        def test_lists_exactly_the_failure_kinds_of_the_library_result_schema_in_its_order(self):
-            """lists exactly the failure kinds of `engine/library-result.schema.json`, in its order"""
-            library = json.loads((ROOT / "engine" / "library-result.schema.json").read_text(encoding="utf-8"))
-            failing = next(branch for branch in library["oneOf"] if "failure" in branch["properties"])
-            kinds = failing["properties"]["failure"]["properties"]["kind"]["enum"]
-            refused = next(
-                branch["then"]["properties"]["name"]["pattern"]
-                for branch in SCHEMA["$defs"]["result"]["allOf"]
-                if "then" in branch and "refused" in json.dumps(branch)
-            )
-            assert refused.endswith("/refused/(" + "|".join(kinds) + ")$")
 
     class TestGivenTheExample:
         """given the example
@@ -252,7 +237,7 @@ class TestResultsABenchmarkHarnessWrites:
 
         A result's kind is `clock` (a time, which carries its samples and their range), `cost` or `output`; its unit is
         `s`, `By` or `{count}`. An input that timed out is an output in seconds named `<input>/timeout/<what>`, and an
-        input the engine refused is an output counted once, named `<input>/refused/<failure kind>`. A keyword is the
+        input the program refused is an output counted once, named `<input>/refused/<failure kind>`. A keyword is the
         word of JSON Schema that states a rule, such as `enum`, `required` or `pattern`.
         """
 
@@ -273,7 +258,7 @@ class TestResultsABenchmarkHarnessWrites:
 
 
 class TestFilesOfTheSpecificationThatParse:
-    """Files of the specification that parse · **/*.ttl, **/*.nt, shapes/, bench/result.schema.json"""
+    """Files of the specification that parse · bench/result.schema.json"""
 
     class TestGivenTheResultSchema:
         """given `bench/result.schema.json`"""

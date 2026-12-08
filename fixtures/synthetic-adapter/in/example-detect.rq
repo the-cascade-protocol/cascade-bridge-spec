@@ -1,9 +1,0 @@
-PREFIX fx:  <http://sparql.xyz/facade-x/ns/>
-PREFIX xyz: <http://sparql.xyz/facade-x/data/>
-
-ASK {
-  { ?root a fx:root, xyz:ExampleRecord }
-  UNION
-  { ?root a fx:root, xyz:ExampleRecordSet ; ?slot ?record .
-    ?record a xyz:ExampleRecord }
-}

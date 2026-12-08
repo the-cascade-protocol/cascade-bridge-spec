@@ -11,7 +11,7 @@ import zipfile
 import pytest
 
 import pick
-from compatibility_world import MATCHING, OWNER, TOKEN, VOCABULARY, VOCABULARY_FILES, depends_on, git
+from compatibility_world import MATCHING, OWNER, TOKEN, VOCABULARY, depends_on, git
 
 CONSUMER = "tables"
 PRODUCER = "adapter"
@@ -127,7 +127,7 @@ class TestPickingAnotherRepositorysFilesOrPackageBuild:
             assert written["path"] == str(world.workspace / VOCABULARY)
             assert written["commit"] == world.commits[VOCABULARY]
             assert written["how"] == MATCHING
-            assert (world.workspace / VOCABULARY / VOCABULARY_FILES[0]).is_file()
+            assert (world.workspace / VOCABULARY / "README.md").is_file()
             assert world.commits[VOCABULARY] in said
 
     class TestGivenFilesAndANamedOpenPullRequest:
@@ -139,7 +139,7 @@ class TestPickingAnotherRepositorysFilesOrPackageBuild:
 
             assert written["how"] == "pull request #5 merged into main"
             assert (world.workspace / VOCABULARY / "NOTICE").read_text() == "five\n"
-            assert (world.workspace / VOCABULARY / VOCABULARY_FILES[0]).is_file()
+            assert (world.workspace / VOCABULARY / "README.md").is_file()
 
     class TestGivenANamedPullRequestClosedWithoutMerging:
         def test_is_refused_naming_it(self, world):
