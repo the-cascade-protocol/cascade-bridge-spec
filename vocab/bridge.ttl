@@ -74,12 +74,6 @@ bridge:versionNotKept a skos:Concept ;
   skos:inScheme bridge:gapKinds ;
   rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
 
-bridge:closedBy a owl:ObjectProperty ;
-  rdfs:label "closed by"@en ;
-  rdfs:comment "The Cascade term whose declaration would let the adapter carry what the gap says it cannot."@en ;
-  rdfs:domain skos:Concept ;
-  rdfs:isDefinedBy <https://ns.cascadeprotocol.org/bridge/v1-draft#> .
-
 # Test terms, used with W3C's mf: test-manifest vocabulary by the Cascade vocabulary's naming vectors
 
 bridge:NamingTest a owl:Class ;

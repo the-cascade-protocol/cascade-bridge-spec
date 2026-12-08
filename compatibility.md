@@ -9,7 +9,7 @@ and a change across them lands as pull requests paired by lines in their descrip
   pull request with that one, and the merge gate holds this one until that one has merged.
 - **`Tested-With: <pull request URL>`** is the converter's. An adapter is built on the converter, so the adapter's
   pull request merges after it and the converter's cannot say `Depends-On:`. The converter's CI runs each adapter's
-  `sh check.sh` on the converter under test, at the adapter pull request this line names, else at the adapter's
+  `sh adapter.sh check` on the converter under test, at the adapter pull request this line names, else at the adapter's
   default branch.
 
 A change to the converter that adapters and a runtime must follow is then: the adapter pull requests each
