@@ -8,6 +8,8 @@ An adapter turns documents of one source format into Cascade records. It is tabl
 [cascade-bridge-rs](https://github.com/the-cascade-protocol/cascade-bridge-rs) into one WebAssembly module that a
 runtime loads, and one command-line program.
 
+[The Cascade hub](https://reference.cascadeprotocol.org/) says where to go for each thing, and lists every repository.
+
 | to find out | look at |
 |---|---|
 | what an adapter is, its module, its command-line program, its tables, its findings and what it publishes | [`adapter/`](adapter/) |
